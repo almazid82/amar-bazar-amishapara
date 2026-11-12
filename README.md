@@ -56,6 +56,12 @@ The platform aims to make everyday shopping easier by bringing traditional local
 
 The platform is being developed to improve the local shopping experience. Product availability, prices, and delivery arrangements are subject to confirmation.
 
+## Admin dashboard (local Phase 5)
+
+A separate staff dashboard is available in [`apps/admin`](apps/admin). Follow [`ADMIN_SETUP.md`](ADMIN_SETUP.md) for local preview and Supabase staff access. Official Meta WhatsApp setup and the dry-run workflow are documented in [`WHATSAPP_SETUP.md`](WHATSAPP_SETUP.md); review the acceptance checklist in [`PHASE_5_TESTING.md`](PHASE_5_TESTING.md).
+
+The dashboard and WhatsApp worker have not been deployed or connected to a live project. Keep order intake disabled until the catalog, delivery fees, staff roles, and notification setup have been verified.
+
 ## 👨‍💻 Developer
 
 **Shamsul Al Mazid**
