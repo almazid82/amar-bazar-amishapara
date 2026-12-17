@@ -12,7 +12,10 @@
 [data-theme=dark]{--bg:#0d1511;--card:#15201a;--c2:#1b2a22;--line:#27382e;--tx:#ecf4ef;--mut:#92a699;--g:#2fd29a;--gd:#0f9f6e;--neg:#ff6b6f;--warn:#ffb020}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,'Hind Siliguri',system-ui,sans-serif;padding-bottom:70px}
 header{padding-top:calc(10px + env(safe-area-inset-top,0px))!important;position:sticky;top:0;z-index:10;background:var(--g);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header .brand-logo{width:52px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex:none}
 header b{font-size:18px;margin-right:auto}header small{opacity:.85;font-weight:400;display:block;font-size:11px}
+ .developer-credit{max-width:1000px;margin:10px auto 0;padding:8px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid #f3b51b;border-radius:12px;background:var(--card);color:var(--mut);font-size:12px}
+.developer-credit strong{color:var(--tx);font-size:13px}.developer-credit .credit-label{color:var(--gd);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 input,select,textarea,button{font:inherit;color:var(--tx);background:var(--c2);border:1px solid var(--line);border-radius:10px;padding:10px 11px;max-width:100%}
 button{cursor:pointer;font-weight:600}button.p{background:var(--gd);border-color:var(--gd);color:#fff}button.d{background:var(--neg);border-color:var(--neg);color:#fff}button.s{padding:5px 10px;font-size:12px}
 header button{background:rgba(255,255,255,.2);color:#fff;border-color:transparent}
@@ -38,7 +41,8 @@ h3{margin:4px 0 10px;font-size:16px}
 <body>
 <div id="ld"></div><div id="demo" style="background:#0a7a54;color:#fff;font-size:12px;padding:6px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>DEMO</b> sample data in browser memory (resets on reload). Acting as:
 <select id="who" style="padding:3px 6px;border-radius:8px"><option value="owner@gmail.com">Owner</option><option value="admin@gmail.com">Admin</option><option value="viewer@gmail.com">Viewer</option><option value="stranger@gmail.com">Unauthorized Gmail</option></select></div>
-<header><b id="bn">আমার বাজার<small id="sub">Business Management System</small></b><span id="usr" style="font-size:12px"></span><button id="th" type="button" aria-label="Theme">◐</button></header>
+<header><img class="brand-logo" src="assets/amar-bazar-logo.svg" alt="আমার বাজার লোগো"><b id="bn">আমার বাজার<small id="sub">Business Management System</small></b><span id="usr" style="font-size:12px"></span><button id="th" type="button" aria-label="Theme">◐</button></header>
+<div class="developer-credit" aria-label="Developer credit"><span class="credit-label">Developed by</span><strong>Shamsul Al Mazid</strong><span>Statistics · Dhaka College</span></div>
 <main id="m"><div class="card">Loading… লোড হচ্ছে…</div></main>
 <nav id="nav"></nav><div id="toast"></div>
 
