@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" aria-labelledby="title desc">
+  <title id="title">লাইভ বেকারি</title>
+  <desc id="desc">Live Bakery, fresh bread and cakes</desc>
+  <defs><linearGradient id="bread" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5cb74"/><stop offset="1" stop-color="#bd7427"/></linearGradient></defs>
+  <rect x="2" y="2" width="236" height="96" rx="24" fill="#fffdf7" stroke="#d8e8d4" stroke-width="3"/>
+  <circle cx="53" cy="50" r="35" fill="#174d32"/>
+  <path d="M27 58c0-15 11-26 26-26s26 11 26 26v7H27z" fill="url(#bread)" stroke="#fff3d4" stroke-width="3"/>
+  <path d="M39 43c5 4 7 11 7 19m10-20c5 4 7 11 7 19" fill="none" stroke="#fff3d4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M41 20c-4-5 5-7 1-12m13 12c-4-5 5-7 1-12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="100" y="46" fill="#174d32" font-family="Noto Sans Bengali, sans-serif" font-size="22" font-weight="700">লাইভ বেকারি</text>
+  <text x="101" y="70" fill="#a66422" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">FRESH EVERY DAY</text>
+</svg>

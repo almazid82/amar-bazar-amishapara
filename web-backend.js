@@ -84,7 +84,7 @@ export async function loadCatalog() {
     products: productRows.map((p) => ({ id: p.id, name: p.name, shop: p.shop.name, category: p.category.slug, categoryName: p.category.name, price: Number(p.price), unit: p.unit_label, kind: "food", symbol: p.category.slug, restaurant: p.category.slug === "restaurants", menuCategory: p.category.name, image: p.image_path ? `${base}/storage/v1/object/public/product-media/${p.image_path}` : null, description: p.description || "Availability and current price are confirmed by the shop.", priceNote: "Current shop listing · subject to server verification" })),
     categories: categoryRows.map((c) => ({ id: c.slug, name: c.name, icon: "◉", backendId: c.id })),
     shops: shopRows,
-    deliveryAreas: areaRows.filter((a) => (!a.effective_from || Date.parse(a.effective_from) <= now) && (!a.effective_until || Date.parse(a.effective_until) > now)).map((a) => ({ id: a.id, name: a.name, fee: Number(a.fee) })),
+    deliveryAreas: areaRows.filter((a) => (!a.effective_from || Date.parse(a.effective_from) <= now) && (!a.effective_until || Date.parse(a.effective_until) > now)).map((a) => ({ id: a.id, name: a.name, fee: Number(a.fee), union: a.slug.startsWith("union-10-") ? "10" : a.slug.startsWith("union-8-") ? "8" : a.slug.startsWith("union-9-") ? "9" : "other" })),
     settings: settingsRows[0] || null,
   };
 }

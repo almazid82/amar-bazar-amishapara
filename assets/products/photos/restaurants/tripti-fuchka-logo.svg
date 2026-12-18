@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+  <title id="title">ফারুক মামার তৃপ্তি ফুচকা</title>
+  <desc id="desc">তৃপ্তি ফুচকা, চটপটি, ভেলপুরি ও ঝালমুড়ি</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf2"/>
+      <stop offset="1" stop-color="#fff3d5"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffd76d"/>
+      <stop offset="1" stop-color="#d97719"/>
+    </linearGradient>
+  </defs>
+  <rect x="9" y="9" width="702" height="402" rx="74" fill="url(#paper)" stroke="#17613b" stroke-width="16"/>
+  <rect x="24" y="24" width="672" height="372" rx="62" fill="none" stroke="#e5a82e" stroke-width="5"/>
+  <circle cx="165" cy="210" r="112" fill="#fff" stroke="#d9a12d" stroke-width="10"/>
+  <ellipse cx="165" cy="268" rx="76" ry="19" fill="#d9e9d5"/>
+  <path d="M87 246c16 24 46 36 78 36s62-12 78-36" fill="#fff7e7" stroke="#17613b" stroke-width="7"/>
+  <g fill="url(#shell)" stroke="#9a4c14" stroke-width="4">
+    <circle cx="119" cy="215" r="25"/><circle cx="165" cy="201" r="26"/><circle cx="211" cy="215" r="25"/>
+    <circle cx="140" cy="251" r="25"/><circle cx="190" cy="251" r="25"/>
+  </g>
+  <g fill="#17613b">
+    <path d="M117 199c5-11 15-12 19-6-7 1-9 6-10 11Z"/><path d="M163 184c5-11 15-12 19-6-7 1-9 6-10 11Z"/>
+    <path d="M209 198c5-11 15-12 19-6-7 1-9 6-10 11Z"/>
+  </g>
+  <path d="M93 170c-17-18-16-37-3-46 15-10 34 0 43 20M235 170c17-18 16-37 3-46-15-10-34 0-43 20" fill="none" stroke="#e5a82e" stroke-linecap="round" stroke-width="8"/>
+  <text x="300" y="120" fill="#17613b" font-family="Noto Sans Bengali, Nirmala UI, Vrinda, sans-serif" font-size="43" font-weight="700">ফারুক মামার</text>
+  <text x="296" y="218" fill="#b62420" stroke="#fffdf2" stroke-width="5" paint-order="stroke" font-family="Noto Sans Bengali, Nirmala UI, Vrinda, sans-serif" font-size="76" font-weight="900">তৃপ্তি ফুচকা</text>
+  <path d="M300 242h360" stroke="#e5a82e" stroke-width="8" stroke-linecap="round"/>
+  <text x="304" y="312" fill="#24563a" font-family="Noto Sans Bengali, Nirmala UI, Vrinda, sans-serif" font-size="30" font-weight="700">চটপটি • ভেলপুরি • ঝালমুড়ি</text>
+</svg>

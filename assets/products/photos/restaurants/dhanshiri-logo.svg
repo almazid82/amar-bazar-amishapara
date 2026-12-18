@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+  <title id="title">ধানসিঁড়ি হোটেল অ্যান্ড রেস্টুরেন্ট</title>
+  <desc id="desc">ঘরোয়া স্বাদ, আন্তরিক আপ্যায়ন</desc>
+  <defs>
+    <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#fff0d1"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f7cc58"/><stop offset="1" stop-color="#cf8c22"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="700" height="400" rx="76" fill="url(#ivory)" stroke="#174e36" stroke-width="15"/>
+  <rect x="25" y="25" width="670" height="370" rx="62" fill="none" stroke="#d8a33c" stroke-width="5"/>
+  <circle cx="177" cy="210" r="112" fill="#fff" stroke="#d8a33c" stroke-width="10"/>
+  <ellipse cx="177" cy="254" rx="78" ry="25" fill="#f5e3bb"/>
+  <path d="M94 220c5 45 39 72 83 72s78-27 83-72Z" fill="#fff8e8" stroke="#174e36" stroke-width="8"/>
+  <path d="M112 217c25-14 104-14 130 0" fill="none" stroke="#d98f25" stroke-width="9" stroke-linecap="round"/>
+  <path d="M142 145c-18-18 15-25-1-46M179 145c-18-18 15-25-1-46M216 145c-18-18 15-25-1-46" fill="none" stroke="#bf7225" stroke-width="8" stroke-linecap="round"/>
+  <path d="M127 192c10-10 18-10 28 0M170 186c10-10 18-10 28 0M211 194c8-8 14-8 22 0" fill="none" stroke="#418048" stroke-width="8" stroke-linecap="round"/>
+  <text x="318" y="117" fill="#174e36" font-family="Noto Sans Bengali, Nirmala UI, Vrinda, sans-serif" font-size="46" font-weight="800">ধানসিঁড়ি</text>
+  <text x="308" y="210" fill="#b52b26" stroke="#fffdf4" stroke-width="5" paint-order="stroke" font-family="Noto Sans Bengali, Nirmala UI, Vrinda, sans-serif" font-size="55" font-weight="900">হোটেল অ্যান্ড</text>
+  <text x="337" y="281" fill="#174e36" stroke="#fffdf4" stroke-width="4" paint-order="stroke" font-family="Noto Sans Bengali, Nirmala UI, Vrinda, sans-serif" font-size="58" font-weight="900">রেস্টুরেন্ট</text>
+  <path d="M322 310h337" stroke="#d8a33c" stroke-width="7" stroke-linecap="round"/>
+  <text x="328" y="357" fill="#365e3d" font-family="Noto Sans Bengali, Nirmala UI, Vrinda, sans-serif" font-size="28" font-weight="700">ঘরোয়া স্বাদ • আন্তরিক আপ্যায়ন</text>
+</svg>

@@ -1,0 +1,121 @@
+// Pilot restaurant menus transcribed from the menu posters supplied by the owner.
+// Prices are displayed as listed; shops must confirm availability and totals before an order is accepted.
+const photo = file => file.startsWith('sprite:') ? file : `assets/products/photos/restaurants/${file}`;
+
+export const restaurantPartners = {
+  'Dhaka Kacchi Bhai': {
+    nameBn: 'ঢাকা কাচ্চি ভাই',
+    logo: photo('dhaka-logo.jpg')
+  },
+  'Kacchi Ghor': {
+    nameBn: 'কাচ্চি ঘর',
+    logo: photo('kacchighor-logo.jpg')
+  },
+  'Haji Biryani': {
+    nameBn: 'হাজী বিরিয়ানি',
+    logo: photo('haji-logo.jpg')
+  },
+  'Tripti Fuchka, Chotpoti House & Jhalmuri': {
+    nameBn: 'ফারুক মামার তৃপ্তি ফুচকা, চটপটি হাউস অ্যান্ড ঝালমুড়ি',
+    logo: photo('tripti-fuchka-logo.svg')
+  },
+  'Dhanshiri Hotel & Restaurant': {
+    nameBn: 'ধানসিঁড়ি হোটেল অ্যান্ড রেস্টুরেন্ট',
+    logo: photo('dhanshiri-logo.svg')
+  }
+};
+
+const menus = [
+  {
+    shop: 'Dhaka Kacchi Bhai',
+    items: [
+      ['Basmati Kacchi (Full Plate)', 250, 'Kacchi & Biryani', 'per full plate', 'sprite:dhaka-kacchi-bhai-menu-sprite:0', true],
+      ['Shahi Morog Polao with Egg', 170, 'Pulao', 'per plate', 'dhaka-shahi-morog-polao-white-v2.jpg', true],
+      ['Beef Tehari (Full Plate)', 230, 'Tehari', 'per full plate', 'dhaka-beef-tehari-fluffy-v2.jpg', true],
+      ['Beef Tehari (Half Plate)', 120, 'Tehari', 'per half plate', 'dhaka-beef-tehari-fluffy-v2.jpg'],
+      ['Regular Morog Polao (Full Plate)', 140, 'Pulao', 'per full plate', 'dhaka-regular-morog-polao-white-v2.jpg'],
+      ['Beef Kacchi (Full Plate)', 170, 'Kacchi & Biryani', 'per full plate', 'sprite:dhaka-kacchi-bhai-menu-sprite:5'],
+      ['Morog Tehari (Full Plate)', 180, 'Tehari', 'per full plate', 'dhaka-morog-tehari-fluffy-v2.jpg'],
+      ['Morog Tehari (Half Plate)', 90, 'Tehari', 'per half plate', 'dhaka-morog-tehari-fluffy-v2.jpg'],
+      ['Borhani (1 Litre)', 200, 'Drinks', 'per litre', 'sprite:dhaka-kacchi-bhai-menu-sprite:8'],
+      ['Borhani (Half Litre)', 100, 'Drinks', 'per half litre', 'sprite:dhaka-kacchi-bhai-menu-sprite:9'],
+      ['Borhani (Glass)', 50, 'Drinks', 'per glass', 'sprite:dhaka-kacchi-bhai-menu-sprite:10']
+    ]
+  },
+  {
+    shop: 'Kacchi Ghor',
+    items: [
+      ['Kacchi', 250, 'Kacchi & Biryani', 'per plate', 'sprite:kacchighor-menu-sprite:0', true],
+      ['Regular Morog Polao', 140, 'Pulao', 'per plate', 'kacchighor-regular-morog-polao-white-v2.jpg', true],
+      ['Beef Tehari (Full Plate)', 220, 'Tehari', 'per full plate', 'kacchighor-beef-tehari-fluffy-v2.jpg', true],
+      ['Tehari (Half Plate)', 110, 'Tehari', 'per half plate', 'kacchighor-beef-tehari-fluffy-v2.jpg'],
+      ['Sonali Morog Polao', 170, 'Pulao', 'per plate', 'kacchighor-sonali-morog-polao-white-v2.jpg'],
+      ['Egg Polao', 70, 'Pulao', 'per plate', 'kacchighor-egg-polao-white-v2.jpg']
+    ]
+  },
+  {
+    shop: 'Haji Biryani',
+    items: [
+      ['Basmati Kacchi with Egg (Full Plate)', 250, 'Kacchi & Biryani', 'per full plate', 'sprite:haji-biryani-menu-sprite:0', true],
+      ['Shahi Morog Polao with Egg (Full Plate)', 180, 'Pulao', 'per full plate', 'haji-shahi-morog-polao-white-v2.jpg', true],
+      ['Beef Tehari (Full Plate)', 240, 'Tehari', 'per full plate', 'haji-beef-tehari-fluffy-v2.jpg', true],
+      ['Regular Morog Polao with Egg (Full Plate)', 150, 'Pulao', 'per full plate', 'haji-regular-morog-polao-white-v2.jpg'],
+      ['Beef Tehari (Half Plate)', 120, 'Tehari', 'per half plate', 'haji-beef-tehari-fluffy-v2.jpg'],
+      ['Egg Polao (Full Plate)', 80, 'Pulao', 'per full plate', 'haji-egg-polao-white-v2.jpg']
+    ]
+  },
+  {
+    shop: 'Tripti Fuchka, Chotpoti House & Jhalmuri',
+    items: [
+      ['Fuchka (1 Plate)', 50, 'Fuchka & Chotpoti', 'per plate', 'tripti-fuchka-plate-v1.jpg'],
+      ['Chotpoti (1 Plate)', 40, 'Fuchka & Chotpoti', 'per plate', 'tripti-chotpoti-plate-v1.jpg'],
+      ['Bhelpuri (1 Plate)', 40, 'Fuchka & Chotpoti', 'per plate', 'tripti-bhelpuri-dhaka-v2.jpg'],
+      ['Jhalmuri (1 Plate)', 30, 'Street Snacks', 'per plate', 'tripti-jhalmuri-plate-v1.jpg'],
+      ['Chotpoti Big Box Parcel', 150, 'Takeaway Boxes', 'per box', 'tripti-chotpoti-big-box-v1.jpg'],
+      ['Chotpoti Small Box Parcel', 80, 'Takeaway Boxes', 'per box', 'tripti-chotpoti-small-box-v1.jpg'],
+      ['Fuchka Parcel (1 Plate)', 50, 'Takeaway Boxes', 'per plate', 'tripti-fuchka-parcel-v1.jpg']
+    ]
+  },
+  {
+    shop: 'Dhanshiri Hotel & Restaurant',
+    items: [
+      ['Singara', 10, 'Breakfast', 'per piece', 'dhan-singara-v1.jpg', false, 'morning'],
+      ['Samosa', 10, 'Breakfast', 'per piece', 'dhan-samosa-v1.jpg', false, 'morning'],
+      ['Paratha (Breakfast)', 10, 'Breakfast', 'per piece', 'dhan-paratha-breakfast-v1.jpg', false, 'morning'],
+      ['Roti (Breakfast)', 10, 'Breakfast', 'per piece', 'dhan-naan-roti-breakfast-v1.jpg', false, 'morning'],
+      ['Tea', 15, 'Breakfast', 'per cup', 'dhan-tea-v1.jpg', false, 'morning'],
+      ['Bhaji', 15, 'Breakfast', 'per serving', 'dhan-bhaji-v1.jpg', false, 'morning'],
+      ['Egg', 25, 'Breakfast', 'per piece', 'dhan-egg-v1.jpg', false, 'morning'],
+      ['Chicken Gizzard & Liver', 80, 'Breakfast', 'per serving', 'dhan-chicken-gizzard-liver-v1.jpg', false, 'morning'],
+      ['Chicken Chap (Breakfast)', 80, 'Breakfast', 'per serving', 'dhan-chicken-chap-breakfast-v2.jpg', false, 'morning'],
+      ['Chicken Grill (Quarter)', 100, 'Afternoon Snacks', 'per quarter chicken', 'dhan-chicken-grill-quarter-v1.jpg', false, 'afternoon'],
+      ['Chicken Grill (Full)', 400, 'Afternoon Snacks', 'per full chicken', 'dhan-chicken-grill-full-v1.jpg', false, 'afternoon'],
+      ['Chicken Chap (Quarter)', 120, 'Afternoon Snacks', 'per quarter chicken', 'dhan-chicken-chap-quarter-v2.jpg', false, 'afternoon'],
+      ['Chicken Chap (Full)', 480, 'Afternoon Snacks', 'per full chicken', 'dhan-chicken-chap-full-v2.jpg', false, 'afternoon'],
+      ['Chicken Halim (Half Kg)', 160, 'Afternoon Snacks', 'per half kg', 'dhan-chicken-halim-half-v1.jpg', false, 'afternoon'],
+      ['Chicken Halim (1 Kg)', 300, 'Afternoon Snacks', 'per kg', 'dhan-chicken-halim-full-v1.jpg', false, 'afternoon'],
+      ['Beef Halim (Half Kg)', 180, 'Afternoon Snacks', 'per half kg', 'dhan-beef-halim-half-v1.jpg', false, 'afternoon'],
+      ['Beef Halim (1 Kg)', 360, 'Afternoon Snacks', 'per kg', 'dhan-beef-halim-full-v1.jpg', false, 'afternoon'],
+      ['Special Roti', 40, 'Afternoon Snacks', 'per piece', 'dhan-special-naan-roti-v1.jpg', false, 'afternoon'],
+      ['Roti (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-naan-roti-afternoon-v1.jpg', false, 'afternoon'],
+      ['Paratha (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-paratha-afternoon-v1.jpg', false, 'afternoon']
+    ]
+  }
+];
+
+export const restaurantProducts = menus.flatMap(({ shop, items }) => items.map(([name, price, menuCategory, unit, image, featured, serviceWindow], index) => ({
+  id: `${shop.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index + 1}`,
+  name,
+  shop,
+  category: 'food',
+  menuCategory,
+  price,
+  unit,
+  kind: menuCategory === 'Drinks' ? 'drink' : 'food',
+  symbol: 'meal',
+  image: photo(image),
+  restaurant: true,
+  featured: Boolean(featured),
+  serviceWindow: serviceWindow || null,
+  priceNote: 'Partner menu price · stock and final total confirmed by the shop'
+})));
