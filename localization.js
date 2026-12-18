@@ -137,6 +137,18 @@ Object.assign(textBn, {
   'Gopalpur':'গোপালপুর','Atiyakandi':'আটিয়াকান্দী','Tulachara':'তুলাচারা','Jinu Market':'জিনু মার্কেট','Sonaimuri':'সোনাইমুড়ী','Chowmuhani Chourasta':'চৌমুহানি চৌরাস্তা'
 });
 
+Object.assign(textBn, {
+  'When you return here, the cart will clear to avoid repeat orders. Restore it if you did not send the WhatsApp message.':'একই অর্ডার আবার চলে যাওয়া ঠেকাতে ফিরে এলে কার্ট খালি হবে। WhatsApp-এ বার্তা না পাঠালে কার্ট ফিরিয়ে নিন।',
+  'Your cart was cleared after WhatsApp opened. The order is received only if you pressed Send. If you did not send it, restore your cart.':'WhatsApp খোলার পর কার্ট খালি করা হয়েছে। Send চাপলেই অর্ডার অনুরোধ পৌঁছায়। না পাঠালে কার্ট ফিরিয়ে নিন।',
+  'Restore cart':'কার্ট ফিরিয়ে নিন',
+  'Cart restored.':'কার্ট ফিরিয়ে আনা হয়েছে।',
+  'Cart cleared after WhatsApp return. The order is not confirmed until it is sent and verified.':'WhatsApp থেকে ফেরার পর কার্ট খালি করা হয়েছে। বার্তা পাঠিয়ে যাচাই না হওয়া পর্যন্ত অর্ডার নিশ্চিত নয়।',
+  'Returned from WhatsApp?':'WhatsApp থেকে ফিরেছেন?',
+  'The order is not confirmed until Amar Bazar receives and verifies it.':'আমার বাজার বার্তা পেয়ে যাচাই না করা পর্যন্ত অর্ডার নিশ্চিত হবে না।',
+  'Your request is saved as pending, not confirmed. Amar Bazar will verify it only after receiving your message.':'আপনার অনুরোধ অপেক্ষমাণ হিসেবে সংরক্ষিত, নিশ্চিত নয়। আপনার বার্তা পাওয়ার পরেই আমার বাজার যাচাই করবে।',
+  'This preview does not save a real order; Amar Bazar receives nothing until you press Send.':'এই প্রিভিউতে বাস্তব অর্ডার সংরক্ষিত হয় না; WhatsApp-এ Send না চাপা পর্যন্ত আমার বাজার কোনো বার্তা পায় না।',
+});
+
 function translateGroceryOptionPart(value){
   const exact=textBn[value];if(exact)return exact;
   const match=value.match(/^(\d+(?:\.\d+)?)\s*(kg|g|litre|l|ml)\s+(bag|bottle|container|pack|pouch|tray|tub)$/i);

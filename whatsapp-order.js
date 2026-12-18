@@ -49,7 +49,7 @@ function normalizeBangladeshMobile(raw) {
 
 export { normalizeBangladeshMobile };
 
-export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryArea, reference, locale = 'en', createdAt = new Date() }) {
+export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryArea, reference, locale = 'en', createdAt = new Date(), compact = false }) {
   const lang = locale === 'bn' ? 'bn' : 'en';
   const text = MESSAGES[lang];
   const name = clean(customer?.name);
@@ -92,6 +92,37 @@ export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryAr
   if (lines.some(isGrocery)) serviceGuidance.push(text.groceryGuidance);
   if (lines.some(isMedicine)) serviceGuidance.push(text.medicineGuidance);
   if (lines.some(isPreorder)) serviceGuidance.push(text.preorderGuidance);
+
+  if (compact) {
+    const compactItems = lines.map(({ product, qty, unitPrice, unitLabel, selectedOption }) => {
+      const shop = clean(lang === 'bn' ? product.shopBn || product.shop : product.shop);
+      const medicineType = clean(lang === 'bn' ? product.medicineTypeBn || product.medicineType : product.medicineType);
+      const details = [
+        `${clean(product.name)}${selectedOption ? ` (${clean(selectedOption)})` : ''} ×${qty} ${clean(unitLabel)}`.trim(),
+        unitPrice === null ? '' : money(unitPrice, lang),
+        medicineType,
+        clean(product.customerNote),
+      ].filter(Boolean).join(' · ');
+      return `${shop ? `${shop}: ` : ''}${details}`;
+    });
+    const compactGuidance = [];
+    if (hasFood) compactGuidance.push(lang === 'bn' ? 'খাবার: নিশ্চিতের পর প্রস্তুতিতে ৩০ মিনিট; এরপর রাইডার সংগ্রহ করবেন, পৌঁছানোর সময় দূরত্বনির্ভর।' : 'Food: allow 30 minutes for preparation after confirmation; travel time depends on distance.');
+    if (lines.some(isGrocery)) compactGuidance.push(lang === 'bn' ? 'মুদি: প্রতি কেজিতে ৳২০ অতিরিক্ত; মজুত ও দাম দোকান নিশ্চিত করবে।' : 'Grocery: Tk 20 per kg extra; shop confirms stock and price.');
+    if (lines.some(isMedicine)) compactGuidance.push(lang === 'bn' ? 'ওষুধ: প্রেসক্রিপশন ফার্মাসিস্ট যাচাই করবেন।' : 'Medicine: a pharmacist checks prescription items.');
+    if (lines.some(isPreorder)) compactGuidance.push(lang === 'bn' ? 'আগাম অর্ডার: পণ্য ও সময় WhatsApp-এ নিশ্চিত হবে।' : 'Pre-order: item and timing will be confirmed on WhatsApp.');
+    return [
+      `${lang === 'bn' ? '🛒 অর্ডার অনুরোধ' : '🛒 ORDER REQUEST'} · ${reference}`,
+      `${text.name}: ${name} · ${text.phone}: +${normalizedPhone}`,
+      `${text.address}: ${address}`,
+      `${text.area}: ${clean(deliveryArea.name)}${clean(deliveryArea.unionName) ? ` · ${clean(deliveryArea.unionName)}` : ''}`,
+      instructions ? `${text.instructions}: ${instructions}` : '',
+      `${lang === 'bn' ? 'পণ্য' : 'Items'}:`,
+      ...compactItems,
+      ...compactGuidance,
+      `${text.delivery}: ${money(deliveryFee, lang)}${groceryFee > 0 ? ` (${text.groceryWeight} ${money(groceryFee, lang)})` : ''} · ${text.estimatedTotal}: ${subtotal === null ? text.priceTbd : money(subtotal + deliveryFee, lang)}`,
+      lang === 'bn' ? 'দাম ও মজুত যাচাই সাপেক্ষে। পাঠাতে WhatsApp-এ Send চাপুন; পাঠানো না হলে অর্ডার পৌঁছায়নি।' : 'Stock and prices require confirmation. Press Send in WhatsApp; until then the request has not been received.',
+    ].filter(Boolean).join('\n');
+  }
 
   const date = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-BD', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Dhaka' }).format(createdAt);
   const itemText = lines.map(({ product, qty, unitPrice, unitLabel, selectedOption, lineTotal }, index) => [
