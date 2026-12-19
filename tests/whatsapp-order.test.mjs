@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl, normalizeBangladeshMobile } from '../whatsapp-order.js';
+const sample={customer:{name:'Rahim',phone:'01712345678',address:'Amishapara'},cart:[{id:'pizza',qty:2,variantSize:'8"'}],products:[{id:'pizza',name:'Ayojon Special Pizza',shop:'Ayojon',price:550,unit:'piece',variants:[{label:'8"',price:550,unit:'piece'}]}],deliveryArea:{name:'Amishapara',fee:90},reference:'AB-WA-1234',createdAt:new Date('2026-12-19T06:00:00Z')};
+const message=(overrides={})=>buildWhatsAppOrderMessage({...sample,...overrides});
+test('Bengali compact message uses Bengali item quantity digits',()=>assert.match(message({locale:'bn',compact:true}),/×২/));
+test('English compact message uses English item quantity digits',()=>assert.match(message({locale:'en',compact:true}),/×2/));
+test('Bengali compact summary formats subtotal with Bengali numerals',()=>assert.match(message({locale:'bn',compact:true}),/৳১,১০০/));
+test('English compact summary formats estimated total',()=>assert.match(message({locale:'en',compact:true}),/৳1,190/));
+test('food order includes preparation and travel guidance',()=>assert.match(message({locale:'bn',compact:true}),/প্রস্তুতিতে ৩০ মিনিট/));
+test('grocery order includes per-kilogram fee guidance',()=>{const r=message({locale:'en',compact:true,cart:[{id:'rice',qty:2}],products:[{id:'rice',name:'Rice',shop:'Amar Bazar Grocery',customPrice:true,unit:'kg'}]});assert.match(r,/Tk 20 per kg/)});
+test('medicine order includes pharmacist review guidance',()=>{const r=message({locale:'bn',compact:true,cart:[{id:'med',qty:1}],products:[{id:'med',name:'Medicine',shop:'Amar Bazar Medicine',kind:'medicine',customPrice:true,unit:'pack'}]});assert.match(r,/ফার্মাসিস্ট যাচাই করবেন/)});
+test('preorder guidance is specific to preorder items',()=>{const r=message({locale:'en',compact:true,cart:[{id:'gift',qty:1}],products:[{id:'gift',name:'Gift',shop:'Amar Bazar Pre-Order',customPrice:true,unit:'item'}]});assert.match(r,/Pre-order:/);assert.doesNotMatch(r,/Food: allow/)});
+test('unknown price is requested without fabricating an estimated total',()=>{const r=message({locale:'bn',compact:true,cart:[{id:'rice',qty:3}],products:[{id:'rice',name:'Miniket Rice',shop:'Amar Bazar Grocery',customPrice:true,unit:'kg'}]});assert.match(r,/দাম WhatsApp-এ নিশ্চিত হবে/);assert.match(r,/দাম জানা পণ্যের মোট/)});
+test('phone number and order reference remain English digits in Bengali message',()=>{const r=message({locale:'bn',compact:true});assert.match(r,/\+8801712345678/);assert.match(r,/AB-WA-1234/)});
+test('Bangladesh mobile number normalizes to country code',()=>assert.equal(normalizeBangladeshMobile('01712345678'),'8801712345678'));
+test('WhatsApp URL encodes Bengali message text',()=>assert.match(decodeURIComponent(buildWhatsAppOrderUrl('8801884989479','অর্ডার')),/text=অর্ডার/));
