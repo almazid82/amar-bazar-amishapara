@@ -408,3 +408,5 @@ body.locked .shopping-bottom-bar{display:none!important}
   .category-menu-drawer{width:min(340px,88vw)}
   .category-menu-head{padding-top:calc(16px + env(safe-area-inset-top))}
 }
+
+@media(max-width:700px){html{scroll-padding-top:96px}#market,#products,#location,#support,#how{scroll-margin-top:96px}.header-actions #adminOpen{display:none}}
