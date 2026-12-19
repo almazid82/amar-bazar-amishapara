@@ -137,20 +137,24 @@ function featuredRestaurantSlides(){
     const pinned=items.find(product=>featuredRestaurantIds.includes(product.id));
     const available=items.filter(isProductAvailableNow);
     const preferred=available.filter(p=>p.featured).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999));
-    return pinned||preferred[0]||available[0]||items[0];
+    return(pinned&&isProductAvailableNow(pinned)?pinned:null)||preferred[0]||available[0]||pinned||items[0];
   }).filter(Boolean).map(product=>{const slide=productCarouselSlide(product);if(restaurantFeaturedPhotoOverrides[product.id])slide.image=restaurantFeaturedPhotoOverrides[product.id];return slide});
 }
-function featuredGrocerySlides(){return products.filter(p=>p.shop==='Amar Bazar Grocery'&&p.category!=='medicine-request'&&p.featuredRank>0).sort((a,b)=>a.featuredRank-b.featuredRank).slice(0,6).map(productCarouselSlide)}
+const groceryCarouselProductIds=['amar-bazar-grocery-miniket-rice','amar-bazar-grocery-lpg-gas-cylinder','amar-bazar-grocery-chicken-whole','amar-bazar-grocery-rui-fish','amar-bazar-grocery-seasonal-vegetables','amar-bazar-grocery-coca-cola','amar-bazar-grocery-soybean-oil','amar-bazar-grocery-masoor-dal','amar-bazar-grocery-potato','amar-bazar-grocery-eggs','amar-bazar-grocery-bottled-water','amar-bazar-grocery-biscuits','amar-bazar-grocery-pepsi','amar-bazar-grocery-mojo','amar-bazar-grocery-sprite'];
+function featuredGrocerySlides(){const selected=groceryCarouselProductIds.map(id=>products.find(product=>product.id===id)).filter(Boolean),used=new Set(selected.map(product=>product.id)),rest=products.filter(product=>product.shop==='Amar Bazar Grocery'&&product.category!=='medicine-request'&&!used.has(product.id)).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999));return[...selected,...rest].slice(0,15).map(productCarouselSlide)}
 const featuredDrinkIds=['amar-bazar-grocery-bottled-water','amar-bazar-grocery-coca-cola','amar-bazar-grocery-pepsi','amar-bazar-grocery-mojo','amar-bazar-grocery-sprite','amar-bazar-grocery-mountain-dew','dhanshiri-hotel-restaurant-5','foodi-goodi-oporajita-tea','foods-hub-fresh-lemonade-juice','foodi-goodi-regular-coffee'];
-function featuredDrinkSlides(){return featuredDrinkIds.map(id=>products.find(product=>product.id===id)).filter(Boolean).map(productCarouselSlide)}
+const drinkMenuWords=/drink|beverage|juice|lassi|shake|coffee|tea|water|cola|pepsi|mojo|sprite|mountain dew|lemonade|ghawha|oporajita|পানীয়|পানীয়|শরবত|জুস|লাচ্ছি|কফি|চা|পানি/i;
+function isDrinkProduct(product){return product.category==='drinks'||product.menuCategory==='Drinks & Beverages'||drinkMenuWords.test(`${product.name||''} ${product.nameBn||''} ${product.menuCategory||''}`)}
+function featuredDrinkSlides(){const selected=featuredDrinkIds.map(id=>products.find(product=>product.id===id)).filter(product=>product&&isDrinkProduct(product)),used=new Set(selected.map(product=>product.id)),rest=products.filter(product=>isDrinkProduct(product)&&!used.has(product.id)).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999));return[...selected,...rest].map(productCarouselSlide)}
+function featuredMarketProductSlides(){const selected=[...featuredGrocerySlides().slice(0,6),...featuredRestaurantSlides().slice(0,4),...featuredSnackSlides().slice(0,2),...featuredDrinkSlides().slice(0,2),products.find(product=>product.id==='live-bakery-fruit-cake-large')].filter(Boolean),seen=new Set();return selected.filter(product=>!seen.has(product.id)&&seen.add(product.id)).map(productCarouselSlide)}
 const snackMenuWords=/snack|starter|appetizer|momo|fuchka|chotpoti|jhalmuri|bhelpuri|fries?|wings?|roll|patty|patties|bun|bakarkhani|paratha|shawarma|burger|sandwich|popcorn|puff|pastry|meat\s?box|meatbox|naga\s?mix/i;
 function isSnackProduct(product){const shop=product.shop||'',detail=`${product.name||''} ${product.menuCategory||''}`;return product.category==='snacks'||shop==='Live Bakery'||shop==='Tripti Fuchka, Chotpoti House & Jhalmuri'||(shop===DHANSHIRI_SHOP&&Boolean(product.serviceWindow))||(product.restaurant&&snackMenuWords.test(detail))}
 const featuredSnackIds=['halftime-updated-spicy-chicken','halftime-updated-regular-nachos','halftime-updated-special-nachos','foods-hub-naga-mix-meatbox','halftime-updated-bbq-wings-6-pcs-','halftime-updated-crispy-wings-6-pcs-'];
-function featuredSnackSlides(){const selected=featuredSnackIds.map(id=>products.find(product=>product.id===id)).filter(Boolean),used=new Set(selected.map(product=>product.id)),rest=products.filter(product=>isSnackProduct(product)&&!used.has(product.id)).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999));return[...selected,...rest].slice(0,12).map(productCarouselSlide)}
+function featuredSnackSlides(){const selected=featuredSnackIds.map(id=>products.find(product=>product.id===id)).filter(Boolean),used=new Set(selected.map(product=>product.id)),rest=products.filter(product=>isSnackProduct(product)&&!used.has(product.id)).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999));return[...selected,...rest].map(productCarouselSlide)}
 const groceryCategoryMenus={drinks:['Drinks & Beverages','Tea, Drinks & Snacks'],rice:['Rice & Grains'],spices:['Spices'],daily:['Home & Personal Care','Eggs & Dairy','Bakery & Breakfast']};
 function productSearchText(product){return [product.name,product.nameBn,translatedProductName(product),t(product.name),product.shop,t(product.shop),product.category,t(product.category),product.menuCategory,t(product.menuCategory),...(product.searchAliases||[])].filter(Boolean).join(' ').toLocaleLowerCase()}
 const foodSearchSynonyms={'pizza':['pizza','পিৎজা','পিজ্জা','পিজা'],'পিৎজা':['pizza','পিৎজা','পিজ্জা','পিজা'],'পিজ্জা':['pizza','পিৎজা','পিজ্জা','পিজা'],'burger':['burger','বার্গার'],'বার্গার':['burger','বার্গার'],'biryani':['biryani','বিরিয়ানি','বিরিয়ানী','কাচ্চি'],'বিরিয়ানি':['biryani','বিরিয়ানি','বিরিয়ানী','কাচ্চি'],'kacchi':['kacchi','কাচ্চি','biryani','বিরিয়ানি'],'কাচ্চি':['kacchi','কাচ্চি','biryani','বিরিয়ানি'],'momo':['momo','মোমো'],'মোমো':['momo','মোমো'],'fuchka':['fuchka','ফুচকা'],'ফুচকা':['fuchka','ফুচকা'],'chicken':['chicken','চিকেন','মুরগি'],'চিকেন':['chicken','চিকেন','মুরগি'],'coffee':['coffee','কফি'],'কফি':['coffee','কফি'],'cake':['cake','কেক'],'কেক':['cake','কেক'],'shawarma':['shawarma','শাওয়ারমা'],'শাওয়ারমা':['shawarma','শাওয়ারমা']};
-function productSearchMatches(product,query){const q=query.trim().toLocaleLowerCase();if(!q)return true;const text=productSearchText(product);if(text.includes(q))return true;const tokens=q.split(/\\s+/).filter(Boolean);return tokens.every(token=>(foodSearchSynonyms[token]||[token]).some(term=>text.includes(term)))}
+function productSearchMatches(product,query){const q=query.trim().toLocaleLowerCase();if(!q)return true;if(/^(?:drinks?|beverages?|পানীয়|পানীয়|পানীয়সমূহ|পানীয়সমূহ)$/i.test(q))return isDrinkProduct(product);const text=productSearchText(product);if(text.includes(q))return true;const tokens=q.split(/\s+/).filter(Boolean);return tokens.every(token=>(foodSearchSynonyms[token]||[token]).some(term=>text.includes(term)))}
 function productMatchesCategory(product,category){
   if(category==='all')return product.category!=='medicine-request';
   if(category==='restaurants')return Boolean(product.restaurant)&&product.category!=='medicine-request';
@@ -166,13 +170,17 @@ function productMatchesCategory(product,category){
 function marketCarouselSlides(){
   if(marketCarouselOverride==='preorder'||state.category==='preorder')return preorderSlides;
   if(state.category==='medicines')return medicineSlides;
-  if(state.category==='restaurants'||state.category==='food'||state.category==='snacks'||state.category==='drinks')return restaurantStorySlides();
-  if(state.category==='groceries'||['rice','oil','spices','daily'].includes(state.category))return groceryStorySlides;
-  return marketStorySlides();
+  if(state.category==='restaurants')return restaurantStorySlides();
+  if(state.category==='groceries')return featuredGrocerySlides();
+  if(state.category==='all')return featuredMarketProductSlides();
+  if(state.category==='food')return featuredRestaurantSlides();
+  if(state.category==='snacks')return featuredSnackSlides();
+  if(state.category==='drinks')return featuredDrinkSlides();
+  return products.filter(product=>productMatchesCategory(product,state.category)&&product.category!=='medicine-request').sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999)).map(productCarouselSlide);
 }
 function openCarouselDestination(slide){
   if(slide.action==='hospital'){state.category='medicines';state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();requestAnimationFrame(()=>document.querySelector('#medicineHospitalCard')?.scrollIntoView({behavior:'smooth',block:'center'}));return}
-  if(slide.product){const product=slide.product;state.search='';$('#searchInput').value='';state.category=product.restaurant?'restaurants':product.shop==='Amar Bazar Grocery'?'groceries':product.category;marketCarouselOverride='';state.expandedShops.add(product.shop);renderCategories();renderProducts();requestAnimationFrame(()=>document.getElementById(`product-card-${product.id}`)?.scrollIntoView({behavior:'smooth',block:'center'}));return}
+  if(slide.product){const product=slide.product;state.search='';$('#searchInput').value='';state.selectedRestaurant=null;state.category=product.restaurant?'restaurants':product.shop==='Amar Bazar Grocery'?'groceries':product.category;marketCarouselOverride='';state.expandedShops.add(product.shop);renderCategories();renderProducts();requestAnimationFrame(()=>document.getElementById(`product-card-${product.id}`)?.scrollIntoView({behavior:'smooth',block:'center'}));return}
   if(slide.action==='restaurants'){state.category='restaurants';state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}));return}
   if(slide.action==='groceries'){state.category='groceries';state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}));return}
   if(slide.action==='medicine-photo'){state.category='medicines';state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();requestAnimationFrame(()=>{document.querySelector('.medicine-photo-panel')?.scrollIntoView({behavior:'smooth',block:'center'});document.querySelector('label[for="medicinePhoto"]')?.focus({preventScroll:true})});return}
@@ -216,7 +224,7 @@ function dhanshiriStatusKey(){const minute=bangladeshMinutesNow();if(minute>=360
 function renderProducts(){
   const q=state.search.trim().toLowerCase();
   const medicineShop='Amar Bazar Medicine';
-  const list=products.filter(p=>productMatchesCategory(p,state.category)&&(!state.selectedRestaurant||q||p.shop===state.selectedRestaurant)&&productSearchMatches(p,q));
+  const list=products.filter(p=>(q?p.category!=='medicine-request':productMatchesCategory(p,state.category))&&(!state.selectedRestaurant||q||p.shop===state.selectedRestaurant)&&productSearchMatches(p,q));
   renderMarketCarousel();
   const groceryShop='Amar Bazar Grocery';
   const shopOrder=['Ayojon Restaurant','Half Time Cafe','Foods Hub','Royal Restaurant & Kebab Ghor','Dhaka Kacchi Bhai','Kacchi Ghor','Haji Biryani','Foodi Goodi','Tripti Fuchka, Chotpoti House & Jhalmuri','Dhanshiri Hotel & Restaurant','Live Bakery'];
