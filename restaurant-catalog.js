@@ -139,7 +139,7 @@ const menus = [
       ['Roti (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-naan-roti-afternoon-v1.jpg', false, 'afternoon'],
       ['Paratha (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-paratha-afternoon-v1.jpg', false, 'afternoon']
     ]
-  }
+  },
   {
     shop: 'Ayojon Sweets',
     items: [
