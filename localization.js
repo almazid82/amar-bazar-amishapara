@@ -437,6 +437,8 @@ Object.assign(textBn, {
   'Available during the evening menu':'সন্ধ্যার মেনুর সময় পাওয়া যাবে',
   'Call':'ফোন',
   'Amishapara, Sonaimuri, Noakhali':'আমিশাপাড়া, সোনাইমুড়ী, নোয়াখালী',
+  'Breakfast and afternoon snack items can be ordered at any time. The restaurant will confirm availability.':'সকালের নাশতা ও বিকেলের খাবার যেকোনো সময় অর্ডার করা যাবে। খাবারের প্রাপ্যতা রেস্টুরেন্ট নিশ্চিত করবে।',
+  'Breakfast and evening items can be ordered at any time. The restaurant will confirm availability.':'সকালের ও সন্ধ্যার খাবার যেকোনো সময় অর্ডার করা যাবে। খাবারের প্রাপ্যতা রেস্টুরেন্ট নিশ্চিত করবে।',
   'A restaurant menu item in your cart is no longer available. Remove it to continue.':'আপনার কার্টের একটি রেস্টুরেন্টের খাবার এখন আর পাওয়া যাচ্ছে না। অর্ডার চালিয়ে যেতে সেটি সরিয়ে দিন।',
   'Partner menu price · stock and final total confirmed by the shop':'পার্টনার রেস্টুরেন্টের মেনু অনুযায়ী দাম · মজুত ও চূড়ান্ত মোট দোকান নিশ্চিত করবে',
   'Menu and prices transcribed from the supplied partner menu · availability confirmed by phone.':'দেওয়া মেনু অনুযায়ী খাবার ও দাম · ফোনে প্রাপ্যতা নিশ্চিত হবে',
