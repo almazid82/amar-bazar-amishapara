@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#174d32" />
   <title>Amar Bazar — Local market, delivered</title>
-  <link rel="stylesheet" href="styles.css?v=restaurant-hours-v1" />
+  <link rel="stylesheet" href="styles.css?v=medicine-hospital-v1" />
 </head>
 <body>
   <div class="announcement"><span class="pulse-dot"></span> Amar Bazar for Amishapara Bazar <span class="announcement-sep">·</span> Orders are confirmed after shop and customer verification</div>
@@ -47,6 +47,19 @@
       <section class="medicine-tools" id="medicineTools" hidden aria-labelledby="medicineToolsTitle">
         <div class="medicine-shop-head"><div class="medicine-brand-lockup" aria-label="Amar Bazar Medicine"><span class="medicine-shop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="5" transform="rotate(-35 12 12)"/><path d="m7 15 10-6M12 10v4M10 12h4"/></svg></span><span><b>আমার বাজার</b><small>MEDICINE · ওষুধ</small></span></div><div class="medicine-shop-copy"><span class="section-kicker">MEDICINE SHOP</span><h3 id="medicineToolsTitle">Search or request a medicine</h3><p>Enter the brand or generic name. Choose the amount by strip/leaf or individual tablet/capsule.</p></div></div>
         <div class="medicine-catalog-note"><strong>Medicine categories</strong><span>Prescription medicines · fever & pain · gastric & digestion · diabetes · heart health · vitamins · respiratory & allergy · skin · ENT · women’s health · bone & joint</span><small>The full live pharmacy catalog is not connected in this preview yet. Enter any brand or generic name below; a pharmacist will confirm the exact product, strength, pack, stock and price.</small></div>
+        <article class="medicine-hospital-card" id="medicineHospitalCard">
+          <div class="medicine-hospital-art"><img src="assets/market/amishapara-hospital.svg" alt="Amishapara Central Hospital illustration" /></div>
+          <div class="medicine-hospital-details">
+            <span class="medicine-hospital-kicker">NEARBY HOSPITAL</span>
+            <h3>Amishapara Central Hospital Ltd.</h3>
+            <p class="medicine-hospital-address">223Q+V9M, Madrasha Gate Lane, Amishapara, Sonaimuri, Noakhali</p>
+            <p class="medicine-hospital-note">For urgent care, call ahead to confirm services and availability.</p>
+            <div class="medicine-hospital-actions">
+              <a class="button primary" href="tel:+8801816042212">Call 01816-042212</a>
+              <a class="button ghost" href="https://www.google.com/maps/search/?api=1&query=Amishapara+Central+Hospital+Ltd%2C+223Q%2BV9M%2C+Madrasha+Gate+Lane%2C+Amishapara%2C+Sonaimuri%2C+Noakhali" target="_blank" rel="noopener noreferrer">Open location ↗</a>
+            </div>
+          </div>
+        </article>
         <form class="medicine-request-form" id="medicineRequestForm">
           <div class="medicine-form-grid">
             <div class="preorder-field"><label for="medicineName">Medicine name (brand or generic) *</label><input id="medicineName" name="medicineName" type="search" required maxlength="120" autocomplete="off" placeholder="Search or type the medicine name" /></div>
@@ -119,7 +132,7 @@
   <section class="modal account-modal" id="accountModal" aria-label="Customer account" aria-hidden="true"><div class="modal-head"><div><span class="section-kicker">YOUR ACCOUNT</span><h2>Account & orders</h2></div><button class="close-button" data-close aria-label="Close account">×</button></div><div id="accountContent"></div></section>
   <section class="modal order-history-modal" id="historyModal" aria-label="Order history" aria-hidden="true"><div class="modal-head"><div><span class="section-kicker">YOUR ACTIVITY</span><h2>Order history</h2></div><button class="close-button" data-close aria-label="Close order history">×</button></div><div id="historyContent"></div></section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="app.js?v=restaurant-hours-v1"></script>
+  <script type="module" src="app.js?v=medicine-hospital-v1"></script>
 </body>
 </html>
 

@@ -10,7 +10,7 @@ import { foodiGoodiMenu, foodiGoodiPartner } from './foodigoodi-catalog.js?v=mar
 import { amarBazarGroceryMenu } from './amar-bazar-grocery-catalog.js?v=market-slider-20261218-v6';
 import { localDeliveryAreas, deliveryUnions, deliveryUnionForName } from './delivery-areas.js?v=delivery-unions-20261218-v2';
 import { liveBakeryMenu, liveBakeryPartner } from './live-bakery-catalog.js?v=market-slider-20261218-v4';
-import { t, translatedProductName, language, setLanguage } from './localization.js?v=medicine-share-v2';
+import { t, translatedProductName, language, setLanguage } from './localization.js?v=medicine-hospital-v1';
 import { initMedicineUpload } from './medicine-upload.js?v=medicine-share-v2';
 import { initPreorder } from './preorder.js?v=medicine-share-v2';
 Object.assign(restaurantPartners, ayojonPartner);
@@ -68,6 +68,7 @@ let marketCarouselCategory='',marketCarouselIndex=0,marketCarouselTimer=null,mar
 const medicineSlides=[
   {titleBn:'ডাক্তার দেখান, প্রেসক্রিপশন নিন',titleEn:'See a doctor and get a prescription',descriptionBn:'ডাক্তারের পরামর্শে প্রেসক্রিপশন তৈরি হয়—প্রয়োজনীয় ওষুধের তালিকা সেখান থেকেই শুরু।',descriptionEn:'A doctor writes the prescription, setting out the medicine the patient needs.',captionBn:'ডাক্তারের প্রেসক্রিপশন',captionEn:'Doctor’s prescription',image:'assets/market/medicine-doctor-village.png',action:'medicine'},
   {titleBn:'প্রেসক্রিপশনের ছবি পাঠান',titleEn:'Send a photo of the prescription',descriptionBn:'কাস্টমার প্রেসক্রিপশনের ছবি তুলে আমার বাজারে পাঠান। ফার্মেসি নাম, শক্তি ও পরিমাণ যাচাই করে।',descriptionEn:'The customer sends a clear prescription photo; the pharmacy checks the medicine, strength and quantity.',captionBn:'ছবি তুলে অনুরোধ পাঠান',captionEn:'Share a prescription photo',image:'assets/medicine/prescription-share.png',action:'medicine'},
+  {titleBn:'আমিশাপাড়া সেন্ট্রাল হসপিটাল',titleEn:'Amishapara Central Hospital',descriptionBn:'আমিশাপাড়া, সোনাইমুড়ীতে হাসপাতাল। জরুরি চিকিৎসার জন্য যাওয়ার আগে ফোন করে সেবা ও প্রাপ্যতা নিশ্চিত করুন।',descriptionEn:'Hospital in Amishapara, Sonaimuri. Call ahead to confirm services and availability for urgent care.',captionBn:'হাসপাতালের ঠিকানা ও ফোন',captionEn:'Hospital address and phone',image:'assets/market/amishapara-hospital.svg',action:'hospital'},
   {titleBn:'ফার্মেসি থেকে আপনার দরজায়',titleEn:'From the pharmacy to your door',descriptionBn:'ফার্মেসি ওষুধ প্রস্তুত করে, সবুজ পোশাকের রাইডার তা আপনার হাতে পৌঁছে দেয়।',descriptionEn:'The pharmacy prepares the order and a green-uniform rider brings it to the customer.',captionBn:'আমার বাজার মেডিসিন',captionEn:'Amar Bazar Medicine',image:'assets/market/medicine-service-story.png',action:'medicine'}
 ];
 const preorderSlides=[
@@ -158,6 +159,7 @@ function marketCarouselSlides(){
   return products.filter(p=>productMatchesCategory(p,state.category)&&p.category!=='medicine-request').sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999)).slice(0,8).map(productCarouselSlide);
 }
 function openCarouselDestination(slide){
+  if(slide.action==='hospital'){state.category='medicines';state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();requestAnimationFrame(()=>document.querySelector('#medicineHospitalCard')?.scrollIntoView({behavior:'smooth',block:'center'}));return}
   if(slide.product){const product=slide.product;state.search='';$('#searchInput').value='';state.category=product.restaurant?'restaurants':product.shop==='Amar Bazar Grocery'?'groceries':product.category;marketCarouselOverride='';state.expandedShops.add(product.shop);renderCategories();renderProducts();requestAnimationFrame(()=>document.getElementById(`product-card-${product.id}`)?.scrollIntoView({behavior:'smooth',block:'center'}));return}
   if(slide.action==='restaurants'){state.category='restaurants';state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}));return}
   if(slide.action==='groceries'){state.category='groceries';state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}));return}
