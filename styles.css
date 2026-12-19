@@ -353,3 +353,15 @@
 .shopping-bottom-bar>button{display:flex;min-width:0;align-items:center;gap:8px;padding:5px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}.shopping-bottom-bar>button:last-child{justify-content:flex-end}.shopping-bottom-bar b,.shopping-bottom-bar strong{display:block;font-size:11px;line-height:1.25}.shopping-bottom-bar small{display:block;max-width:110px;overflow:hidden;color:var(--muted);font-size:10px;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}.bottom-icon{color:var(--forest);font-size:23px}.bottom-cart-icon{position:relative;display:grid;place-items:center;width:54px;height:54px;margin-top:-24px;border:4px solid var(--paper);border-radius:50%;background:var(--forest);color:#fff;font-size:28px;box-shadow:0 4px 14px rgba(23,77,50,.28)}.bottom-cart-icon b{position:absolute;top:-8px;right:-7px;display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border:2px solid var(--paper);border-radius:20px;background:var(--tomato);color:#fff;font-size:10px}#bottomCart{flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0}
 @media(max-width:700px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.site-header{height:auto;min-height:64px;flex-wrap:wrap;justify-content:space-between;padding-top:6px;padding-bottom:8px;gap:6px}.header-search-slot{order:10;flex:0 0 100%;max-width:none;margin:0}.header-search-slot .search-box{max-width:none;min-height:42px}.site-header #cartOpen{display:none}}
 @media(min-width:701px){.shopping-bottom-bar{right:20px;bottom:18px;left:auto;width:min(430px,calc(100% - 40px));border:1px solid var(--line);border-radius:18px}}
+
+/* Keep the two-row mobile header clear of the sticky market shortcut row. */
+html{scroll-padding-top:128px}
+body{overflow-x:clip}
+@media(max-width:700px){
+  .site-header{min-height:108px;height:auto;overflow:visible}
+  .mobile-market-nav{top:108px;left:0;right:0;width:100%;max-width:100vw;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+  .mobile-market-nav::-webkit-scrollbar{display:none}
+  #market,#products,#location,#support,#how{scroll-margin-top:128px}
+  .hero,.market-section,.steps-section{max-width:100%;overflow-x:clip}
+  .header-search-slot,.header-search-slot .search-box{min-width:0;width:100%}
+}
