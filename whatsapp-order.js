@@ -10,7 +10,7 @@ const MESSAGES = {
     groceryGuidance: 'মুদি ডেলিভারি: এলাকার ডেলিভারি চার্জের সঙ্গে কেজিভিত্তিক প্রতিটি মুদি পণ্যে প্রতি কেজিতে ২০ টাকা যোগ হবে।',
     medicineGuidance: 'ওষুধ: ফার্মেসি সঠিক ওষুধ, শক্তি, মজুত ও দাম নিশ্চিত করবে। প্রেসক্রিপশনের ওষুধ ফার্মাসিস্ট যাচাই করবেন।',
     preorderGuidance: 'আগাম অর্ডার: বেছে নেওয়া বিকল্প, পণ্যের মজুত ও ডেলিভারির সময় হোয়াটসঅ্যাপে নিশ্চিত করা হবে।',
-    subtotal: 'পণ্যের মোট (আনুমানিক)', estimatedTotal: 'সর্বমোট (আনুমানিক)', totalAfterCheck: 'পণ্যের দাম নিশ্চিত হলে জানানো হবে',
+    subtotal: 'পণ্যের মোট (আনুমানিক)', knownSubtotal: 'দাম জানা পণ্যের মোট (আনুমানিক)', partialNote: 'এই হিসাবে দাম নিশ্চিত হওয়া পণ্যগুলোই আছে; বাকি পণ্যের দাম WhatsApp-এ নিশ্চিত হবে।', estimatedTotal: 'সর্বমোট (আনুমানিক)', totalAfterCheck: 'পণ্যের দাম নিশ্চিত হলে জানানো হবে',
     reference: 'অস্থায়ী অর্ডার নম্বর', date: 'অর্ডারের সময়',
     requestOnly: 'এটি শুধু অর্ডারের অনুরোধ। অর্ডার গ্রহণের আগে পণ্যের মজুত, দাম ও ডেলিভারি ফি আমার বাজার নিশ্চিত করবে।',
     send: 'অর্ডার পাঠাতে WhatsApp-এ পাঠান বোতাম চাপুন। না পাঠানো পর্যন্ত অর্ডারটি আমাদের কাছে পৌঁছায়নি বা নিশ্চিত হয়নি।',
@@ -27,7 +27,7 @@ const MESSAGES = {
     groceryGuidance: 'Grocery delivery: the area delivery fee applies, plus Tk 20 per kg for each kg-based grocery item.',
     medicineGuidance: 'Medicine: the pharmacy confirms the exact medicine, strength, stock and price. A pharmacist reviews prescription medicines.',
     preorderGuidance: 'Pre-orders: selected options, availability and delivery timing will be confirmed with you on WhatsApp.',
-    subtotal: 'Subtotal (estimate)', estimatedTotal: 'Estimated total', totalAfterCheck: 'To be confirmed after product prices are confirmed',
+    subtotal: 'Subtotal (estimate)', knownSubtotal: 'Known-price items subtotal (estimate)', partialNote: 'This subtotal includes only items with known prices; confirm the remaining item prices on WhatsApp.', estimatedTotal: 'Estimated total', totalAfterCheck: 'To be confirmed after product prices are confirmed',
     reference: 'Temporary order reference', date: 'Order date',
     requestOnly: 'This is an order request only. Amar Bazar must confirm product availability, prices and delivery fee before accepting it.',
     send: 'To send the order, press Send in WhatsApp. Until you press Send, we have not received or confirmed it.',
@@ -40,6 +40,7 @@ const BN_NUMBERS = new Intl.NumberFormat('bn-BD', { maximumFractionDigits: 2 });
 
 function clean(value) { return String(value ?? '').trim(); }
 function money(value, locale) { return `৳${(locale === 'bn' ? BN_NUMBERS : BDT).format(Number(value))}`; }
+function quantity(value, locale) { return (locale === 'bn' ? BN_NUMBERS : BDT).format(Number(value)); }
 function normalizeBangladeshMobile(raw) {
   const compact = clean(raw).replace(/[\s()-]/g, '');
   if (/^\+?8801[3-9]\d{8}$/.test(compact)) return compact.replace(/^\+/, '');
@@ -75,7 +76,8 @@ export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryAr
     return { product, qty: Number(row.qty), unitPrice, unitLabel, selectedOption, lineTotal: unitPrice === null ? null : unitPrice * Number(row.qty) };
   });
   const hasCustomPrice = lines.some((item) => item.unitPrice === null);
-  const subtotal = hasCustomPrice ? null : lines.reduce((sum, item) => sum + item.lineTotal, 0);
+  const knownSubtotal = lines.reduce((sum, item) => sum + (item.lineTotal ?? 0), 0);
+  const subtotal = hasCustomPrice ? null : knownSubtotal;
   const deliveryFee = Number(deliveryArea.fee);
   const baseFee = Number(deliveryArea.baseFee ?? deliveryFee);
   const groceryFee = Number(deliveryArea.groceryFee ?? 0);
@@ -98,8 +100,9 @@ export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryAr
       const shop = clean(lang === 'bn' ? product.shopBn || product.shop : product.shop);
       const medicineType = clean(lang === 'bn' ? product.medicineTypeBn || product.medicineType : product.medicineType);
       const details = [
-        `${clean(product.name)}${selectedOption ? ` (${clean(selectedOption)})` : ''} ×${qty} ${clean(unitLabel)}`.trim(),
-        unitPrice === null ? '' : money(unitPrice, lang),
+        `${clean(product.name)}${selectedOption ? ` (${clean(selectedOption)})` : ''} ×${quantity(qty, lang)} ${clean(unitLabel)}`.trim(),
+        unitPrice === null ? text.confirmPrice : `${money(unitPrice, lang)}${unitLabel ? ` / ${clean(unitLabel)}` : ''}`,
+        unitPrice === null ? '' : `${text.itemTotal}: ${money(unitPrice * qty, lang)}`,
         medicineType,
         clean(product.customerNote),
       ].filter(Boolean).join(' · ');
@@ -119,7 +122,10 @@ export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryAr
       `${lang === 'bn' ? 'পণ্য' : 'Items'}:`,
       ...compactItems,
       ...compactGuidance,
-      `${text.delivery}: ${money(deliveryFee, lang)}${groceryFee > 0 ? ` (${text.groceryWeight} ${money(groceryFee, lang)})` : ''} · ${text.estimatedTotal}: ${subtotal === null ? text.priceTbd : money(subtotal + deliveryFee, lang)}`,
+      `${hasCustomPrice ? text.knownSubtotal : text.subtotal}: ${money(knownSubtotal, lang)}`,
+      hasCustomPrice ? text.partialNote : '',
+      `${text.delivery}: ${money(deliveryFee, lang)}${groceryFee > 0 ? ` (${text.groceryWeight} ${money(groceryFee, lang)})` : ''}`,
+      `${text.estimatedTotal}: ${subtotal === null ? text.priceTbd : money(subtotal + deliveryFee, lang)}`,
       lang === 'bn' ? 'দাম ও মজুত যাচাই সাপেক্ষে। পাঠাতে WhatsApp-এ Send চাপুন; পাঠানো না হলে অর্ডার পৌঁছায়নি।' : 'Stock and prices require confirmation. Press Send in WhatsApp; until then the request has not been received.',
     ].filter(Boolean).join('\n');
   }
