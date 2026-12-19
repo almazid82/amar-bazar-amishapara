@@ -22,6 +22,16 @@ export const restaurantPartners = {
   'Dhanshiri Hotel & Restaurant': {
     nameBn: 'ধানসিঁড়ি হোটেল অ্যান্ড রেস্টুরেন্ট',
     logo: photo('dhanshiri-logo.svg')
+  },
+  'Royal Restaurant & Kebab Ghor': {
+    nameBn: 'রয়েল রেস্টুরেন্ট ও কাবাব ঘর'
+  },
+  'Live Pizza': {
+    nameBn: 'লাইভ পিজ্জা',
+    logo: photo('live-pizza-logo.svg'),
+    phone: '01805054665',
+    phoneLink: '+8801805054665',
+    location: 'Amishapara, Sonaimuri, Noakhali'
   }
 };
 
@@ -77,6 +87,32 @@ const menus = [
     ]
   },
   {
+    shop: 'Royal Restaurant & Kebab Ghor',
+    items: [
+      ['Singara', 10, 'Breakfast', 'per piece', 'assets/products/photos/restaurants/dhan-singara-v1.jpg', true, 'morning'],
+      ['Samosa', 10, 'Breakfast', 'per piece', 'assets/products/photos/restaurants/dhan-samosa-v1.jpg', false, 'morning'],
+      ['Chicken Grill', 130, 'Evening Menu', 'per serving', 'assets/products/photos/restaurants/dhan-chicken-grill-quarter-v1.jpg', true, 'evening'],
+      ['Chicken Chap', 130, 'Evening Menu', 'per serving', 'assets/products/photos/restaurants/dhan-chicken-chap-quarter-v2.jpg', false, 'evening'],
+      ['Paratha', 10, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-paratha-afternoon-v1.jpg', false, 'evening'],
+      ['Roti', 15, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-naan-roti-afternoon-v1.jpg', false, 'evening'],
+      ['Naan', 30, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-special-naan-roti-v1.jpg', false, 'evening'],
+      ['Butter Naan', 40, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-naan-roti-afternoon-v1.jpg', false, 'evening']
+    ]
+  },
+  {
+    shop: 'Live Pizza',
+    items: [
+      ['B.B.Q Pizza', 240, 'Pizza', 'per pizza', 'assets/products/photos/restaurants/live-pizza-bbq-v1.jpg', true, null, [{label:'8″',price:240},{label:'10″',price:320},{label:'12″',price:400}], 'Ingredients: olive, oregano and cheese.'],
+      ['Margarita Pizza', 230, 'Pizza', 'per pizza', 'assets/products/photos/restaurants/live-pizza-margarita-v1.jpg', false, null, [{label:'8″',price:230},{label:'10″',price:370},{label:'12″',price:450}], 'Ingredients: cheese, chicken, black olive and oregano.'],
+      ['Sausage Paradise Pizza', 250, 'Pizza', 'per pizza', 'assets/products/photos/restaurants/live-pizza-sausage-paradise-v1.jpg', false, null, [{label:'8″',price:250},{label:'10″',price:380},{label:'12″',price:470}], 'Ingredients: cheese, chicken, capsicum and oregano.'],
+      ['Naga Pizza', 250, 'Pizza', 'per pizza', 'assets/products/photos/restaurants/live-pizza-naga-v1.jpg', false, null, [{label:'8″',price:250},{label:'10″',price:320},{label:'12″',price:420}], 'Ingredients: cheese, chicken, mushroom and capsicum.'],
+      ['Mushroom Pizza', 270, 'Pizza', 'per pizza', 'assets/products/photos/restaurants/live-pizza-mushroom-v1.jpg', false, null, [{label:'8″',price:270},{label:'10″',price:350},{label:'12″',price:450}], 'Ingredients: cheese, chicken, capsicum and sauces.'],
+      ['Cheese Pizza', 240, 'Pizza', 'per pizza', 'assets/products/photos/restaurants/live-pizza-cheese-v1.jpg', false, null, [{label:'8″',price:240},{label:'10″',price:370},{label:'12″',price:450}], 'Ingredients: cheese, chicken, capsicum, tomato and oregano.'],
+      ['Shawarma', 100, 'Wraps & Burgers', 'per piece', 'assets/products/photos/live-bakery/shawarma-roll-v2.jpg', false],
+      ['Burger', 60, 'Wraps & Burgers', 'per piece', 'assets/products/photos/live-bakery/small-burger-v2.jpg', false]
+    ]
+  },
+  {
     shop: 'Dhanshiri Hotel & Restaurant',
     items: [
       ['Singara', 10, 'Breakfast', 'per piece', 'dhan-singara-v1.jpg', false, 'morning'],
@@ -103,7 +139,7 @@ const menus = [
   }
 ];
 
-export const restaurantProducts = menus.flatMap(({ shop, items }) => items.map(([name, price, menuCategory, unit, image, featured, serviceWindow], index) => ({
+export const restaurantProducts = menus.flatMap(({ shop, items }) => items.map(([name, price, menuCategory, unit, image, featured, serviceWindow, variants, customPriceNote], index) => ({
   id: `${shop.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index + 1}`,
   name,
   shop,
@@ -117,5 +153,6 @@ export const restaurantProducts = menus.flatMap(({ shop, items }) => items.map((
   restaurant: true,
   featured: Boolean(featured),
   serviceWindow: serviceWindow || null,
-  priceNote: 'Partner menu price · stock and final total confirmed by the shop'
+  ...(variants?.length ? { variants } : {}),
+  priceNote: customPriceNote || 'Partner menu price · stock and final total confirmed by the shop'
 })));

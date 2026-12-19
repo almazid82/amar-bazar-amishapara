@@ -1,6 +1,6 @@
 import { webConfig } from './web-config.js';
 import { buildWhatsAppOrderUrl } from './whatsapp-order.js?v=food-images-20261218-v13';
-import { language } from './localization.js?v=delivery-bilingual-v3';
+import { language } from './localization.js?v=delivery-bilingual-v4';
 
 const copy = {
   en: {

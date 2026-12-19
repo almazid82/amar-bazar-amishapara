@@ -1,5 +1,5 @@
-import { initPreorder } from './preorder.js?v=preorder-inline-bilingual-v1';
-import { language, setLanguage, t } from './localization.js?v=delivery-bilingual-v3';
+import { initPreorder } from './preorder.js?v=preorder-inline-bilingual-v2';
+import { language, setLanguage, t } from './localization.js?v=delivery-bilingual-v4';
 
 const storySlides = [
   {
