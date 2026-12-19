@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#174d32" />
   <title>Amar Bazar — Local market, delivered</title>
-  <link rel="stylesheet" href="styles.css?v=market-slider-20261218-v8" />
+  <link rel="stylesheet" href="styles.css?v=medicine-share-v2" />
 </head>
 <body>
   <div class="announcement"><span class="pulse-dot"></span> Amar Bazar for Amishapara Bazar <span class="announcement-sep">·</span> Orders are confirmed after shop and customer verification</div>
@@ -59,7 +59,29 @@
           <div class="medicine-request-actions"><button class="button primary" type="submit">Add medicine request to cart</button><span>Price is not shown. Confirmed with the pharmacy before order acceptance.</span></div>
           <p class="medicine-status" id="medicineRequestStatus" role="status" aria-live="polite"></p>
         </form>
-        <div class="medicine-photo-panel"><div><strong>Have a prescription or medicine photo?</strong><p>Take a photo or choose a file so the pharmacy can identify the requested item.</p></div><label class="medicine-upload-label" for="medicinePhoto">Choose / take photo</label><input id="medicinePhoto" type="file" accept="image/*,.pdf,application/pdf" capture="environment"/><div class="medicine-photo-preview" id="medicinePhotoPreview" hidden></div><button class="button ghost" type="button" id="sendMedicinePhoto">Send request and photo via WhatsApp</button><p class="medicine-status" id="medicinePhotoStatus" role="status" aria-live="polite">If WhatsApp cannot receive the file directly, attach it in the chat after it opens.</p></div>
+        <div class="medicine-photo-panel">
+          <div><strong>Have a prescription or medicine photo?</strong><p>Choose a saved photo or PDF from your gallery/files, or take a new photo with your camera.</p></div>
+          <input id="medicinePhoto" type="file" accept="image/*,.pdf,application/pdf"/><label class="medicine-upload-label" for="medicinePhoto">Choose from gallery / files</label>
+          <input id="medicineCamera" type="file" accept="image/*" capture="environment"/><label class="medicine-upload-label" for="medicineCamera">Take a photo</label>
+          <div class="medicine-photo-preview" id="medicinePhotoPreview" data-medicine-dynamic hidden>
+            <span id="medicineFileImage"></span><div class="medicine-file-info"><b id="medicineFileName"></b><small id="medicineFileType"></small></div>
+          </div>
+          <button class="button ghost medicine-remove-file" id="removeMedicinePhoto" type="button" hidden>Remove selected file</button>
+          <p class="medicine-share-help">To send the file, choose WhatsApp from the share menu, then select Amar Bazar: 01884-989479. The direct chat link sends text; attach the file in that chat.</p>
+          <div class="medicine-photo-actions">
+            <button class="button whatsapp-order-button" type="button" id="sendMedicinePhoto" disabled>Share photo/document with WhatsApp</button>
+            <a class="button ghost" id="openMedicineChat" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open Amar Bazar chat</a>
+          </div>
+          <p class="medicine-status" id="medicinePhotoStatus" data-medicine-dynamic role="status" aria-live="polite"></p>
+          <details class="medicine-message-details">
+            <summary>Review the medicine message</summary>
+            <label class="sr-only" for="medicineMessagePreview">Medicine request message</label>
+            <textarea id="medicineMessagePreview" rows="7" readonly></textarea>
+            <button class="button ghost" id="copyMedicineMessage" type="button">Copy message if needed</button>
+            <small>If WhatsApp shares only the file, paste this message in the same chat.</small>
+          </details>
+          <p class="medicine-send-note">Nothing is sent until you press Send in WhatsApp.</p>
+        </div>
         <p class="medicine-safety-note">Prescription items are checked by a pharmacist. Uploading a photo is only a request; it does not confirm a medicine, price or order.</p>
       </section>
       <div class="product-grid" id="products"></div>
@@ -97,7 +119,7 @@
   <section class="modal account-modal" id="accountModal" aria-label="Customer account" aria-hidden="true"><div class="modal-head"><div><span class="section-kicker">YOUR ACCOUNT</span><h2>Account & orders</h2></div><button class="close-button" data-close aria-label="Close account">×</button></div><div id="accountContent"></div></section>
   <section class="modal order-history-modal" id="historyModal" aria-label="Order history" aria-hidden="true"><div class="modal-head"><div><span class="section-kicker">YOUR ACTIVITY</span><h2>Order history</h2></div><button class="close-button" data-close aria-label="Close order history">×</button></div><div id="historyContent"></div></section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="app.js?v=market-slider-20261218-v15"></script>
+  <script type="module" src="app.js?v=medicine-share-v2"></script>
 </body>
 </html>
 

@@ -168,8 +168,8 @@ export function translatedProductName(product){return currentLanguage==='bn'?(pr
 export function setLanguage(value){currentLanguage=value==='bn'?'bn':'en';localStorage.setItem('amarLanguage',currentLanguage);document.documentElement.lang=currentLanguage;applyStaticTranslations();document.querySelectorAll('[data-language]').forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.language===currentLanguage));button.classList.toggle('active',button.dataset.language===currentLanguage)})}
 export function applyStaticTranslations(){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
-  while((node=walker.nextNode())){const parent=node.parentElement;if(!parent||parent.closest('script,style,svg,textarea,input,#products,#categories,.language-toggle'))continue;if(!originalNodes.has(node))originalNodes.set(node,node.nodeValue);const original=originalNodes.get(node);const trimmed=original.trim();if(!trimmed)continue;const leading=original.match(/^\s*/)?.[0]||'',trailing=original.match(/\s*$/)?.[0]||'';node.nodeValue=leading+t(trimmed)+trailing;}
-  document.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(element=>{for(const attr of ['placeholder','aria-label','title','alt'])if(element.hasAttribute(attr)){let values=originalAttributes.get(element);if(!values){values={};originalAttributes.set(element,values)}if(!(attr in values))values[attr]=element.getAttribute(attr);element.setAttribute(attr,t(values[attr]))}});
+  while((node=walker.nextNode())){const parent=node.parentElement;if(!parent||parent.closest('script,style,svg,textarea,input,#products,#categories,.language-toggle,[data-medicine-dynamic]'))continue;if(!originalNodes.has(node))originalNodes.set(node,node.nodeValue);const original=originalNodes.get(node);const trimmed=original.trim();if(!trimmed)continue;const leading=original.match(/^\s*/)?.[0]||'',trailing=original.match(/\s*$/)?.[0]||'';node.nodeValue=leading+t(trimmed)+trailing;}
+  document.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(element=>{if(element.closest('[data-medicine-dynamic]'))return;for(const attr of ['placeholder','aria-label','title','alt'])if(element.hasAttribute(attr)){let values=originalAttributes.get(element);if(!values){values={};originalAttributes.set(element,values)}if(!(attr in values))values[attr]=element.getAttribute(attr);element.setAttribute(attr,t(values[attr]))}});
   const toggle=document.querySelector('.language-toggle');if(toggle)toggle.setAttribute('aria-label',currentLanguage==='bn'?'ভাষা নির্বাচন':'Choose language');document.title=t('Amar Bazar — Local market, delivered');
 }
 if(document.body)new MutationObserver(()=>applyStaticTranslations()).observe(document.body,{childList:true,subtree:true});
@@ -219,9 +219,36 @@ Object.assign(textBn, {
   'Enter a medicine name and a whole-number quantity.':'ওষুধের নাম ও পূর্ণ সংখ্যায় পরিমাণ লিখুন।',
   'Have a prescription or medicine photo?':'প্রেসক্রিপশন বা ওষুধের ছবি আছে?',
   'Take a photo or choose a file so the pharmacy can identify the requested item.':'ফার্মেসি যেন ওষুধটি শনাক্ত করতে পারে, ছবি তুলুন বা ফাইল বেছে নিন।',
+  'Choose a saved photo or PDF from your gallery/files, or take a new photo with your camera.':'গ্যালারি বা ফাইল থেকে ছবি/PDF বাছুন, অথবা ক্যামেরায় নতুন ছবি তুলুন।',
+  'Choose from gallery / files':'গ্যালারি / ফাইল থেকে বাছুন','Take a photo':'ছবি তুলুন',
   'Choose / take photo':'ছবি বাছুন / তুলুন',
   'Send request and photo via WhatsApp':'অনুরোধ ও ছবি WhatsApp-এ পাঠান',
-  'If WhatsApp cannot receive the file directly, attach it in the chat after it opens.':'WhatsApp-এ সরাসরি ফাইল না গেলে, চ্যাট খুললে সেখানে ফাইলটি যুক্ত করুন।',
+  'Share photo/document with WhatsApp':'ছবি/ডকুমেন্ট WhatsApp-এ শেয়ার করুন','Open Amar Bazar chat':'আমার বাজারের চ্যাট খুলুন',
+  'Remove selected file':'বাছাই করা ফাইল বাদ দিন',
+  'Selected PDF document':'বাছাই করা PDF ডকুমেন্ট',
+  'To send the file, choose WhatsApp from the share menu, then select Amar Bazar: 01884-989479. The direct chat link sends text; attach the file in that chat.':'ফাইল পাঠাতে শেয়ার মেনুতে WhatsApp বেছে আমার বাজারের ০১৮৮৪-৯৮৯৪৭৯ নম্বর নির্বাচন করুন। সরাসরি চ্যাটের লিংকে শুধু বার্তা যাবে; সেই চ্যাটে ফাইলটি যুক্ত করুন।',
+  'Review the medicine message':'ওষুধের অনুরোধের বার্তাটি দেখুন',
+  'Medicine request message':'ওষুধের অনুরোধের বার্তা',
+  'Copy message if needed':'প্রয়োজনে বার্তা কপি করুন',
+  'If WhatsApp shares only the file, paste this message in the same chat.':'WhatsApp-এ শুধু ফাইল গেলে একই চ্যাটে এই বার্তাটি পেস্ট করুন।',
+  'Nothing is sent until you press Send in WhatsApp.':'WhatsApp-এ পাঠান বোতাম না চাপা পর্যন্ত কোনো অনুরোধ পাঠানো হবে না।',
+  'Enter a whole-number quantity of at least 1.':'পরিমাণে ১ বা তার বেশি পূর্ণ সংখ্যা লিখুন।',
+  'Choose a non-empty image or PDF up to 10 MB.':'১০ MB বা তার কম আকারের ছবি বা PDF বাছুন; খালি ফাইল পাঠানো যাবে না।',
+  'File ready. Choose WhatsApp when sharing, then select Amar Bazar at 01884-989479.':'ফাইল প্রস্তুত। শেয়ার করার সময় WhatsApp বেছে আমার বাজারের ০১৮৮৪-৯৮৯৪৭৯ নম্বর নির্বাচন করুন।',
+  'File removed. Choose another photo or document.':'ফাইল বাদ দেওয়া হয়েছে। অন্য ছবি বা ডকুমেন্ট বাছুন।',
+  'This browser cannot share files. Open Amar Bazar chat below, attach the selected file there and press Send.':'এই ব্রাউজারে ফাইল শেয়ার করা যাচ্ছে না। নিচে আমার বাজারের চ্যাট খুলে বাছাই করা ফাইলটি যুক্ত করুন, তারপর পাঠান চাপুন।',
+  'Choose WhatsApp, then Amar Bazar at 01884-989479. Review the attachment and message before sending.':'WhatsApp বেছে আমার বাজারের ০১৮৮৪-৯৮৯৪৭৯ নম্বর নির্বাচন করুন। পাঠানোর আগে ফাইল ও বার্তাটি দেখে নিন।',
+  'The share menu has closed. Amar Bazar receives your request only after you press Send in WhatsApp.':'শেয়ার মেনু বন্ধ হয়েছে। WhatsApp-এ পাঠান চাপলেই আমার বাজার আপনার অনুরোধ পাবে।',
+  'Sharing cancelled. Your selected file is still here.':'শেয়ার করা বাতিল হয়েছে। বাছাই করা ফাইলটি এখানেই আছে।',
+  'File sharing did not complete. Open Amar Bazar chat below and attach the file there.':'ফাইল শেয়ার সম্পন্ন হয়নি। নিচে আমার বাজারের চ্যাট খুলে সেখানে ফাইলটি যুক্ত করুন।',
+  'The WhatsApp link could not be prepared. Call 01884-989479 for help.':'WhatsApp লিংক তৈরি করা যায়নি। সহায়তার জন্য ০১৮৮৪-৯৮৯৪৭৯ নম্বরে ফোন করুন।',
+  'The chat link includes your message only. Attach your selected photo/PDF in WhatsApp and press Send.':'চ্যাটের লিংকে শুধু বার্তাটি আছে। WhatsApp-এ বাছাই করা ছবি/PDF যুক্ত করে পাঠান চাপুন।',
+  'Review the medicine request in WhatsApp and press Send.':'WhatsApp-এ ওষুধের অনুরোধ দেখে পাঠান চাপুন।',
+  'Message copied. Paste it in the Amar Bazar chat if WhatsApp did not include it with your file.':'বার্তা কপি হয়েছে। WhatsApp-এ ফাইলের সঙ্গে বার্তা না গেলে আমার বাজারের চ্যাটে এটি পেস্ট করুন।',
+  'Select and copy this message, then paste it in the Amar Bazar chat.':'বার্তাটি নির্বাচন করে কপি করুন, তারপর আমার বাজারের চ্যাটে পেস্ট করুন।',
+  'Share the selected file with WhatsApp, or open the Amar Bazar chat and attach the file there.':'বাছাই করা ফাইল WhatsApp-এ শেয়ার করুন, অথবা আমার বাজারের চ্যাট খুলে সেখানে ফাইলটি যুক্ত করুন।',
+  'Choose a photo or document before sharing it.':'শেয়ার করার আগে একটি ছবি বা ডকুমেন্ট বেছে নিন।',
+  'Choose WhatsApp in the share menu, select Amar Bazar in WhatsApp, then review and press Send.':'শেয়ার মেনুতে WhatsApp বেছে নিন, WhatsApp-এ আমার বাজারের চ্যাট নির্বাচন করে দেখে Send চাপুন।',
   'Prescription items are checked by a pharmacist. Uploading a photo is only a request; it does not confirm a medicine, price or order.':'প্রেসক্রিপশনের ওষুধ ফার্মাসিস্ট যাচাই করবেন। ছবি পাঠানো শুধু অনুরোধ; এতে ওষুধ, দাম বা অর্ডার নিশ্চিত হয় না।',
   'Choose an image or PDF under 10 MB.':'১০ MB-এর কম ছবি বা PDF বেছে নিন।',
   'Selected medicine or prescription photo':'বাছাই করা ওষুধ বা প্রেসক্রিপশনের ছবি',

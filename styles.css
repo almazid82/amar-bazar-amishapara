@@ -240,20 +240,34 @@
 .medicine-request-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:4px}
 .medicine-request-actions>span{color:#4c5a4e;font-size:10px}
 .medicine-status{min-height:16px;margin:9px 0 0;color:var(--forest);font-size:10px;line-height:1.55}
-.medicine-photo-panel{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;margin-top:17px;padding:15px;border:1px dashed #b5c9ae;border-radius:15px;background:rgba(255,255,255,.78)}
+.medicine-photo-panel{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;margin-top:17px;padding:15px;border:1px dashed #b5c9ae;border-radius:15px;background:rgba(255,255,255,.78)}
 .medicine-photo-panel strong{display:block;margin-bottom:4px;font-size:12px;color:#1b2d20}
 .medicine-photo-panel p{margin:0;color:#58675c;font-size:10px;line-height:1.55}
 .medicine-upload-label{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 13px;border:1px solid #cbdcc7;border-radius:11px;background:#fff;color:var(--forest);font-size:10px;font-weight:700;cursor:pointer}
 .medicine-upload-label:hover{background:#edf5e9}
 .medicine-photo-panel input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
-.medicine-photo-panel input[type=file]:focus-visible+.medicine-photo-preview{outline:2px solid #49824f}
+.medicine-photo-panel input[type=file]:focus-visible+.medicine-upload-label{outline:2px solid #49824f;outline-offset:2px}
 .medicine-photo-panel .button{min-height:40px;padding:0 13px;font-size:10px;white-space:nowrap}
+.medicine-photo-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.medicine-photo-actions .button{flex:1;white-space:normal}
+.medicine-photo-actions .button:disabled{opacity:.5;cursor:not-allowed}
+.medicine-photo-actions a[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.medicine-photo-panel [hidden]{display:none!important}
+.medicine-file-info{min-width:0;overflow-wrap:anywhere}
+.medicine-file-info small{display:block;margin-top:4px}
+.medicine-remove-file{grid-column:1/-1;justify-self:start}
+.medicine-photo-panel .medicine-share-help,.medicine-photo-panel .medicine-send-note{grid-column:1/-1;color:#26472d}
+.medicine-message-details{grid-column:1/-1;min-width:0;border-top:1px solid #dae7d5;padding-top:12px}
+.medicine-message-details summary{font-size:12px;font-weight:700;cursor:pointer;color:#204b2b}
+.medicine-message-details label{display:block;font-size:11px;margin-top:10px}
+.medicine-message-details textarea{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:12px;resize:vertical;border:1px solid #b6cbb1;border-radius:9px;background:#fff;color:#1b2d20;font:inherit;font-size:12px;line-height:1.6}
+.medicine-message-details small{display:block;font-size:10px;line-height:1.5;margin-top:8px;color:#465e49}
 .medicine-photo-preview{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:#38553d;font-size:10px}
 .medicine-photo-preview[hidden]{display:none}
 .medicine-photo-preview img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:1px solid #d9e5d5;background:#fff}
 .medicine-photo-panel .medicine-status{grid-column:1/-1;margin:0}
 .medicine-safety-note{margin:13px 0 0;color:#59675c;font-size:9px;line-height:1.6}
-@media(max-width:640px){.medicine-tools{padding:15px;border-radius:17px}.medicine-shop-head{align-items:flex-start;gap:10px}.medicine-shop-icon{width:39px;height:39px;border-radius:13px;font-size:22px}.medicine-shop-head p{font-size:10px}.medicine-catalog-note{padding:11px;font-size:10px}.medicine-catalog-note small{font-size:9px}.medicine-form-grid{grid-template-columns:1fr;gap:0}.medicine-form-grid .preorder-field{margin-bottom:10px}.medicine-request-actions{align-items:stretch;flex-direction:column}.medicine-request-actions .button{width:100%}.medicine-photo-panel{grid-template-columns:1fr 1fr;gap:9px;padding:12px}.medicine-photo-panel>div:first-child{grid-column:1/-1}.medicine-upload-label,.medicine-photo-panel .button{min-height:42px;padding:6px;font-size:9px;text-align:center}.medicine-photo-panel .button{white-space:normal}.medicine-photo-preview,.medicine-photo-panel .medicine-status{grid-column:1/-1}}
+@media(max-width:640px){.medicine-tools{padding:15px;border-radius:17px}.medicine-shop-head{align-items:flex-start;gap:10px}.medicine-shop-icon{width:39px;height:39px;border-radius:13px;font-size:22px}.medicine-shop-head p{font-size:10px}.medicine-catalog-note{padding:11px;font-size:10px}.medicine-catalog-note small{font-size:9px}.medicine-form-grid{grid-template-columns:1fr;gap:0}.medicine-form-grid .preorder-field{margin-bottom:10px}.medicine-request-actions{align-items:stretch;flex-direction:column}.medicine-request-actions .button{width:100%}.medicine-photo-panel{grid-template-columns:1fr 1fr;gap:9px;padding:12px}.medicine-photo-panel>div:first-child{grid-column:1/-1}.medicine-upload-label,.medicine-photo-panel .button{min-height:42px;padding:6px;font-size:9px;text-align:center}.medicine-upload-label{min-width:0;line-height:1.35}.medicine-photo-actions{flex-direction:column}.medicine-photo-actions .button{width:100%}.medicine-photo-preview,.medicine-photo-panel .medicine-status{grid-column:1/-1}}
 .market-feature-slider{margin:20px 0 3px;min-height:230px}
 .market-carousel-shell{position:relative;display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);min-height:236px;overflow:hidden;border:1px solid #dce8d8;border-radius:23px;background:linear-gradient(115deg,#f3f8ef 0%,#fff 53%,#eaf3e7 100%);box-shadow:0 15px 35px rgba(28,66,40,.07)}
 .market-carousel-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:24px 20px 24px clamp(20px,3vw,38px);order:1}

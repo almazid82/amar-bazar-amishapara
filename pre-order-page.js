@@ -1,5 +1,5 @@
-import { initPreorder } from './preorder.js?v=food-images-20261218-v13';
-import { language, setLanguage, t } from './localization.js?v=market-slider-20261218-v5';
+import { initPreorder } from './preorder.js?v=medicine-share-v2';
+import { language, setLanguage, t } from './localization.js?v=medicine-share-v2';
 
 const storySlides = [
   {
