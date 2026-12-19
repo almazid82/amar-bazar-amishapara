@@ -11,3 +11,5 @@ test('empty optional fields are omitted',()=>{const r=message({customer:{name:'R
 
 test('a missing product or invalid quantity fails without malformed output',()=>{assert.throws(()=>message({cart:[{id:'missing',qty:1}]}),/PRODUCT_UNAVAILABLE/);assert.throws(()=>message({cart:[{id:'pizza',qty:NaN}]}),/INVALID_QUANTITY/)});
 test('Bangladesh phone formatting and WhatsApp URL remain supported',()=>{assert.equal(normalizeBangladeshMobile('01712345678'),'8801712345678');assert.match(decodeURIComponent(buildWhatsAppOrderUrl('8801884989479','অর্ডার')),/text=অর্ডার/)});
+
+test('compact fallback is shorter while keeping item variation and price',()=>{const both={cart:[...sample.cart,{id:'drink',qty:3}],products:[...sample.products,{id:'drink',name:'Mojo',price:40,unit:'bottle'}]};const full=message(both),short=message({...both,compact:true});assert.ok(short.length<full.length);assert.match(short,/8″/);assert.match(short,/৳550 × 2 = ৳1,100/);assert.match(short,/৳40 × 3 = ৳120/)});
