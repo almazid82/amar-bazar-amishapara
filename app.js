@@ -453,7 +453,7 @@ renderCategories();renderProducts();renderCartBadge();refreshPreorderTeaser();
 document.addEventListener('click',event=>{if(event.target.closest('#whatsappOrder')&&!orderableCartRows().length&&cartHasUnavailableMeal()){event.preventDefault();event.stopImmediatePropagation();showCartForUnavailableMeal()}},true);
 setInterval(updateRestaurantHours,1000);updateRestaurantHours();
 initPreorder();
-$('[data-market-category]').forEach(link=>link.addEventListener('click',()=>{state.category=link.dataset.marketCategory;state.selectedRestaurant=null;if(state.category==='restaurants'){state.search='';$('#searchInput').value=''}if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value=state.search;renderCategories();renderProducts()}));
+$$('[data-market-category]').forEach(link=>link.addEventListener('click',()=>{state.category=link.dataset.marketCategory;state.selectedRestaurant=null;if(state.category==='restaurants'){state.search='';$('#searchInput').value=''}if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value=state.search;renderCategories();renderProducts()}));
 $('#menuOpen')?.addEventListener('click',openCategoryMenu);$('#menuClose')?.addEventListener('click',closeCategoryMenu);$('#menuBackdrop')?.addEventListener('click',closeCategoryMenu);document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCategoryMenu()});
 
 function statusLabel(status){return liveStatusLabels[status]||status}
