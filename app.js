@@ -159,6 +159,103 @@ function featuredSnackSlides(){const selected=featuredSnackIds.map(id=>products.
 const groceryCategoryMenus={drinks:['Drinks & Beverages','Tea, Drinks & Snacks'],rice:['Rice & Grains'],spices:['Spices'],daily:['Home & Personal Care','Eggs & Dairy','Bakery & Breakfast']};
 function productSearchText(product){return [product.name,product.nameBn,translatedProductName(product),t(product.name),product.shop,t(product.shop),product.category,t(product.category),product.menuCategory,t(product.menuCategory),...(product.searchAliases||[])].filter(Boolean).join(' ').toLocaleLowerCase()}
 const foodSearchSynonyms={'pizza':['pizza','পিৎজা','পিজ্জা','পিজা'],'পিৎজা':['pizza','পিৎজা','পিজ্জা','পিজা'],'পিজ্জা':['pizza','পিৎজা','পিজ্জা','পিজা'],'burger':['burger','বার্গার'],'বার্গার':['burger','বার্গার'],'biryani':['biryani','বিরিয়ানি','বিরিয়ানী','কাচ্চি'],'বিরিয়ানি':['biryani','বিরিয়ানি','বিরিয়ানী','কাচ্চি'],'kacchi':['kacchi','কাচ্চি','biryani','বিরিয়ানি'],'কাচ্চি':['kacchi','কাচ্চি','biryani','বিরিয়ানি'],'momo':['momo','মোমো'],'মোমো':['momo','মোমো'],'fuchka':['fuchka','ফুচকা'],'ফুচকা':['fuchka','ফুচকা'],'chicken':['chicken','চিকেন','মুরগি'],'চিকেন':['chicken','চিকেন','মুরগি'],'coffee':['coffee','কফি'],'কফি':['coffee','কফি'],'cake':['cake','কেক'],'কেক':['cake','কেক'],'shawarma':['shawarma','শাওয়ারমা'],'শাওয়ারমা':['shawarma','শাওয়ারমা']};
+
+const medicineSearchIndex=[
+{name:'Paracetamol',bn:'প্যারাসিটামল',brands:['Napa','Ace'],aliases:['প্যারাসিটামল','নাপা','এস'],group:'Fever and pain'},
+{name:'Ibuprofen',bn:'আইবুপ্রোফেন',brands:[],aliases:['আইবুপ্রোফেন'],group:'Fever and pain'},
+{name:'Naproxen',bn:'ন্যাপ্রোক্সেন',brands:[],aliases:['ন্যাপ্রোক্সেন'],group:'Fever and pain'},
+{name:'Diclofenac',bn:'ডাইক্লোফেনাক',brands:['Voltaren'],aliases:['ডাইক্লোফেনাক','ভোল্টারেন'],group:'Fever and pain'},
+{name:'Aceclofenac',bn:'এসিক্লোফেনাক',brands:[],aliases:['এসিক্লোফেনাক'],group:'Fever and pain'},
+{name:'Ketorolac',bn:'কেটোরোলাক',brands:[],aliases:['কেটোরোলাক'],group:'Fever and pain'},
+{name:'Esomeprazole',bn:'ইসোমিপ্রাজল',brands:['Sergel','Maxpro','Exium'],aliases:['ইসোমিপ্রাজল','সার্জেল','ম্যাক্সপ্রো','এক্সিয়াম'],group:'Gastric and digestion'},
+{name:'Omeprazole',bn:'ওমিপ্রাজল',brands:['Seclo'],aliases:['ওমিপ্রাজল','সেকলো'],group:'Gastric and digestion'},
+{name:'Pantoprazole',bn:'প্যান্টোপ্রাজল',brands:['Pantonix'],aliases:['প্যান্টোপ্রাজল','প্যান্টোনিক্স'],group:'Gastric and digestion'},
+{name:'Rabeprazole',bn:'র‍্যাবিপ্রাজল',brands:[],aliases:['র‍্যাবিপ্রাজল'],group:'Gastric and digestion'},
+{name:'Antacid combinations',bn:'অ্যান্টাসিড কম্বিনেশন',brands:[],aliases:['অ্যান্টাসিড'],group:'Gastric and digestion'},
+{name:'Simethicone',bn:'সিমেথিকন',brands:[],aliases:['সিমেথিকন'],group:'Gastric and digestion'},
+{name:'Domperidone',bn:'ডমপেরিডন',brands:[],aliases:['ডমপেরিডন'],group:'Gastric and digestion'},
+{name:'Ondansetron',bn:'অনড্যানসেট্রন',brands:[],aliases:['অনড্যানসেট্রন'],group:'Gastric and digestion'},
+{name:'Oral rehydration salts (ORS)',bn:'ওরাল রিহাইড্রেশন সল্ট (ওআরএস)',brands:['Orsaline-N'],aliases:['ওআরএস','ওরস্যালাইন','স্যালাইন'],group:'Gastric and digestion'},
+{name:'Fexofenadine',bn:'ফেক্সোফেনাডিন',brands:['Fexo'],aliases:['ফেক্সোফেনাডিন','ফেক্সো'],group:'Respiratory and allergy'},
+{name:'Cetirizine',bn:'সিটিরিজিন',brands:['Alatrol'],aliases:['সিটিরিজিন','এলাট্রল'],group:'Respiratory and allergy'},
+{name:'Levocetirizine',bn:'লেভোসিটিরিজিন',brands:[],aliases:['লেভোসিটিরিজিন'],group:'Respiratory and allergy'},
+{name:'Loratadine',bn:'লোরাটাডিন',brands:[],aliases:['লোরাটাডিন'],group:'Respiratory and allergy'},
+{name:'Desloratadine',bn:'ডেসলোরাটাডিন',brands:[],aliases:['ডেসলোরাটাডিন'],group:'Respiratory and allergy'},
+{name:'Montelukast',bn:'মন্টেলুকাস্ট',brands:['Monas'],aliases:['মন্টেলুকাস্ট','মোনাস'],group:'Respiratory and allergy'},
+{name:'Salbutamol',bn:'সালবিউটামল',brands:['Ventolin'],aliases:['সালবিউটামল','ভেন্টোলিন'],group:'Respiratory and allergy'},
+{name:'Budesonide',bn:'বুডেসোনাইড',brands:[],aliases:['বুডেসোনাইড'],group:'Respiratory and allergy'},
+{name:'Ambroxol',bn:'অ্যামব্রক্সল',brands:[],aliases:['অ্যামব্রক্সল'],group:'Respiratory and allergy'},
+{name:'Bromhexine',bn:'ব্রোমহেক্সিন',brands:[],aliases:['ব্রোমহেক্সিন'],group:'Respiratory and allergy'},
+{name:'Amoxicillin',bn:'অ্যামোক্সিসিলিন',brands:[],aliases:['অ্যামোক্সিসিলিন'],group:'Prescription medicine'},
+{name:'Amoxicillin + clavulanic acid',bn:'অ্যামোক্সিসিলিন + ক্ল্যাভুলানিক অ্যাসিড',brands:[],aliases:['অ্যামোক্সিসিলিন ক্ল্যাভুলানিক'],group:'Prescription medicine'},
+{name:'Azithromycin',bn:'অ্যাজিথ্রোমাইসিন',brands:[],aliases:['অ্যাজিথ্রোমাইসিন'],group:'Prescription medicine'},
+{name:'Cefixime',bn:'সেফিক্সিম',brands:['Cef-3'],aliases:['সেফিক্সিম','সেফ থ্রি'],group:'Prescription medicine'},
+{name:'Cefuroxime',bn:'সেফুরক্সিম',brands:[],aliases:['সেফুরক্সিম'],group:'Prescription medicine'},
+{name:'Ceftriaxone',bn:'সেফট্রিয়াক্সোন',brands:[],aliases:['সেফট্রিয়াক্সোন'],group:'Prescription medicine'},
+{name:'Ciprofloxacin',bn:'সিপ্রোফ্লক্সাসিন',brands:[],aliases:['সিপ্রোফ্লক্সাসিন'],group:'Prescription medicine'},
+{name:'Metronidazole',bn:'মেট্রোনিডাজল',brands:[],aliases:['মেট্রোনিডাজল'],group:'Prescription medicine'},
+{name:'Flucloxacillin',bn:'ফ্লুক্লক্সাসিলিন',brands:[],aliases:['ফ্লুক্লক্সাসিলিন'],group:'Prescription medicine'},
+{name:'Metformin',bn:'মেটফরমিন',brands:['Comet'],aliases:['মেটফরমিন','কমেট'],group:'Diabetes care'},
+{name:'Gliclazide',bn:'গ্লিক্লাজাইড',brands:[],aliases:['গ্লিক্লাজাইড'],group:'Diabetes care'},
+{name:'Glimepiride',bn:'গ্লিমিপিরাইড',brands:[],aliases:['গ্লিমিপিরাইড'],group:'Diabetes care'},
+{name:'Sitagliptin',bn:'সিটাগ্লিপটিন',brands:[],aliases:['সিটাগ্লিপটিন'],group:'Diabetes care'},
+{name:'Dapagliflozin',bn:'ডাপাগ্লিফ্লোজিন',brands:[],aliases:['ডাপাগ্লিফ্লোজিন'],group:'Diabetes care'},
+{name:'Insulin (various types)',bn:'ইনসুলিন (বিভিন্ন ধরন)',brands:[],aliases:['ইনসুলিন'],group:'Diabetes care'},
+{name:'Amlodipine',bn:'অ্যামলোডিপিন',brands:['Amdocal'],aliases:['অ্যামলোডিপিন','অ্যামডোকাল'],group:'Heart health'},
+{name:'Losartan',bn:'লোসারটান',brands:['Angilock'],aliases:['লোসারটান','অ্যাঞ্জিলক'],group:'Heart health'},
+{name:'Telmisartan',bn:'টেলমিসারটান',brands:[],aliases:['টেলমিসারটান'],group:'Heart health'},
+{name:'Bisoprolol',bn:'বিসোপ্রোলল',brands:[],aliases:['বিসোপ্রোলল'],group:'Heart health'},
+{name:'Atorvastatin',bn:'অ্যাটরভাস্টাটিন',brands:[],aliases:['অ্যাটরভাস্টাটিন'],group:'Heart health'},
+{name:'Rosuvastatin',bn:'রোসুভাস্টাটিন',brands:[],aliases:['রোসুভাস্টাটিন'],group:'Heart health'},
+{name:'Clopidogrel',bn:'ক্লোপিডোগ্রেল',brands:[],aliases:['ক্লোপিডোগ্রেল'],group:'Heart health'},
+{name:'Vitamin D3 (cholecalciferol)',bn:'ভিটামিন ডি৩',brands:[],aliases:['ভিটামিন ডি','ডি৩'],group:'Vitamins and supplements'},
+{name:'Calcium + Vitamin D',bn:'ক্যালসিয়াম + ভিটামিন ডি',brands:[],aliases:['ক্যালসিয়াম','ক্যালসিয়াম ডি'],group:'Vitamins and supplements'},
+{name:'Ferrous salts + folic acid',bn:'আয়রন + ফলিক অ্যাসিড',brands:[],aliases:['আয়রন','ফলিক অ্যাসিড'],group:'Vitamins and supplements'},
+{name:'Zinc sulfate',bn:'জিঙ্ক সালফেট',brands:[],aliases:['জিঙ্ক','জিংক'],group:'Vitamins and supplements'},
+{name:'Vitamin B-complex',bn:'ভিটামিন বি-কমপ্লেক্স',brands:[],aliases:['ভিটামিন বি','বি কমপ্লেক্স'],group:'Vitamins and supplements'},
+{name:'Multivitamin + minerals',bn:'মাল্টিভিটামিন + মিনারেল',brands:[],aliases:['মাল্টিভিটামিন'],group:'Vitamins and supplements'},
+{name:'Clotrimazole',bn:'ক্লোট্রিমাজল',brands:[],aliases:['ক্লোট্রিমাজল'],group:'Skin care'},
+{name:'Terbinafine',bn:'টার্বিনাফিন',brands:[],aliases:['টার্বিনাফিন'],group:'Skin care'},
+{name:'Mupirocin',bn:'মিউপিরোসিন',brands:[],aliases:['মিউপিরোসিন'],group:'Skin care'},
+{name:'Hydrocortisone (topical)',bn:'হাইড্রোকর্টিসোন (ত্বকে ব্যবহারের)',brands:[],aliases:['হাইড্রোকর্টিসোন'],group:'Skin care'},
+{name:'Ketoconazole (topical)',bn:'কেটোকোনাজল (ত্বকে ব্যবহারের)',brands:[],aliases:['কেটোকোনাজল'],group:'Skin care'},
+{name:'Artificial tears (lubricants)',bn:'কৃত্রিম অশ্রু / চোখের লুব্রিকেন্ট',brands:[],aliases:['চোখের ড্রপ','কৃত্রিম অশ্রু'],group:'Other'},
+{name:'Chloramphenicol (ophthalmic)',bn:'ক্লোরামফেনিকল (চোখের)',brands:[],aliases:['ক্লোরামফেনিকল'],group:'Other'},
+{name:'Zinc (paediatric formulations)',bn:'জিঙ্ক (শিশুদের ফর্মুলেশন)',brands:[],aliases:['শিশুদের জিঙ্ক'],group:'Other'},
+{name:'Albendazole',bn:'অ্যালবেন্ডাজল',brands:[],aliases:['অ্যালবেন্ডাজল'],group:'Other'},
+{name:'Mebendazole',bn:'মেবেন্ডাজল',brands:[],aliases:['মেবেন্ডাজল'],group:'Other'},
+{name:'Loperamide',bn:'লোপেরামাইড',brands:[],aliases:['লোপেরামাইড'],group:'Other'},
+{name:'Racecadotril',bn:'রেসক্যাডোট্রিল',brands:[],aliases:['রেসক্যাডোট্রিল'],group:'Other'},
+{name:'Bizoran',bn:'বিজোরান',brands:['Bizoran'],aliases:['বিজোরান'],group:'Prescription medicine'},
+{name:'Nexum',bn:'নেক্সাম',brands:['Nexum'],aliases:['নেক্সাম'],group:'Prescription medicine'}
+];
+const medicineConditionCategories=[
+{group:'Fever and pain',terms:['fever','temperature','pain','headache','জ্বর','তাপমাত্রা','ব্যথা','মাথাব্যথা']},
+{group:'Gastric and digestion',terms:['gastric','acidity','heartburn','indigestion','nausea','vomiting','গ্যাস্ট্রিক','অম্বল','বুকজ্বালা','বদহজম','বমি','বমিভাব','গ্যাস']},
+{group:'Respiratory and allergy',terms:['allergy','allergic','cold','cough','asthma','breathing','এলার্জি','অ্যালার্জি','সর্দি','কাশি','হাঁপানি','শ্বাসকষ্ট']},
+{group:'Diabetes care',terms:['diabetes','diabetic','blood sugar','ডায়াবেটিস','ডায়াবেটিস','সুগার','রক্তে শর্করা']},
+{group:'Heart health',terms:['blood pressure','hypertension','pressure','heart','cholesterol','প্রেশার','রক্তচাপ','উচ্চ রক্তচাপ','হার্ট','হৃদরোগ','কোলেস্টেরল']},
+{group:'Vitamins and supplements',terms:['vitamin','supplement','weakness','ভিটামিন','সাপ্লিমেন্ট','দুর্বলতা']},
+{group:'Skin care',terms:['skin','fungal','itch','rash','ত্বক','চামড়া','ছত্রাক','চুলকানি','র‍্যাশ']},
+{group:'Other',terms:['diarrhoea','diarrhea','loose motion','worms','worm','eye','ear','ডায়রিয়া','ডায়রিয়া','পাতলা পায়খানা','কৃমি','চোখ','কান']}
+];
+function normalizeMedicineText(value){return String(value||'').toLocaleLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function medicineEditDistance(a,b){const aa=Array.from(a),bb=Array.from(b);let prev=bb.map((_,i)=>i+1);prev.unshift(0);for(let i=1;i<=aa.length;i++){const row=[i];for(let j=1;j<=bb.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(aa[i-1]===bb[j-1]?0:1));prev=row}return prev[bb.length]}
+function medicineNameScore(entry,query){const q=normalizeMedicineText(query);if(!q)return 0;const terms=[entry.name,entry.bn,...entry.aliases,...entry.brands].map(normalizeMedicineText).filter(Boolean);if(terms.some(term=>term===q))return 100;if(terms.some(term=>term.startsWith(q)))return 90;if(terms.some(term=>term.includes(q)))return 80;if(q.length<3)return 0;const threshold=q.length<6?1:2;let best=0;for(const term of terms)for(const word of term.split(' ')){if(Math.abs(word.length-q.length)<=threshold&&medicineEditDistance(q,word)<=threshold)best=Math.max(best,60);for(let size=Math.max(2,q.length-threshold);size<=Math.min(word.length,q.length+threshold);size++){if(Math.abs(size-q.length)>threshold)continue;for(let start=0;start+size<=word.length;start++)if(medicineEditDistance(q,word.slice(start,start+size))<=threshold){best=Math.max(best,55);break}}}return best}
+function renderMedicineSuggestions(raw){
+ const host=$('#medicineSuggestions');if(!host)return;const query=String(raw||'').trim();if(Array.from(query).length<2){host.hidden=true;host.innerHTML='';return}
+ const bn=language()==='bn',normalizedQuery=normalizeMedicineText(query);
+ const results=medicineSearchIndex.map(entry=>({entry,score:medicineNameScore(entry,query)})).filter(result=>result.score>0).sort((a,b)=>b.score-a.score||a.entry.name.localeCompare(b.entry.name)).slice(0,6);
+ const conditionHits=medicineConditionCategories.filter(item=>item.terms.some(term=>{const normalized=normalizeMedicineText(term);return normalized===normalizedQuery||normalized.includes(normalizedQuery)||normalizedQuery.length>3&&normalizedQuery.includes(normalized)}));
+ let rows='';
+ if(results.length){rows+='<div class="medicine-suggestion-heading">'+(bn?'ওষুধের নাম / ব্র্যান্ড':'Medicine name / brand')+'</div>';rows+=results.map(result=>{const entry=result.entry;return '<button class="medicine-suggestion-item" type="button" role="option" aria-selected="false" data-medicine-pick="'+medicineSearchIndex.indexOf(entry)+'"><span class="medicine-suggestion-name">'+escapeHTML(bn?entry.bn:entry.name)+'</span><span class="medicine-suggestion-detail">'+escapeHTML(bn?entry.name:entry.bn)+(entry.brands.length?' · '+(bn?'ব্র্যান্ড উদাহরণ':'Brand examples')+': '+escapeHTML(entry.brands.join(', ')):'')+'</span><small>'+escapeHTML(t(entry.group))+(result.score<80?' · '+(bn?'কাছাকাছি বানান':'Close spelling'):'')+'</small></button>'}).join('')}
+ if(conditionHits.length){rows+='<div class="medicine-suggestion-heading">'+(bn?'রোগ বা উপসর্গের বিভাগ':'Condition category')+'</div>';rows+=conditionHits.slice(0,3).map(item=>'<button class="medicine-condition-suggestion" type="button" data-medicine-condition="'+escapeHTML(item.group)+'"><span>'+(bn?'বিভাগ দেখুন':'Browse category')+': '+escapeHTML(t(item.group))+'</span><small>'+(bn?'এটি শুধু বিভাগ খোঁজার সহায়তা—কোনো চিকিৎসা বা ওষুধের পরামর্শ নয়।':'Category browsing only; this is not a diagnosis or medicine recommendation.')+'</small></button>').join('')}
+ if(!rows)rows='<div class="medicine-no-suggestions">'+(bn?'মিল পাওয়া যায়নি। নামের অন্য বানান লিখুন বা প্রেসক্রিপশনের ছবি পাঠান।':'No close match found. Try another spelling or share a prescription photo.')+'</div>';
+ host.innerHTML=rows+'<p class="medicine-suggestion-disclaimer">'+(bn?'তালিকাটি প্রাথমিক সার্চ সহায়তা। পণ্য, শক্তি, ফর্ম, মজুত ও প্রেসক্রিপশন ফার্মাসিস্ট যাচাই করবেন।':'Starter search aid only. A pharmacist must verify product, strength, form, stock and prescription status.')+'</p>';host.hidden=false;
+ host.querySelectorAll('[data-medicine-pick]').forEach(button=>button.addEventListener('click',()=>{const entry=medicineSearchIndex[Number(button.dataset.medicinePick)];if(!entry)return;const brand=entry.brands.find(value=>normalizeMedicineText(value).includes(normalizedQuery))||'';$('#medicineName').value=brand||entry.name;const type=$('#medicineType');if(type&&[...type.options].some(option=>option.value===entry.group))type.value=entry.group;host.hidden=true;host.innerHTML='';$('#medicineStrength')?.focus()}));
+ host.querySelectorAll('[data-medicine-condition]').forEach(button=>button.addEventListener('click',()=>{const type=$('#medicineType');if(type&&[...type.options].some(option=>option.value===button.dataset.medicineCondition))type.value=button.dataset.medicineCondition;$('#medicineName')?.focus();host.hidden=true;host.innerHTML=''}));
+}
+
 function productSearchMatches(product,query){const q=query.trim().toLocaleLowerCase();if(!q)return true;if(/^(?:drinks?|beverages?|পানীয়|পানীয়|পানীয়সমূহ|পানীয়সমূহ)$/i.test(q))return isDrinkProduct(product);const text=productSearchText(product);if(text.includes(q))return true;const tokens=q.split(/\s+/).filter(Boolean);return tokens.every(token=>(foodSearchSynonyms[token]||[token]).some(term=>text.includes(term)))}
 function productMatchesCategory(product,category){
   if(category==='all')return product.category!=='medicine-request';
@@ -458,7 +555,10 @@ function renderAdmin(){const c=$('#adminContent');if(!state.orders.length){c.inn
 function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let toastTimer;function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
 $('#searchInput').addEventListener('input',e=>{state.search=e.target.value;if(state.category==='restaurants')state.selectedRestaurant=null;if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value=state.search;renderProducts()});$('#cartOpen').addEventListener('click',openCart);$('#adminOpen').addEventListener('click',()=>{renderAdmin();openPanel('adminModal')});$('#overlay').addEventListener('click',closePanels);$$('[data-close]').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('a'))closePanels();else closePanels()}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanels()});$('#cartOpen').addEventListener('animationend',()=>$('#cartOpen').classList.remove('bump'));
-$('#medicineName')?.addEventListener('input',event=>{state.search=event.target.value;$('#searchInput').value=state.search;renderProducts()});
+$('#medicineName')?.addEventListener('input',event=>renderMedicineSuggestions(event.target.value));
+$('#medicineName')?.addEventListener('focus',event=>renderMedicineSuggestions(event.target.value));
+document.addEventListener('amar-language-change',()=>renderMedicineSuggestions($('#medicineName')?.value||''));
+document.addEventListener('click',event=>{if(!event.target.closest('.medicine-name-search')){const suggestions=$('#medicineSuggestions');if(suggestions){suggestions.hidden=true;suggestions.innerHTML=''}}});
 $('#medicineUnit')?.addEventListener('change',event=>{$('#medicineQuantityUnit').textContent=t(event.target.value)});
 $$('[data-medicine-quantity]').forEach(button=>button.addEventListener('click',()=>{const input=$('#medicineQuantity');const next=Number(input.value||1)+Number(button.dataset.medicineQuantity);input.value=String(Math.max(1,next));input.dispatchEvent(new Event('input',{bubbles:true}))}));
 $('#medicineRequestForm')?.addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const data=new FormData(form),name=String(data.get('medicineName')||'').trim(),strength=String(data.get('medicineStrength')||'').trim(),unit=String(data.get('medicineUnit')||'strip / leaf'),quantity=Number(data.get('medicineQuantity')),requestType=String(data.get('medicineType')||'Other'),extra=String(data.get('medicineRequestNote')||'').trim();if(!name||!Number.isInteger(quantity)||quantity<1){$('#medicineRequestStatus').textContent=t('Enter a medicine name and a whole-number quantity.');return}const product={id:`medicine-request-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,name:strength?`${name} (${strength})`:name,shop:'Amar Bazar Medicine',category:'medicine-request',catalogListing:false,customPrice:true,price:0,unit,quantityStep:1,kind:'daily',symbol:'medicine',medicineType:requestType,customerNote:extra};products.push(product);const saved=readJSON('amarMedicineRequests',[]);saved.push(product);localStorage.setItem('amarMedicineRequests',JSON.stringify(saved));addToCart(product.id,'',quantity);$('#medicineRequestStatus').textContent=t('Medicine request added to your cart. Add more or continue to WhatsApp checkout.');$('#medicineQuantity').value='1';form.reset();$('#medicineQuantityUnit').textContent=t('strip / leaf');$('#searchInput').value='';state.search='';renderProducts()});
