@@ -2,7 +2,7 @@ import * as backend from './web-backend.js';
 import { webConfig } from './web-config.js';
 import { isRestaurantOrderingOpen } from './restaurant-availability.js?v=restaurant-anytime-v1';
 import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl, createTemporaryOrderReference } from './whatsapp-order.js?v=sweets-preorder-v1';
-import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=sweets-preorder-v1';
+import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=mobile-click-fix-v2';
 import { ayojonMenuProducts, ayojonPartner } from './ayojon-catalog.js?v=food-images-20261218-v13';
 import { halfTimeMenu, halfTimePartner } from './halftime-catalog.js?v=food-images-20261218-v14';
 import { foodsHubMenu, foodsHubPartner } from './foods-hub-catalog.js?v=food-images-20261218-v13';
