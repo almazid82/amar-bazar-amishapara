@@ -1,6 +1,6 @@
 const MESSAGES = {
-  bn: { title: '🛒 *আমার বাজার — নতুন অর্ডার*', customer: '👤 *ক্রেতার তথ্য*', details: '🍽️ *অর্ডারের বিবরণ*', subtotal: '💰 *সাবটোটাল*', knownSubtotal: '💰 *দাম জানা পণ্যের সাবটোটাল*', delivery: '🚚 *ডেলিভারি চার্জ*', toConfirm: 'নিশ্চিত করতে হবে', grandTotal: '🧾 *সবমোট*', knownTotal: 'এখন পর্যন্ত মোট (দাম জানা পণ্য + ডেলিভারি)', totalUnknown: 'দাম নিশ্চিত হলে জানানো হবে', finalTotalPending: 'দাম-অনিশ্চিত পণ্যের মূল্য নিশ্চিত হলে চূড়ান্ত মোট জানানো হবে', areaCharge: 'এলাকা ডেলিভারি', groceryWeightCharge: 'গ্রোসারি ওজন চার্জ', name: 'নাম', phone: 'মোবাইল', address: 'ঠিকানা', area: 'ডেলিভারির এলাকা', instructions: 'বিশেষ নির্দেশনা', itemPriceUnknown: 'দাম WhatsApp-এ নিশ্চিত হবে', thankYou: '❤️ আমার বাজার বেছে নেওয়ার জন্য ধন্যবাদ!' },
-  en: { title: '🛒 *Amar Bazar – New Order*', customer: '👤 *Customer Information*', details: '🍽️ *Order Details*', subtotal: '💰 *Subtotal*', knownSubtotal: '💰 *Known-price subtotal*', delivery: '🚚 *Delivery charge*', toConfirm: 'To be confirmed.', grandTotal: '🧾 *Grand total*', knownTotal: 'Known amount so far (priced items + delivery)', totalUnknown: 'To be confirmed after prices are checked', finalTotalPending: 'Final total will follow after unpriced items are confirmed', areaCharge: 'Area delivery', groceryWeightCharge: 'Grocery weight charge', name: 'Name', phone: 'Phone', address: 'Address', area: 'Delivery area', instructions: 'Instructions', itemPriceUnknown: 'Price to be confirmed on WhatsApp', thankYou: '❤️ Thank you for choosing Amar Bazar!' },
+  bn: { title: '🛒 *আমার বাজার — নতুন অর্ডার*', customer: '👤 *ক্রেতার তথ্য*', details: '🍽️ *অর্ডারের বিবরণ*', subtotal: '💰 *সাবটোটাল*', knownSubtotal: '💰 *দাম জানা পণ্যের সাবটোটাল*', delivery: '🚚 *ডেলিভারি চার্জ*', toConfirm: 'নিশ্চিত করতে হবে', grandTotal: '🧾 *সবমোট*', knownTotal: 'এখন পর্যন্ত মোট (দাম জানা পণ্য + ডেলিভারি)', totalUnknown: 'দাম নিশ্চিত হলে জানানো হবে', finalTotalPending: 'দাম-অনিশ্চিত পণ্যের মূল্য নিশ্চিত হলে চূড়ান্ত মোট জানানো হবে', areaCharge: 'এলাকা ডেলিভারি', groceryWeightCharge: 'গ্রোসারি ওজন চার্জ', sourceCharge: 'একাধিক উৎসের অতিরিক্ত চার্জ', name: 'নাম', phone: 'মোবাইল', address: 'ঠিকানা', area: 'ডেলিভারির এলাকা', instructions: 'বিশেষ নির্দেশনা', itemPriceUnknown: 'দাম WhatsApp-এ নিশ্চিত হবে', thankYou: '❤️ আমার বাজার বেছে নেওয়ার জন্য ধন্যবাদ!' },
+  en: { title: '🛒 *Amar Bazar – New Order*', customer: '👤 *Customer Information*', details: '🍽️ *Order Details*', subtotal: '💰 *Subtotal*', knownSubtotal: '💰 *Known-price subtotal*', delivery: '🚚 *Delivery charge*', toConfirm: 'To be confirmed.', grandTotal: '🧾 *Grand total*', knownTotal: 'Known amount so far (priced items + delivery)', totalUnknown: 'To be confirmed after prices are checked', finalTotalPending: 'Final total will follow after unpriced items are confirmed', areaCharge: 'Area delivery', groceryWeightCharge: 'Grocery weight charge', sourceCharge: 'Multiple-source surcharge', name: 'Name', phone: 'Phone', address: 'Address', area: 'Delivery area', instructions: 'Instructions', itemPriceUnknown: 'Price to be confirmed on WhatsApp', thankYou: '❤️ Thank you for choosing Amar Bazar!' },
 };
 const BDT = new Intl.NumberFormat('en-BD', { maximumFractionDigits: 2 });
 const BN_NUMBERS = new Intl.NumberFormat('bn-BD', { maximumFractionDigits: 2 });
@@ -15,7 +15,7 @@ function normalizeBangladeshMobile(raw) {
  throw new Error('INVALID_PHONE');
 }
 export { normalizeBangladeshMobile };
-export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryArea, reference, locale='en', compact=false, deliveryCharge=null, areaDeliveryCharge=null, groceryDeliveryCharge=0 }) {
+export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryArea, reference, locale='en', compact=false, deliveryCharge=null, areaDeliveryCharge=null, groceryDeliveryCharge=0, sourceDeliveryCharge=0 }) {
  const lang=locale==='bn'?'bn':'en', text=MESSAGES[lang];
  const name=clean(customer?.name), phone=clean(customer?.phone), address=clean(customer?.address), instructions=clean(customer?.instructions), orderReference=clean(reference);
  if(!name) throw new Error('NAME_REQUIRED');
@@ -44,10 +44,12 @@ export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryAr
   const price=line.unitPrice===null?`  ${text.itemPriceUnknown}`:`  ${money(line.unitPrice,lang)} × ${quantity(line.qty,lang)} = ${money(line.lineTotal,lang)}`;
   return compact?`${title} — ${price.trim()}`:`${title}\n${price}`;
  });
- const fee=Number(deliveryCharge),hasDeliveryCharge=deliveryCharge!==null&&deliveryCharge!==undefined&&Number.isFinite(fee)&&fee>=0;
+ const fee=Number(deliveryCharge),hasDeliveryCharge=deliveryCharge!==null&&deliveryCharge!==undefined&&Number.isFinite(fee)&&fee>=0,areaFeeAmount=Number(areaDeliveryCharge),sourceFeeAmount=Number(sourceDeliveryCharge),groceryFeeAmount=Number(groceryDeliveryCharge);
  const feeLines=hasDeliveryCharge?[
-   `${text.delivery}: ${money(fee,lang)}`,
-   Number(areaDeliveryCharge)>0&&Number(groceryDeliveryCharge)>0?`  ${text.areaCharge}: ${money(areaDeliveryCharge,lang)} + ${text.groceryWeightCharge}: ${money(groceryDeliveryCharge,lang)}`:''
+  `${text.delivery}: ${money(fee,lang)}`,
+  areaDeliveryCharge!==null&&areaDeliveryCharge!==undefined&&Number.isFinite(areaFeeAmount)&&areaFeeAmount>=0?`  ${text.areaCharge}: ${money(areaFeeAmount,lang)}`:'',
+  Number.isFinite(sourceFeeAmount)&&sourceFeeAmount>0?`  ${text.sourceCharge}: ${money(sourceFeeAmount,lang)}`:'',
+  Number.isFinite(groceryFeeAmount)&&groceryFeeAmount>0?`  ${text.groceryWeightCharge}: ${money(groceryFeeAmount,lang)}`:''
  ].filter(Boolean):[`${text.delivery}: ${text.toConfirm}`];
  const summary=hasUnpriced?(priced.length?`${text.knownSubtotal}: ${money(knownSubtotal,lang)}`:`${text.knownSubtotal}: ${text.totalUnknown}`):`${text.subtotal}: ${money(knownSubtotal,lang)}`;
  const totalLine=hasDeliveryCharge?(hasUnpriced?`${text.knownTotal}: ${money(knownSubtotal+fee,lang)}\n${text.finalTotalPending}`:`${text.grandTotal}: ${money(knownSubtotal+fee,lang)}`):`${text.grandTotal}: ${text.totalUnknown}`;
