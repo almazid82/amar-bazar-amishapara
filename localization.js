@@ -388,3 +388,15 @@ Object.assign(textBn, {
   "Connect on LinkedIn ↗":"LinkedIn-এ যুক্ত হোন ↗",
   "Statistics · Dhaka College":"পরিসংখ্যান বিভাগ · ঢাকা কলেজ"
 });
+
+Object.assign(textBn, {
+  'Delivery location':'ডেলিভারি লোকেশন',
+  'Choose at checkout':'চেকআউটে এলাকা বেছে নিন',
+  'Cart':'কার্ট',
+  'Fees & how it works':'চার্জ ও নিয়মাবলি',
+  'Shopping shortcuts':'দ্রুত কেনাকাটার অপশন',
+  'LOCAL DELIVERY':'স্থানীয় ডেলিভারি',
+  'Delivery information':'ডেলিভারি তথ্য',
+  'Delivery location & rules':'ডেলিভারি লোকেশন ও নিয়ম',
+  'Close delivery information':'ডেলিভারি তথ্য বন্ধ করুন'
+});
