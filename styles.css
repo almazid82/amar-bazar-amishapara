@@ -445,6 +445,7 @@ body.locked .shopping-bottom-bar{display:none!important}
     height: 32px;
   }
   .site-header .header-search-slot {
+    align-items: center;
     height: 40px;
     margin: 0;
   }
