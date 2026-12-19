@@ -172,7 +172,7 @@ function translateGroceryOptionPart(value){
   return `${digits} ${unit} ${container}`;
 }
 
-let currentLanguage=localStorage.getItem('amarLanguage')==='bn'?'bn':'en';
+let currentLanguage='bn';
 const originalNodes=new WeakMap();
 const originalAttributes=new WeakMap();
 export function language(){return currentLanguage}
