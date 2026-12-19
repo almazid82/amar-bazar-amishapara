@@ -58,9 +58,22 @@ Object.assign(textBn, {
   'Loose':'খোলা','by kg':'কেজি হিসেবে','by litre':'লিটার হিসেবে',
   'Fresh':'ফ্রেশ','ACI Pure':'এ সি আই পিওর','Teer':'তীর','PRAN':'প্রাণ','Pusti':'পুষ্টি','Star Ship':'স্টারশিপ','Rupchanda':'রূপচাঁদা','Radhuni':'রাঁধুনি','Bashundhara':'বসুন্ধরা','Milk Vita':'মিল্ক ভিটা','Aarong Dairy':'আড়ং ডেইরি','Farm Fresh':'ফার্ম ফ্রেশ','Amul':'আমুল','Local mishti doi':'স্থানীয় মিষ্টি দই','Farm egg':'ফার্মের ডিম','Deshi egg':'দেশি ডিম','Mum':'মাম','Kinley':'কিনলে','Ispahani':'ইস্পাহানি','Finlay':'ফিনলে','Tetley':'টেটলি','Olympic':'অলিম্পিক','Haque':'হক','Wheel':'হুইল','Rin':'রিন','Surf Excel':'সার্ফ এক্সেল','Vim':'ভিম',
   'single piece':'একটি পিস','12-piece tray':'১২ পিসের ট্রে','bowl':'বাটি','White bread':'সাদা পাউরুটি','Brown bread':'ব্রাউন পাউরুটি',
-  'bag':'ব্যাগ','sack':'বস্তা','pouch':'পাউচ','tray':'ট্রে','tub':'টব','container':'ক্যান','Lifebuoy':'লাইফবয়','Lux':'লাক্স','Keya':'কী-য়া','Surf Excel':'সার্ফ এক্সেল','Bashundhara LIT':'বসুন্ধরা LIT','Colgate':'কোলগেট','Pepsodent':'পেপসোডেন্ট','Closeup':'ক্লোজআপ','Confident':'কনফিডেন্ট','Petal':'পেটাল','Preferred type, brand or pack':'পছন্দের ধরন, ব্র্যান্ড বা প্যাক','Full sack':'পুরো বস্তা','Buying method':'কেনার ধরন','Company':'কোম্পানি','Loose · by kg':'খোলা · কেজি হিসেবে','Akij Essential':'আকিজ এসেনশিয়াল','Erfan':'এরফান','ACI Aroma':'এ সি আই অ্যারোমা','Chashi':'চাষী'
+  'bag':'ব্যাগ','sack':'বস্তা','pouch':'পাউচ','tray':'ট্রে','tub':'টব','container':'ক্যান','Lifebuoy':'লাইফবয়','Lux':'লাক্স','Keya':'কী-য়া','Surf Excel':'সার্ফ এক্সেল','Bashundhara LIT':'বসুন্ধরা LIT','Colgate':'কোলগেট','Pepsodent':'পেপসোডেন্ট','Closeup':'ক্লোজআপ','Confident':'কনফিডেন্ট','Petal':'পেটাল','Preferred type, brand or pack':'পছন্দের ধরন, ব্র্যান্ড বা প্যাক','Full sack':'পুরো বস্তা','Buying method':'কেনার ধরন','Company':'কোম্পানি','Loose · by kg':'খোলা · কেজি হিসেবে','Akij Essential':'আকিজ এসেনশিয়াল','Erfan':'এরফান','ACI Aroma':'এ সি আই অ্যারোমা','Chashi':'চাষী',
+  "Restaurant ordering is closed":"রেস্টুরেন্টে অর্ডার সাময়িক বন্ধ",
+  "Food ordering is temporarily unavailable. You can order again from 10:00 AM.":"এখন রেস্টুরেন্টের খাবার অর্ডার করা যাচ্ছে না। সকাল ১০টা থেকে আবার অর্ডার করতে পারবেন।",
+  "Ordering hours: 10:00 AM – Midnight":"অর্ডারের সময়: সকাল ১০টা – রাত ১২টা",
+  "Reopening in":"আবার চালু হতে বাকি",
+  "Hours":"ঘণ্টা",
+  "Minutes":"মিনিট",
+  "Seconds":"সেকেন্ড",
+  "Thank you for your patience.":"অপেক্ষা করার জন্য ধন্যবাদ।",
+  "Amar Bazar restaurant service":"আমার বাজার রেস্টুরেন্ট সেবা",
+  "Available from 10:00 AM":"সকাল ১০টা থেকে অর্ডার করা যাবে",
+  "Closed":"বন্ধ",
+  "There are no currently available items to send. Your cart is preserved.":"এখন পাঠানোর মতো কোনো পণ্য পাওয়া যাচ্ছে না। আপনার কার্ট অক্ষত আছে।",
+  "Available from 3:00 PM":"বিকেল ৩টা থেকে অর্ডার করা যাবে",
+  "Currently unavailable":"এখন অর্ডার করা যাচ্ছে না"
 });
-
 Object.assign(textBn, {
   'Tripti Fuchka, Chotpoti House & Jhalmuri':'ফারুক মামার তৃপ্তি ফুচকা, চটপটি হাউস অ্যান্ড ঝালমুড়ি',
   'Fuchka (1 Plate)':'ফুচকা (১ প্লেট)',
@@ -342,4 +355,9 @@ Object.assign(textBn, {
   'The order is saved as Pending WhatsApp send, not confirmed. Staff will verify it after receiving the message.':'অর্ডারটি WhatsApp-এ পাঠানোর অপেক্ষায় সংরক্ষিত আছে, নিশ্চিত হয়নি। বার্তা পাওয়ার পর কর্মীরা যাচাই করবেন।','Amar Bazar has not received or confirmed this temporary preview request.':'আমার বাজার এই সাময়িক প্রিভিউ অনুরোধ পায়নি বা নিশ্চিত করেনি।',
   'sample listings are shown. Real checkout is disabled until a Supabase environment is connected.':'নমুনা পণ্য দেখানো হচ্ছে। Supabase সংযুক্ত না হওয়া পর্যন্ত বাস্তব অর্ডার চালু হবে না।','product prices, availability and delivery areas come from the shared database.':'পণ্যের দাম, প্রাপ্যতা ও ডেলিভারি এলাকা শেয়ার করা ডেটাবেস থেকে আসবে.',"current listings come from Amar Bazar's shared catalog. Shops confirm availability and final order totals.":'বর্তমান তালিকা আমার বাজারের ক্যাটালগ থেকে নেওয়া। দোকান পণ্যের প্রাপ্যতা ও চূড়ান্ত মোট দাম নিশ্চিত করবে।','or':'অথবা','items':'টি পণ্য',
   'Enter a valid verified price for every available item':'পাওয়া যাচ্ছে এমন প্রতিটি পণ্যের সঠিক যাচাইকৃত দাম লিখুন','Order cancelled in this preview':'প্রিভিউতে অর্ডার বাতিল হয়েছে','Order request cancelled':'অর্ডারের অনুরোধ বাতিল হয়েছে'
+,
+  "Available from 3:00 PM":"বিকেল ৩টা থেকে অর্ডার করা যাবে",
+  "Currently unavailable":"এখন অর্ডার করা যাচ্ছে না"
+,
+  "A restaurant item has just become unavailable. Your cart is preserved.":"একটি রেস্টুরেন্টের পণ্য এখন অর্ডার করা যাচ্ছে না। আপনার কার্ট অক্ষত আছে।"
 });

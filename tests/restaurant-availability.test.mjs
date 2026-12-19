@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getDhakaClock, isRestaurantOrderingOpen, secondsUntilRestaurantOpens, formatRestaurantCountdown } from '../restaurant-availability.js';
+const at=(utc)=>new Date(utc);
+test('11:59 PM Bangladesh time remains open',()=>assert.equal(isRestaurantOrderingOpen(at('2026-12-19T17:59:00Z')),true));
+test('midnight Bangladesh time closes ordering',()=>assert.equal(isRestaurantOrderingOpen(at('2026-12-19T18:00:00Z')),false));
+test('3 AM Bangladesh time remains closed',()=>assert.equal(isRestaurantOrderingOpen(at('2026-12-19T21:00:00Z')),false));
+test('9:59 AM Bangladesh time remains closed',()=>assert.equal(isRestaurantOrderingOpen(at('2026-12-19T03:59:00Z')),false));
+test('exactly 10 AM Bangladesh time reopens ordering',()=>assert.equal(isRestaurantOrderingOpen(at('2026-12-19T04:00:00Z')),true));
+test('10:01 AM Bangladesh time is open',()=>assert.equal(isRestaurantOrderingOpen(at('2026-12-19T04:01:00Z')),true));
+test('9:59 AM countdown is one minute',()=>assert.equal(secondsUntilRestaurantOpens(at('2026-12-19T03:59:00Z')),60));
+test('midnight countdown uses Bangladesh date across UTC day boundary',()=>assert.equal(secondsUntilRestaurantOpens(at('2026-12-19T18:00:00Z')),36000));
+test('open state has no closing countdown',()=>assert.equal(secondsUntilRestaurantOpens(at('2026-12-19T04:00:00Z')),0));
+test('Bengali countdown uses Bengali digits',()=>assert.equal(formatRestaurantCountdown(3661,'bn'),'০১ : ০১ : ০১'));
+test('English countdown uses English digits',()=>assert.equal(formatRestaurantCountdown(3661,'en'),'01 : 01 : 01'));
+test('invalid and negative countdown values safely clamp to zero',()=>{assert.equal(formatRestaurantCountdown(-3,'en'),'00 : 00 : 00');assert.equal(formatRestaurantCountdown(Number.NaN,'bn'),'০০ : ০০ : ০০')});
+test('Dhaka clock does not inherit the browser timezone',()=>assert.equal(getDhakaClock(at('2026-12-19T04:00:00Z')).hour,10));
