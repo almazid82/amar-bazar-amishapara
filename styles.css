@@ -422,3 +422,89 @@ body.locked .shopping-bottom-bar{display:none!important}
   .header-actions{align-self:center}
   .header-actions #adminOpen{display:none}
 }
+
+/* Mobile header alignment and a calmer, stacked footer. */
+@media (max-width: 700px) {
+  .site-header {
+    grid-template-rows: 48px;
+    align-items: center;
+    padding: 4px 8px;
+  }
+  .site-header .mobile-menu-trigger,
+  .site-header .brand-wordmark,
+  .site-header .header-search-slot,
+  .site-header .header-actions {
+    align-self: center;
+  }
+  .site-header .brand-wordmark {
+    height: 36px;
+    align-items: center;
+  }
+  .site-header .brand-symbol {
+    width: 30px;
+    height: 32px;
+  }
+  .site-header .header-search-slot {
+    height: 40px;
+    margin: 0;
+  }
+  .site-header .header-search-slot .search-box {
+    box-sizing: border-box;
+    width: 100%;
+    height: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 9px;
+  }
+  .site-header .header-search-slot .search-box input {
+    padding-block: 0;
+    line-height: 1.2;
+  }
+  .site-header .header-actions {
+    height: 36px;
+  }
+  .footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 11px;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .footer .footer-brand {
+    justify-self: center;
+    margin: 0 0 2px;
+  }
+  .footer > span:not(.developer-credit) {
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .footer > a:not(.brand) {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-self: center;
+    padding: 0 15px;
+    border: 1px solid #dce8d8;
+    border-radius: 999px;
+    background: #f5f8f2;
+    color: #174d32;
+    font-size: 10px;
+    text-decoration: none;
+  }
+  .footer > a:not(.brand):focus-visible {
+    outline: 2px solid #d5aa2d;
+    outline-offset: 2px;
+  }
+  .footer .developer-credit {
+    box-sizing: border-box;
+    width: min(100%, 340px);
+    min-width: 0;
+    justify-self: center;
+    margin-top: 2px;
+    padding: 14px 18px;
+    text-align: center;
+  }
+}
