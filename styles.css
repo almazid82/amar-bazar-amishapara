@@ -365,3 +365,46 @@ body{overflow-x:clip}
   .hero,.market-section,.steps-section{max-width:100%;overflow-x:clip}
   .header-search-slot,.header-search-slot .search-box{min-width:0;width:100%}
 }
+
+
+/* Amar Bazar category drawer and compact mobile header */
+.mobile-menu-trigger{display:none;flex:none}
+.category-menu-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(8,24,14,.48);opacity:0;transition:opacity .22s ease}
+.category-menu-backdrop.visible{opacity:1}
+.category-menu-drawer{position:fixed;z-index:1001;top:0;bottom:0;left:0;display:flex;width:min(360px,88vw);flex-direction:column;background:#fffef9;box-shadow:18px 0 50px rgba(9,34,18,.2);transform:translateX(-105%);transition:transform .25s cubic-bezier(.2,.75,.25,1);visibility:hidden}
+.category-menu-drawer.open{transform:translateX(0);visibility:visible}
+.category-menu-head{display:flex;align-items:center;justify-content:space-between;padding:22px 18px 16px;border-bottom:1px solid #e4eadf}
+.category-menu-head small{color:#52735c;font-size:9px;font-weight:800;letter-spacing:.13em}
+.category-menu-head h2{margin:5px 0 0;color:#183e29;font-size:20px}
+.category-menu-list{flex:1;overflow:auto;padding:8px 12px}
+.drawer-category-link{display:flex;width:100%;min-height:52px;align-items:center;gap:12px;padding:8px 9px;border:0;border-bottom:1px solid #edf1e9;background:transparent;color:#183e29;text-align:left;text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
+.drawer-category-link .category-icon-wrap{display:grid;width:34px;height:34px;flex:none;place-items:center;border-radius:11px;background:#eef5e9;color:#1f6b3d}
+.drawer-category-link .category-icon{width:20px;height:20px}
+.drawer-category-link>span:nth-child(2){flex:1}
+.drawer-category-link>b{color:#829186;font-size:22px;font-weight:400}
+.drawer-category-link:hover,.drawer-category-link.active{background:#f2f7ed;color:#155d36}
+.category-menu-footer{padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #e4eadf;color:#68786c;font-size:11px;line-height:1.5}
+body.menu-open{overflow:hidden}
+body.locked .shopping-bottom-bar{display:none!important}
+@media(max-width:700px){
+  .site-header{display:grid;grid-template-columns:34px minmax(82px,max-content) minmax(0,1fr) 34px;grid-template-areas:"menu brand search actions" ". language language language";align-items:center;column-gap:6px;row-gap:4px;min-height:0;height:auto;overflow:visible;padding:7px 8px}
+  .mobile-menu-trigger{grid-area:menu;display:inline-flex;width:34px;height:36px;padding:0;border-radius:11px}
+  .mobile-menu-trigger svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .brand-wordmark{grid-area:brand;gap:4px;min-width:0}
+  .brand-symbol{width:31px;height:34px}
+  .brand-divider{display:none}
+  .brand-bengali{font-size:17px;line-height:.92}
+  .header-search-slot{grid-area:search;order:initial;min-width:0;width:100%;max-width:none;margin:0}
+  .header-search-slot .search-box{width:100%;min-width:0;max-width:none;min-height:37px;padding:0 8px}
+  .header-search-slot .search-box input{min-width:0;width:100%;font-size:12px}
+  .header-search-slot .search-box kbd{display:none}
+  .desktop-nav{display:none}
+  .language-toggle{grid-area:language;justify-self:end;margin:0}
+  .language-toggle button{padding:3px 7px;font-size:9px}
+  .header-actions{grid-area:actions;gap:0;justify-content:flex-end}
+  .header-actions .admin-trigger{width:32px;height:32px;padding:4px}
+  .site-header #cartOpen{display:none}
+  .mobile-market-nav{display:none!important}
+  .category-menu-drawer{width:min(340px,88vw)}
+  .category-menu-head{padding-top:calc(16px + env(safe-area-inset-top))}
+}
