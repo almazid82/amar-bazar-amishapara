@@ -485,7 +485,7 @@ async function initializeLiveCatalog(){
     if(note)note.innerHTML=`<span class="note-dot"></span><span><b>${escapeHTML(t(settings.orders_enabled?'Live catalog':'Catalog preview · ordering paused'))}</b> — ${escapeHTML(t("current listings come from Amar Bazar's shared catalog. Shops confirm availability and final order totals."))}</span>`;
     document.title=language()==='bn'?`${settings.display_name||'আমার বাজার'} — আপনার এলাকার বাজার`:`${settings.display_name||'Amar Bazar'} — Local market, delivered`;
   }catch(error){
-    catalogError=error.message||'CATALOG_UNAVAILABLE';products=readJSON('amarMedicineRequests',[]);catalogReady=false;renderCategories();renderProducts();
+    catalogError=error.message||'CATALOG_UNAVAILABLE';products=[...products.filter(product=>product.category!=='medicine-request'),...readJSON('amarMedicineRequests',[])];catalogReady=false;renderCategories();renderProducts();
     const failedNote=$('.catalog-note');
     if(failedNote)failedNote.innerHTML=`<span class="note-dot"></span><span><b>${escapeHTML(t('Catalog temporarily unavailable'))}</b> — ${escapeHTML(t('retry when the connection is restored. Sample prices are hidden while live mode is configured.'))}</span>`;
     toast(t('Could not load live product data'));
