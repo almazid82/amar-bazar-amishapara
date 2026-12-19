@@ -1,6 +1,6 @@
 // Pilot restaurant menus transcribed from the menu posters supplied by the owner.
 // Prices are displayed as listed; shops must confirm availability and totals before an order is accepted.
-const photo = file => file.startsWith('sprite:') ? file : `assets/products/photos/restaurants/${file}`;
+const photo = file => file.startsWith('sprite:') || file.startsWith('assets/') ? file : `assets/products/photos/restaurants/${file}`;
 
 export const restaurantPartners = {
   'Dhaka Kacchi Bhai': {
@@ -29,7 +29,7 @@ const menus = [
   {
     shop: 'Dhaka Kacchi Bhai',
     items: [
-      ['Basmati Kacchi (Full Plate)', 250, 'Kacchi & Biryani', 'per full plate', 'sprite:dhaka-kacchi-bhai-menu-sprite:0', true],
+      ['Basmati Kacchi (Full Plate)', 250, 'Kacchi & Biryani', 'per full plate', 'assets/products/photos/restaurants/dhaka-kacchi-bhai-kacchi-v1.jpg', true],
       ['Shahi Morog Polao with Egg', 170, 'Pulao', 'per plate', 'dhaka-shahi-morog-polao-white-v2.jpg', true],
       ['Beef Tehari (Full Plate)', 230, 'Tehari', 'per full plate', 'dhaka-beef-tehari-fluffy-v2.jpg', true],
       ['Beef Tehari (Half Plate)', 120, 'Tehari', 'per half plate', 'dhaka-beef-tehari-fluffy-v2.jpg'],
@@ -45,7 +45,7 @@ const menus = [
   {
     shop: 'Kacchi Ghor',
     items: [
-      ['Kacchi', 250, 'Kacchi & Biryani', 'per plate', 'sprite:kacchighor-menu-sprite:0', true],
+      ['Kacchi', 250, 'Kacchi & Biryani', 'per plate', 'assets/products/photos/restaurants/kacchi-ghor-kacchi-v1.jpg', true],
       ['Regular Morog Polao', 140, 'Pulao', 'per plate', 'kacchighor-regular-morog-polao-white-v2.jpg', true],
       ['Beef Tehari (Full Plate)', 220, 'Tehari', 'per full plate', 'kacchighor-beef-tehari-fluffy-v2.jpg', true],
       ['Tehari (Half Plate)', 110, 'Tehari', 'per half plate', 'kacchighor-beef-tehari-fluffy-v2.jpg'],
@@ -56,7 +56,7 @@ const menus = [
   {
     shop: 'Haji Biryani',
     items: [
-      ['Basmati Kacchi with Egg (Full Plate)', 250, 'Kacchi & Biryani', 'per full plate', 'sprite:haji-biryani-menu-sprite:0', true],
+      ['Basmati Kacchi with Egg (Full Plate)', 250, 'Kacchi & Biryani', 'per full plate', 'assets/products/photos/restaurants/haji-biryani-kacchi-egg-v1.jpg', true],
       ['Shahi Morog Polao with Egg (Full Plate)', 180, 'Pulao', 'per full plate', 'haji-shahi-morog-polao-white-v2.jpg', true],
       ['Beef Tehari (Full Plate)', 240, 'Tehari', 'per full plate', 'haji-beef-tehari-fluffy-v2.jpg', true],
       ['Regular Morog Polao with Egg (Full Plate)', 150, 'Pulao', 'per full plate', 'haji-regular-morog-polao-white-v2.jpg'],

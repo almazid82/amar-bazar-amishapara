@@ -1,6 +1,6 @@
 // Foods Hub menu transcribed from the owner's December 2026 menu posters.
 const foodsHub = 'Foods Hub';
-const fhPhoto = file => file.startsWith('sprite:')?file:`assets/products/photos/${/^(ayojon|dhaka)-/.test(file)?`restaurants/${file}`:file}.jpg`;
+const fhPhoto = file => file.startsWith('sprite:')||file.startsWith('assets/')?file:`assets/products/photos/${/^(ayojon|dhaka)-/.test(file)?`restaurants/${file}`:file}.jpg`;
 const fh = (name, price, menuCategory, unit='per serving', image='halftime-appetizer', featuredRank=0, variants) => ({
   id:`foods-hub-${name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`, name, price, shop:foodsHub, category:'food', kind:'food', symbol:image, image:fhPhoto(image), restaurant:true,
   menuCategory, unit, featured:featuredRank>0, featuredRank, ...(variants?{variants}:{}), priceNote:'Menu price from supplied poster · confirm availability by phone'
@@ -8,7 +8,7 @@ const fh = (name, price, menuCategory, unit='per serving', image='halftime-appet
 const sizes = (values, unit='each') => values.map(([label,price])=>({label,price,unit}));
 export const foodsHubPartner = { [foodsHub]: { nameBn:'ফুডস হাব' } };
 export const foodsHubMenu = [
-  fh('Classic Steam Momos',240,'Momos','per serving','sprite:partner-food-sprite:14',1), fh('Most Popular Special Pizza',499,'Pizza','8″','sprite:pizza-burger-sprite:7',2,sizes([['8″',499],['10″',699],['12″',949]],'')), fh('Classic Chicken Burger',199,'Burgers & Sandwiches','each','sprite:pizza-burger-sprite:9',3),
+  fh('Classic Steam Momos',240,'Momos','per serving','assets/products/photos/restaurants/foods-hub-classic-steam-momos-v1.jpg',1), fh('Most Popular Special Pizza',499,'Pizza','8″','sprite:pizza-burger-sprite:7',2,sizes([['8″',499],['10″',699],['12″',949]],'')), fh('Classic Chicken Burger',199,'Burgers & Sandwiches','each','sprite:pizza-burger-sprite:9',3),
   fh('Loaded Fries',270,'Starters & Fries','per serving','sprite:ayojon-food-sprite:7'),fh('French Fries',130,'Starters & Fries','per serving','sprite:ayojon-menu-sprite:6'),fh('BBQ French Fries',140,'Starters & Fries','per serving','sprite:ayojon-menu-sprite:6'),fh('BBQ Masala French Fries',150,'Starters & Fries','per serving','sprite:ayojon-menu-sprite:6'),fh('Hot ‘N’ Wonton',270,'Starters & Fries'),
   fh('Super Crispy Fried Chicken (4 pcs)',440,'Chicken Items','per serving','sprite:ayojon-menu-sprite:3'),fh('Foods Hub Special Saucy Chicken (6 pcs)',399,'Chicken Items','per serving','sprite:ayojon-menu-sprite:4'),fh('Foods Hub Naga Special Fried Chicken (6 pcs)',450,'Chicken Items','per serving','sprite:ayojon-menu-sprite:5'),fh('Crispy Chicken Wings (6 pcs)',320,'Chicken Items','per serving','sprite:ayojon-menu-sprite:15'),fh('Classic BBQ Chicken Wings (6 pcs)',299,'Chicken Items','per serving','halftime-wings'),fh('Naga Burn Chicken Wings (6 pcs)',310,'Chicken Items','per serving','sprite:ayojon-menu-sprite:5'),fh('Dragon Fury Chicken',270,'Chicken Items'),
   fh('Signature Meatbox',299,'Meat Box','per box','sprite:partner-food-sprite:13'),fh('Most Popular Crispy Meatbox',280,'Meat Box','per box','sprite:partner-food-sprite:13'),fh('Naga Mix Meatbox',349,'Meat Box','per box','sprite:partner-food-sprite:13'),

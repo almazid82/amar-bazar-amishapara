@@ -46,7 +46,7 @@
 /* Full-bleed, desktop-first photo hero with a readable soft-focus headline side. */
 .hero.shell{position:relative;display:flex;align-items:center;width:100%;max-width:none;min-height:clamp(560px,calc(100svh - 100px),780px);height:clamp(560px,calc(100svh - 100px),780px);margin:0;padding:0;overflow:hidden;isolation:isolate;background:#e9f0e6}
 .hero-art.delivery-hero{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;margin:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;z-index:0}
-.hero-art.delivery-hero:before{display:block;content:"";position:absolute;inset:-22px;background:url("assets/delivery/amar-bazar-hero.jpg") center/cover;filter:blur(14px);opacity:.6;transform:scale(1.04)}
+.hero-art.delivery-hero:before{display:block;content:"";position:absolute;inset:-22px;background:url("assets/delivery/amar-bazar-hero-restaurant-final-v2.jpg") center/cover;filter:blur(14px);opacity:.6;transform:scale(1.04)}
 .delivery-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 47%;filter:none;transition:none}
 .hero-art.delivery-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,250,242,.96) 0%,rgba(248,250,242,.87) 32%,rgba(248,250,242,.4) 51%,rgba(248,250,242,0) 74%);pointer-events:none}
 .hero-shirt-mark{position:absolute;z-index:2;left:59%;top:54%;width:36px;height:40px;padding:3px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:#fff;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
@@ -346,3 +346,35 @@
 .category-chip .category-icon-wrap{display:grid;place-items:center;width:18px;height:18px;flex:none}.category-chip .category-icon{width:17px;height:17px;stroke:currentColor;stroke-width:1.8}
 @media(max-width:640px){.site-header{gap:4px;padding:0 10px}.brand{width:88px;flex:none;gap:4px}.brand-symbol{width:34px;height:34px;flex:none}.brand-divider{height:27px;margin:0 3px}.brand-bengali{font-size:13px;line-height:1}.language-toggle{margin-left:auto;padding:2px}.language-toggle button{padding:4px 5px;font-size:8px}.header-actions{flex:none;gap:4px}.header-actions .icon-button{width:29px;height:29px;padding:2px}.header-actions .icon-button svg{width:17px;height:17px}.header-actions .cart-button{height:32px;gap:4px;padding:0 4px;font-size:9px}.header-actions .cart-button svg{width:14px;height:14px}.header-actions .cart-button b{width:19px;height:19px;font-size:9px}.restaurant-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.restaurant-directory-card{grid-template-columns:54px minmax(0,1fr);gap:7px;min-height:98px;padding:7px;border-radius:13px}.restaurant-directory-image{width:54px;height:64px;border-radius:9px}.restaurant-directory-logo{max-width:70px;height:18px}.restaurant-directory-info>b{font-size:10px}.restaurant-directory-info>small{font-size:9px}.restaurant-directory-link{font-size:9px}.restaurant-directory-heading p{font-size:10px}.restaurant-menu-return{flex-wrap:wrap}}
 @media(max-width:360px){.brand{width:78px}.brand-bengali{font-size:11px}.header-actions .cart-button span{display:none}.restaurant-directory-grid{grid-template-columns:1fr}.restaurant-directory-card{grid-template-columns:64px minmax(0,1fr)}.restaurant-directory-image{width:64px;height:64px}}
+
+/* Amar Bazar mobile-first discovery controls */
+.menu-trigger{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:var(--white);color:var(--forest);cursor:pointer;flex:none}
+.menu-trigger svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.drawer-scrim{position:fixed;inset:0;z-index:1000;background:rgba(7,18,12,.58);backdrop-filter:blur(2px)}
+.category-drawer{position:fixed;z-index:1001;inset:0 auto 0 0;width:min(86vw,360px);padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);overflow:auto;background:var(--paper);box-shadow:16px 0 42px rgba(0,0,0,.2);transform:translateX(-105%);transition:transform .25s ease}
+.category-drawer.open{transform:translateX(0)}
+.drawer-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 4px;background:var(--paper);border-bottom:1px solid var(--line);color:var(--forest);font-size:18px}
+.drawer-head button{border:0;background:transparent;color:var(--forest);font-size:30px;cursor:pointer}
+.drawer-category{display:flex;width:100%;align-items:center;gap:14px;padding:14px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;text-decoration:none;font:600 15px 'DM Sans',sans-serif;cursor:pointer}
+.drawer-category>span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--mint);color:var(--forest);font-size:19px}
+.drawer-category>b{margin-left:auto;color:var(--muted);font-size:20px}
+.category-discovery{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.category-discovery::-webkit-scrollbar{display:none}
+.category-image-card{display:flex;flex:0 0 116px;flex-direction:column;gap:8px;align-items:center;padding:0;border:0;background:transparent;color:var(--ink);font:600 12px 'DM Sans',sans-serif;cursor:pointer;scroll-snap-align:start}
+.category-image{display:grid;place-items:center;width:104px;height:88px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--mint)}
+.category-image img{width:100%;height:100%;object-fit:cover}
+.category-image .product-art{width:100%;height:100%;margin:0;border:0;border-radius:0}
+.category-image .product-art img{width:100%;height:100%;object-fit:cover}
+.category-placeholder{color:var(--forest);font-size:30px}
+.shopping-bottom-bar{position:fixed;z-index:900;right:0;bottom:0;left:0;display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;min-height:72px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:18px 18px 0 0;background:rgba(255,254,250,.97);box-shadow:0 -8px 28px rgba(20,44,25,.13);backdrop-filter:blur(12px)}
+.shopping-bottom-bar>button{display:flex;min-width:0;align-items:center;gap:8px;padding:5px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.shopping-bottom-bar>button:last-child{justify-content:flex-end}
+.shopping-bottom-bar b,.shopping-bottom-bar strong{display:block;font-size:11px;line-height:1.25}
+.shopping-bottom-bar small{display:block;max-width:110px;overflow:hidden;color:var(--muted);font-size:10px;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.bottom-icon{color:var(--forest);font-size:23px}
+.bottom-cart-icon{position:relative;display:grid;place-items:center;width:54px;height:54px;margin-top:-24px;border:4px solid var(--paper);border-radius:50%;background:var(--forest);color:#fff;font-size:28px;box-shadow:0 4px 14px rgba(23,77,50,.28)}
+.bottom-cart-icon b{position:absolute;top:-8px;right:-7px;display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border:2px solid var(--paper);border-radius:20px;background:var(--tomato);color:#fff;font-size:10px}
+#bottomCart{flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0}
+body.drawer-open{overflow:hidden}
+@media(max-width:700px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.mobile-market-nav{display:none!important}.site-header{position:sticky;top:0;z-index:80}.menu-trigger{width:35px;height:35px}.category-image-card{flex-basis:100px}.category-image{width:92px;height:78px}.shopping-bottom-bar{grid-template-columns:1fr 68px 1fr}.product-grid{padding-bottom:10px}}
+@media(min-width:701px){.shopping-bottom-bar{right:20px;bottom:18px;left:auto;width:min(430px,calc(100% - 40px));border:1px solid var(--line);border-radius:18px}}
