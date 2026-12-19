@@ -361,4 +361,23 @@ Object.assign(textBn, {
   "Currently unavailable":"এখন অর্ডার করা যাচ্ছে না"
 ,
   "A restaurant item has just become unavailable. Your cart is preserved.":"একটি রেস্টুরেন্টের পণ্য এখন অর্ডার করা যাচ্ছে না। আপনার কার্ট অক্ষত আছে।"
+,
+  "AMISHAPARA · LOCAL MARKET":"আমিশাপাড়া · স্থানীয় বাজার",
+  "Always Here for You":"আমার বাজার, আপনার পাশে",
+  "Serving Amishapara Bazar and nearby villages.":"আমিশাপাড়া বাজার ও আশপাশের গ্রামে সেবা দিচ্ছি।",
+  "Amar Bazar connects local restaurants, grocery shops, medicine requests and pre-orders in one place. Shops confirm availability and final prices with customers on WhatsApp.":"আমার বাজারে স্থানীয় রেস্টুরেন্ট, মুদি দোকান, ওষুধের অনুরোধ ও আগাম অর্ডার এক জায়গায় পাবেন। পণ্যের প্রাপ্যতা ও চূড়ান্ত দাম দোকান WhatsApp-এ নিশ্চিত করে।",
+  "Delivery rider portal":"ডেলিভারি রাইডার পোর্টাল",
+  "Information":"তথ্য",
+  "Browse local restaurant menus, groceries, medicine requests and advance orders for Amishapara and nearby villages.":"আমিশাপাড়া ও আশপাশের এলাকার রেস্টুরেন্টের মেনু, মুদি পণ্য, ওষুধের অনুরোধ ও আগাম অর্ডার দেখুন।",
+  "How ordering works":"অর্ডার যেভাবে করবেন",
+  "Delivery areas":"ডেলিভারি এলাকা",
+  "Customer Service":"কাস্টমার সার্ভিস",
+  "Pay With":"পেমেন্ট মাধ্যম",
+  "Payment details are confirmed with you when the order is arranged.":"অর্ডার ঠিক করার সময় পেমেন্টের বিস্তারিত নিশ্চিত করা হবে।",
+  "Follow Us":"ফলো করুন",
+  "Follow Amar Bazar on Facebook":"ফেসবুকে আমার বাজারকে ফলো করুন",
+  "© 2026 Amar Bazar · Amishapara and nearby villages":"© ২০২৬ আমার বাজার · আমিশাপাড়া ও আশপাশের গ্রাম",
+  "DESIGNED & DEVELOPED BY":"ডিজাইন ও ডেভেলপ করেছেন",
+  "Connect on LinkedIn ↗":"LinkedIn-এ যুক্ত হোন ↗",
+  "Statistics · Dhaka College":"পরিসংখ্যান বিভাগ · ঢাকা কলেজ"
 });
