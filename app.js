@@ -78,18 +78,21 @@ const medicineSlides=[
 const preorderSlides=[
   {titleBn:'বিদেশ থেকে অর্ডার, গ্রামে প্রিয়জনের জন্য উপহার',titleEn:'Order from abroad, send a gift home',descriptionBn:'আপনি দূরদেশ থেকে আগাম অর্ডারের অনুরোধ দিন—সবুজ পোশাকের রাইডার উপহারটি পরিবারের হাতে পৌঁছে দেবে।',descriptionEn:'Request a gift from abroad; our green-uniform rider brings it to your family at home.',captionBn:'প্রিয়জনের জন্য আগাম উপহার',captionEn:'Advance gifts for loved ones',image:'assets/market/preorder-family-gift-green.png',action:'preorder'}
 ];
+const groceryStorySlides=[
+  {storyCategory:'groceries',titleBn:'দোকান থেকে বাজার পৌঁছে যায় আপনার ঘরে',titleEn:'Your grocery order, from local shop to home',descriptionBn:'স্থানীয় দোকান থেকে পণ্য সংগ্রহ করে সবুজ পোশাকের রাইডার আপনার ঠিকানায় পৌঁছে দেন।',descriptionEn:'A green-uniform rider collects your order from a local shop and brings it to your address.',captionBn:'আমার বাজার গ্রোসারি ডেলিভারি',captionEn:'Amar Bazar grocery delivery',image:'assets/market/grocery-delivery-story.png',action:'groceries'}
+];
 function marketStorySlides(){
   return[
-    ...featuredRestaurantSlides().slice(0,5),
-    ...featuredGrocerySlides().slice(0,4),
-    ...medicineSlides,
+    restaurantStorySlides()[2],
+    ...groceryStorySlides,
+    medicineSlides[3],
     ...preorderSlides
   ];
 }
 function restaurantStorySlides(){return[
   {storyCategory:'restaurants',titleBn:'রেস্টুরেন্টে যত্নে তৈরি আপনার পছন্দের খাবার',titleEn:'Your favourite meal, freshly prepared at a restaurant',descriptionBn:'রান্নাঘর থেকে যত্ন করে সাজানো খাবার—পছন্দের রেস্টুরেন্টের স্বাদ ঘরে বসেই।',descriptionEn:'Carefully prepared and plated in the restaurant kitchen, ready to enjoy at home.',captionBn:'রেস্টুরেন্টে খাবার তৈরি',captionEn:'Restaurant meal preparation',image:'assets/market/restaurant-story-prep-v1.jpg',action:'restaurants'},
   {storyCategory:'restaurants',titleBn:'রেস্টুরেন্ট থেকে খাবার সংগ্রহ করে সবুজ রাইডার',titleEn:'Our green rider picks up your restaurant order',descriptionBn:'আপনার অর্ডার প্রস্তুত হলে সবুজ পোশাকের রাইডার রেস্টুরেন্ট থেকে তা সংগ্রহ করেন।',descriptionEn:'When your order is ready, our green-uniform rider collects it from the restaurant.',captionBn:'রেস্টুরেন্ট থেকে সংগ্রহ',captionEn:'Restaurant pickup',image:'assets/market/restaurant-story-pickup-v1.jpg',action:'restaurants'},
-  {storyCategory:'restaurants',titleBn:'রেস্টুরেন্টের খাবার পৌঁছে যায় আপনার ঘরে',titleEn:'Restaurant meals delivered to your home',descriptionBn:'পছন্দের খাবার, রেস্টুরেন্ট থেকে সরাসরি আপনার দরজায়।',descriptionEn:'Your favourite restaurant meal, delivered right to your door.',captionBn:'আমার বাজার রেস্টুরেন্ট ডেলিভারি',captionEn:'Amar Bazar restaurant delivery',image:'assets/delivery/amar-bazar-hero-restaurant-v1.jpg',action:'restaurants'}
+  {storyCategory:'restaurants',titleBn:'রেস্টুরেন্টের খাবার পৌঁছে যায় আপনার ঘরে',titleEn:'Restaurant meals delivered to your home',descriptionBn:'পছন্দের খাবার, রেস্টুরেন্ট থেকে সরাসরি আপনার দরজায়।',descriptionEn:'Your favourite restaurant meal, delivered right to your door.',captionBn:'আমার বাজার রেস্টুরেন্ট ডেলিভারি',captionEn:'Amar Bazar restaurant delivery',image:'assets/market/restaurant-delivery-story.png',action:'restaurants'}
 ]}
 function productCampaignCopy(product){
   const details=`${product.name} ${product.menuCategory||''} ${product.shop}`.toLowerCase();
@@ -161,15 +164,11 @@ function productMatchesCategory(product,category){
   return product.category===category||product.menuCategory===category;
 }
 function marketCarouselSlides(){
-  if(marketCarouselOverride==='preorder')return preorderSlides;
+  if(marketCarouselOverride==='preorder'||state.category==='preorder')return preorderSlides;
   if(state.category==='medicines')return medicineSlides;
-  if(state.category==='restaurants')return[...restaurantStorySlides(),...featuredRestaurantSlides()];
-  if(state.category==='groceries')return featuredGrocerySlides();
-  if(state.category==='all')return marketStorySlides();
-  if(state.category==='food')return featuredRestaurantSlides();
-  if(state.category==='snacks')return featuredSnackSlides();
-  if(state.category==='drinks')return featuredDrinkSlides();
-  return products.filter(p=>productMatchesCategory(p,state.category)&&p.category!=='medicine-request').sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999)).slice(0,8).map(productCarouselSlide);
+  if(state.category==='restaurants'||state.category==='food'||state.category==='snacks'||state.category==='drinks')return restaurantStorySlides();
+  if(state.category==='groceries'||['rice','oil','spices','daily'].includes(state.category))return groceryStorySlides;
+  return marketStorySlides();
 }
 function openCarouselDestination(slide){
   if(slide.action==='hospital'){state.category='medicines';state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();requestAnimationFrame(()=>document.querySelector('#medicineHospitalCard')?.scrollIntoView({behavior:'smooth',block:'center'}));return}
