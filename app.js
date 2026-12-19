@@ -10,9 +10,9 @@ import { foodiGoodiMenu, foodiGoodiPartner } from './foodigoodi-catalog.js?v=mar
 import { amarBazarGroceryMenu } from './amar-bazar-grocery-catalog.js?v=market-slider-20261218-v6';
 import { localDeliveryAreas, deliveryUnions, deliveryUnionForName } from './delivery-areas.js?v=delivery-unions-20261218-v2';
 import { liveBakeryMenu, liveBakeryPartner } from './live-bakery-catalog.js?v=market-slider-20261218-v4';
-import { t, translatedProductName, language, setLanguage } from './localization.js?v=amar-bazar-bn-default-v3';
+import { t, translatedProductName, language, setLanguage } from './localization.js?v=amar-bazar-bn-default-v4';
 import { initMedicineUpload } from './medicine-upload.js?v=medicine-share-v2';
-import { initPreorder } from './preorder.js?v=amar-bazar-bn-default-v3';
+import { initPreorder } from './preorder.js?v=amar-bazar-bn-default-v4';
 Object.assign(restaurantPartners, ayojonPartner);
 Object.assign(restaurantPartners, halfTimePartner);
 Object.assign(restaurantPartners, foodsHubPartner, foodiGoodiPartner);
