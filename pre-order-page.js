@@ -1,5 +1,5 @@
-import { initPreorder } from './preorder.js?v=medicine-share-v2';
-import { language, setLanguage, t } from './localization.js?v=medicine-share-v2';
+import { initPreorder } from './preorder.js?v=amar-bazar-bn-default-v3';
+import { language, setLanguage, t } from './localization.js?v=amar-bazar-bn-default-v3';
 
 const storySlides = [
   {
