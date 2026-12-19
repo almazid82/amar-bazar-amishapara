@@ -378,3 +378,9 @@
 body.drawer-open{overflow:hidden}
 @media(max-width:700px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.mobile-market-nav{display:none!important}.site-header{position:sticky;top:0;z-index:80}.menu-trigger{width:35px;height:35px}.category-image-card{flex-basis:100px}.category-image{width:92px;height:78px}.shopping-bottom-bar{grid-template-columns:1fr 68px 1fr}.product-grid{padding-bottom:10px}}
 @media(min-width:701px){.shopping-bottom-bar{right:20px;bottom:18px;left:auto;width:min(430px,calc(100% - 40px));border:1px solid var(--line);border-radius:18px}}
+
+/* Keep search within the sticky header and use one visible cart entry point. */
+.header-search-slot{display:flex;flex:1;justify-content:center;min-width:160px;max-width:360px;margin:0 14px}
+.header-search-slot .search-box{width:100%;max-width:360px}
+.site-header #cartOpen{display:none}
+@media(max-width:760px){.site-header{height:auto;min-height:64px;flex-wrap:wrap;justify-content:space-between;padding-top:6px;padding-bottom:8px;gap:6px}.header-search-slot{order:10;flex:0 0 100%;max-width:none;margin:0}.header-search-slot .search-box{max-width:none;min-height:42px}.site-header #cartOpen{display:none}}
