@@ -1,5 +1,5 @@
-import { initPreorder } from './preorder.js?v=amar-bazar-bn-default-v3';
-import { language, setLanguage, t } from './localization.js?v=amar-bazar-bn-default-v3';
+import { initPreorder } from './preorder.js?v=amar-bazar-bn-default-v4';
+import { language, setLanguage, t } from './localization.js?v=amar-bazar-bn-default-v4';
 
 const storySlides = [
   {
