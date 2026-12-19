@@ -32,18 +32,20 @@ export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryAr
   if(unitPrice!==null&&(!Number.isFinite(unitPrice)||unitPrice<0)) throw new Error('PRODUCT_UNAVAILABLE');
   const productName=localized(product.name,product.nameBn,lang); if(!productName) throw new Error('PRODUCT_UNAVAILABLE');
   const variantName=localized(variant?.label,variant?.labelBn,lang); const unitLabel=product.customPrice?localized(variant?.quantityUnit||(variant?.brand?product.unit:variant?.label||product.unit),variant?.quantityUnitBn||(variant?.brand?product.unitBn:variant?.labelBn||product.unitBn),lang):localized(variant?.unit||product.unit,variant?.unitBn||product.unitBn,lang);
-  return {qty,unitPrice,productName,variantName,unitLabel,shop:localized(product.shop,product.shopBn,lang),medicineType:localized(product.medicineType,product.medicineTypeBn,lang),customerNote:clean(product.customerNote),lineTotal:unitPrice===null?null:unitPrice*qty};
+  const lineTotal=unitPrice===null?null:unitPrice*qty; if(lineTotal!==null&&!Number.isFinite(lineTotal)) throw new Error('PRODUCT_UNAVAILABLE');
+  return {qty,unitPrice,productName,variantName,unitLabel,shop:localized(product.shop,product.shopBn,lang),medicineType:localized(product.medicineType,product.medicineTypeBn,lang),customerNote:clean(product.customerNote),lineTotal};
  });
  const priced=lines.filter(line=>line.lineTotal!==null), knownSubtotal=priced.reduce((sum,line)=>sum+line.lineTotal,0), hasUnpriced=priced.length!==lines.length;
+ if(!Number.isFinite(knownSubtotal)) throw new Error('PRODUCT_UNAVAILABLE');
  const customerLines=[`${text.name}: ${name}`,`${text.phone}: +${normalizedPhone}`,address?`${text.address}: ${address}`:'',clean(deliveryArea?.name)?`${text.area}: ${localized(deliveryArea.name,deliveryArea.nameBn,lang)}${localized(deliveryArea.unionName,deliveryArea.unionNameBn,lang)?` · ${localized(deliveryArea.unionName,deliveryArea.unionNameBn,lang)}`:''}`:'',instructions?`${text.instructions}: ${instructions}`:''].filter(Boolean);
  const items=lines.map(line=>{
   const parts=[`${line.productName}${line.variantName?` (${line.variantName})`:''} × ${quantity(line.qty,lang)}${line.unitLabel?` ${line.unitLabel}`:''}`,line.shop,line.medicineType,line.customerNote].filter(Boolean);
   const title=`• ${parts[0]}${parts.slice(1).map(part=>` · ${part}`).join('')}`;
   const price=line.unitPrice===null?`  ${text.itemPriceUnknown}`:`  ${money(line.unitPrice,lang)} × ${quantity(line.qty,lang)} = ${money(line.lineTotal,lang)}`;
-  return compact?`${title}\n${price.trimStart()}`:`${title}\n${price}`;
+  return compact?`${title} — ${price.trim()}`:`${title}\n${price}`;
  });
  const summary=hasUnpriced?(priced.length?`${text.knownSubtotal}: ${money(knownSubtotal,lang)}`:`${text.subtotal}: ${text.totalUnknown}`):`${text.subtotal}: ${money(knownSubtotal,lang)}`;
- return [text.title,`🆔 ${orderReference}`,`${text.customer}\n${customerLines.join('\n')}`,`━━━━━━━━━━━━━━\n\n${text.details}\n\n${items.join('\n\n')}`,`━━━━━━━━━━━━━━\n\n${summary}\n${text.delivery}: ${text.toConfirm}`,text.thankYou].join('\n\n');
+ return [text.title,`🆔 ${orderReference}`,`${text.customer}\n${customerLines.join('\n')}`,`━━━━━━━━━━━━━━\n\n${text.details}\n\n${items.join(compact?'\n':'\n\n')}`,`━━━━━━━━━━━━━━\n\n${summary}\n${text.delivery}: ${text.toConfirm}`,text.thankYou].join('\n\n');
 }
 export function buildWhatsAppOrderUrl(rawBusinessNumber,message) {
  const number=clean(rawBusinessNumber).replace(/[\s+()-]/g,''); if(!/^8801[3-9]\d{8}$/.test(number)) throw new Error('WHATSAPP_NUMBER_NOT_CONFIGURED');
