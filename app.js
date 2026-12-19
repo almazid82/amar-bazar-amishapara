@@ -172,7 +172,7 @@ function marketCarouselSlides(){
   if(state.category==='medicines')return medicineSlides;
   if(state.category==='restaurants')return restaurantStorySlides();
   if(state.category==='groceries')return featuredGrocerySlides();
-  if(state.category==='all')return featuredMarketProductSlides();
+  if(state.category==='all')return marketStorySlides();
   if(state.category==='food')return featuredRestaurantSlides();
   if(state.category==='snacks')return featuredSnackSlides();
   if(state.category==='drinks')return featuredDrinkSlides();
