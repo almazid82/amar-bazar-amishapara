@@ -10,7 +10,7 @@ import { foodiGoodiMenu, foodiGoodiPartner } from './foodigoodi-catalog.js?v=mar
 import { amarBazarGroceryMenu } from './amar-bazar-grocery-catalog.js?v=market-slider-20261218-v6';
 import { localDeliveryAreas, deliveryUnions, deliveryUnionForName } from './delivery-areas.js?v=delivery-unions-20261218-v2';
 import { liveBakeryMenu, liveBakeryPartner } from './live-bakery-catalog.js?v=market-slider-20261218-v4';
-import { t, translatedProductName, language, setLanguage } from './localization.js?v=restaurant-images-back-v3';
+import { t, translatedProductName, language, setLanguage } from './localization.js?v=restaurant-images-back-v5';
 import { initMedicineUpload } from './medicine-upload.js?v=medicine-share-v2';
 import { initPreorder } from './preorder.js?v=preorder-inline-bilingual-v2';
 Object.assign(restaurantPartners, ayojonPartner);
