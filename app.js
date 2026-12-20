@@ -414,7 +414,7 @@ function refreshFloatingBack(){
   const header=$('.site-header');const height=header?.getBoundingClientRect().height||0;
   const nav=$('.mobile-market-nav');
   const navHeight=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;
-  const anchor=$('[data-restaurant-list]')||$('#market');
+  const anchor=$('[data-restaurant-list]')||$('.menu-toggle-button[aria-expanded="true"]')||$('#market');
   button.hidden=!active||!anchor||anchor.getBoundingClientRect().top>=height+navHeight;
   button.style.setProperty('--header-height',(height+navHeight)+'px');
   const label=state.selectedRestaurant?(language()==='bn'?'সব রেস্টুরেন্ট':'All restaurants'):(language()==='bn'?'ফিরে যান':'Back');
@@ -480,7 +480,7 @@ function renderProducts(){
     const heading=language()==='bn'?'রেস্টুরেন্টসমূহ':'Restaurants';
     return '<div class="restaurant-directory"><div class="restaurant-directory-heading"><button type="button" class="directory-back" data-market-home aria-label="'+escapeHTML(t('Back'))+'">←</button><h3>'+heading+'</h3></div>'+overnightRestaurantNotice()+'<div class="restaurant-directory-grid">'+cards+'</div></div>'
   })():'';
-  const shopMenuHeader=selectedShopMenu?'<div class="restaurant-menu-return"><button type="button" data-shop-menu-back>← '+escapeHTML(language()==='bn'?'ফিরে যান':'Back')+'</button><strong>'+escapeHTML(t(selectedShopMenu))+'</strong></div>':'';
+  const shopMenuHeader=false?'<div class="restaurant-menu-return"><button type="button" data-shop-menu-back>← '+escapeHTML(language()==='bn'?'ফিরে যান':'Back')+'</button><strong>'+escapeHTML(t(selectedShopMenu))+'</strong></div>':'';
   const selectedRestaurantHeader=state.category==='restaurants'&&state.selectedRestaurant?'<div class="restaurant-menu-return"><button type="button" data-restaurant-list><span aria-hidden="true">←</span> '+escapeHTML(language()==='bn'?'সব রেস্টুরেন্ট': 'All restaurants')+'</button><strong>'+escapeHTML(t(state.selectedRestaurant))+'</strong></div>'+overnightRestaurantNotice():'';
   const searchSummary=q&&state.category==='restaurants'?'<p class="restaurant-search-summary">'+escapeHTML(t('Results across'))+' '+new Set(list.map(p=>p.shop)).size+' '+escapeHTML(t('restaurants'))+'</p>':'';
   const menus=shops.map(shop=>{
@@ -512,7 +512,8 @@ function renderProducts(){
   $$('[data-add]').forEach(b=>b.onclick=()=>{const input=$(`[data-amount-input="${b.dataset.add}"]`);if(input){const amount=Number(input.value);if(!Number.isFinite(amount)||amount<Number(input.min)){input.focus();return}state.quantitySelections[b.dataset.add]=amount;addToCart(b.dataset.add,b.dataset.variantSize||'',amount);return}addToCart(b.dataset.add,b.dataset.variantSize||'',Number(b.dataset.amount)||undefined)});
   $$('[data-shop-menu-back]').forEach(b=>b.onclick=()=>returnFromShopMenu());
   $$('[data-shop-toggle]').forEach(b=>b.onclick=()=>{const shop=b.dataset.shopToggle;
-    if(selectedShopMenu===shop||state.selectedRestaurant===shop){state.expandedShops.has(shop)?state.expandedShops.delete(shop):state.expandedShops.add(shop);renderProducts();return}
+    if(selectedShopMenu===shop){returnFromShopMenu();return}
+    if(state.selectedRestaurant===shop){returnToRestaurantList();return}
     openShopMenu(shop);
   });
 }function addToCart(id,variantSize='',amount){const p=products.find(item=>item.id===id);if(p&&!isProductAvailableNow(p)){toast(t('This menu time has ended. Please choose from the current menu.'));renderProducts();return}const row=state.cart.find(x=>x.id===id&&(x.variantSize||'')===variantSize);const addAmount=p?.customPrice?Number(amount||state.quantitySelections[id]||1):1;row?row.qty=Number((row.qty+addAmount).toFixed(3)):state.cart.push({id,qty:addAmount,...(variantSize?{variantSize}:{})});save();renderCartBadge();toast(t('Added to your cart'));const b=$(`[data-add="${id}"]`);if(b){b.animate([{transform:'scale(1)'},{transform:'scale(1.18) rotate(5deg)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})}}
