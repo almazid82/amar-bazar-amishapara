@@ -2,7 +2,7 @@ import * as backend from './web-backend.js';
 import { webConfig } from './web-config.js';
 import { isRestaurantOrderingOpen } from './restaurant-availability.js?v=restaurant-anytime-v1';
 import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl, createTemporaryOrderReference } from './whatsapp-order.js?v=sweets-preorder-v1';
-import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=sweets-prices-v3';
+import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=mayer-doya-v4';
 import { ayojonMenuProducts, ayojonPartner } from './ayojon-catalog.js?v=food-images-20261218-v13';
 import { halfTimeMenu, halfTimePartner } from './halftime-catalog.js?v=food-images-20261218-v14';
 import { foodsHubMenu, foodsHubPartner } from './foods-hub-catalog.js?v=food-images-20261218-v13';
@@ -123,7 +123,7 @@ function productCampaignCopy(product){
   return match?{descriptionBn:match[1],descriptionEn:match[2]}:{descriptionBn:'পছন্দের পদটি দেখে মেনু খুলুন—ক্ষুধার সঙ্গে আপস কেন?',descriptionEn:'Open the menu and pick your favorite. Why compromise with hunger?'};
 }
 function productCarouselSlide(product){return{product,title:translatedProductName(product),...productCampaignCopy(product),caption:t(product.shop)}}
-const carouselShopOrder=['Ayojon Restaurant','Ayojon Sweets','Bornali Mishti Bipani','Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery','Half Time Cafe','Foods Hub','Royal Restaurant & Kebab Ghor','Live Pizza','Dhaka Kacchi Bhai','Kacchi Ghor','Haji Biryani','Foodi Goodi','Tripti Fuchka, Chotpoti House & Jhalmuri','Dhanshiri Hotel & Restaurant','Live Bakery'];
+const carouselShopOrder=['Ayojon Restaurant','Ayojon Sweets','Bornali Mishti Bipani','Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery','Half Time Cafe','Foods Hub','Royal Restaurant & Kebab Ghor','Live Pizza','Dhaka Kacchi Bhai','Kacchi Ghor','Haji Biryani','Foodi Goodi','Tripti Fuchka, Chotpoti House & Jhalmuri','Mayer Doya Chotpoti & Fuchka House','Dhanshiri Hotel & Restaurant','Live Bakery'];
 const featuredRestaurantIds=['ayojon-52','halftime-updated-fried-chicken','foods-hub-classic-steam-momos','dhaka-kacchi-bhai-1','kacchi-ghor-1','haji-biryani-1','foodi-goodi-al-faham'];
 const restaurantFeaturedPhotoOverrides={'foods-hub-classic-steam-momos':'assets/products/photos/restaurants/foods-hub-classic-steam-momos-v1.jpg','dhaka-kacchi-bhai-1':'assets/products/photos/restaurants/dhaka-kacchi-bhai-kacchi-v1.jpg','kacchi-ghor-1':'assets/products/photos/restaurants/kacchi-ghor-kacchi-v1.jpg','haji-biryani-1':'assets/products/photos/restaurants/haji-biryani-kacchi-egg-v1.jpg','foodi-goodi-al-faham':'assets/products/photos/restaurants/foodi-goodi-al-faham-v1.jpg'};
 function featuredRestaurantSlides(){
@@ -149,7 +149,7 @@ function isDrinkProduct(product){
 function featuredDrinkSlides(){const selected=featuredDrinkIds.map(id=>products.find(product=>product.id===id)).filter(product=>product&&isDrinkProduct(product)),used=new Set(selected.map(product=>product.id)),rest=products.filter(product=>isDrinkProduct(product)&&!used.has(product.id)).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999));return[...selected,...rest].map(productCarouselSlide)}
 function featuredMarketProductSlides(){const selected=[...featuredGrocerySlides().slice(0,6),...featuredRestaurantSlides().slice(0,4),...featuredSnackSlides().slice(0,2),...featuredDrinkSlides().slice(0,2),products.find(product=>product.id==='live-bakery-fruit-cake-large')].filter(Boolean),seen=new Set();return selected.filter(product=>!seen.has(product.id)&&seen.add(product.id)).map(productCarouselSlide)}
 const snackMenuWords=/snack|starter|appetizer|momo|fuchka|chotpoti|jhalmuri|bhelpuri|fries?|wings?|roll|patty|patties|bun|bakarkhani|paratha|shawarma|burger|sandwich|popcorn|puff|pastry|meat\s?box|meatbox|naga\s?mix/i;
-function isSnackProduct(product){const shop=product.shop||'',detail=`${product.name||''} ${product.menuCategory||''}`;return product.category==='snacks'||shop==='Live Bakery'||shop==='Tripti Fuchka, Chotpoti House & Jhalmuri'||(shop===DHANSHIRI_SHOP&&Boolean(product.serviceWindow))||(product.restaurant&&snackMenuWords.test(detail))}
+function isSnackProduct(product){const shop=product.shop||'',detail=`${product.name||''} ${product.menuCategory||''}`;return product.category==='snacks'||shop==='Live Bakery'||(shop==='Tripti Fuchka, Chotpoti House & Jhalmuri'||shop==='Mayer Doya Chotpoti & Fuchka House')||(shop===DHANSHIRI_SHOP&&Boolean(product.serviceWindow))||(product.restaurant&&snackMenuWords.test(detail))}
 const featuredSnackIds=['halftime-updated-spicy-chicken','halftime-updated-regular-nachos','halftime-updated-special-nachos','foods-hub-naga-mix-meatbox','halftime-updated-bbq-wings-6-pcs-','halftime-updated-crispy-wings-6-pcs-'];
 function featuredSnackSlides(){const selected=featuredSnackIds.map(id=>products.find(product=>product.id===id)).filter(Boolean),used=new Set(selected.map(product=>product.id)),rest=products.filter(product=>isSnackProduct(product)&&!used.has(product.id)).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999));return[...selected,...rest].map(productCarouselSlide)}
 const groceryCategoryMenus={drinks:['Drinks & Beverages','Tea, Drinks & Snacks'],rice:['Rice & Grains'],spices:['Spices'],daily:['Home & Personal Care','Eggs & Dairy','Bakery & Breakfast']};
@@ -376,7 +376,7 @@ function renderProducts(){
   const list=products.filter(p=>(q?p.category!=='medicine-request':productMatchesCategory(p,state.category))&&(!state.selectedRestaurant||q||p.shop===state.selectedRestaurant)&&productSearchMatches(p,q));
   renderMarketCarousel();
   const groceryShop='Amar Bazar Grocery';
-  const shopOrder=['Ayojon Restaurant','Ayojon Sweets','Bornali Mishti Bipani','Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery','Half Time Cafe','Foods Hub','Royal Restaurant & Kebab Ghor','Live Pizza','Dhaka Kacchi Bhai','Kacchi Ghor','Haji Biryani','Foodi Goodi','Tripti Fuchka, Chotpoti House & Jhalmuri','Dhanshiri Hotel & Restaurant','Live Bakery'];
+  const shopOrder=['Ayojon Restaurant','Ayojon Sweets','Bornali Mishti Bipani','Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery','Half Time Cafe','Foods Hub','Royal Restaurant & Kebab Ghor','Live Pizza','Dhaka Kacchi Bhai','Kacchi Ghor','Haji Biryani','Foodi Goodi','Tripti Fuchka, Chotpoti House & Jhalmuri','Mayer Doya Chotpoti & Fuchka House','Dhanshiri Hotel & Restaurant','Live Bakery'];
   const shops=[...new Set(list.filter(p=>p.restaurant||p.shop===groceryShop||p.shop===medicineShop).map(p=>p.shop))].sort((a,b)=>{if(a===medicineShop&&state.category==='medicines')return -1;if(b===medicineShop&&state.category==='medicines')return 1;if(a===groceryShop)return -1;if(b===groceryShop)return 1;return (shopOrder.indexOf(a)<0?999:shopOrder.indexOf(a))-(shopOrder.indexOf(b)<0?999:shopOrder.indexOf(b))});
   const medicineTools=$('#medicineTools');if(medicineTools)medicineTools.hidden=state.category!=='medicines';
   const card=(p,i)=>{
