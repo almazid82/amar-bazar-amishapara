@@ -957,3 +957,16 @@ body.locked .mobile-market-nav{pointer-events:none}
 body[data-shop-menu]:not([data-shop-menu=""]) #marketFeatureSlider,
 body[data-shop-menu]:not([data-shop-menu=""]) .preorder-teaser{display:none!important}
 body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
+
+/* Keep payment methods together on one line at every screen width. */
+.footer-payment{min-width:0}
+.footer-payment-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;flex-wrap:nowrap;width:100%;align-items:center}
+.footer-payment-options .payment-badge{box-sizing:border-box;min-width:0;min-height:34px;padding:4px 2px;white-space:nowrap;gap:0;overflow:hidden}
+.footer-payment-options .payment-badge b{font-size:clamp(8px,2.4vw,13px);line-height:1.2}
+.payment-upay{color:#7441a1}
+.payment-visa{color:#173c88;font-style:italic}
+.payment-mastercard{color:#b83820}
+@media(max-width:700px){
+ .footer-payment-options{gap:4px}
+ .footer-payment-options .payment-badge{min-height:30px;border-radius:6px}
+}
