@@ -510,8 +510,8 @@ function renderProducts(){
   $$('[data-amount-input]').forEach(input=>input.oninput=()=>{const amount=Number(input.value);if(Number.isFinite(amount)&&amount>0)state.quantitySelections[input.dataset.amountInput]=amount;const addButton=$(`[data-add="${input.dataset.amountInput}"]`);if(addButton)addButton.dataset.amount=input.value});
   $$('[data-amount-step]').forEach(b=>b.onclick=()=>{const p=products.find(item=>item.id===b.dataset.amountStep);const input=$(`[data-amount-input="${p.id}"]`);const current=Number(input?.value||state.quantitySelections[p.id]||1);const step=p.quantityStep||1;state.quantitySelections[p.id]=Math.max(step,current+Number(b.dataset.delta)*step);renderProducts()});
   $$('[data-add]').forEach(b=>b.onclick=()=>{const input=$(`[data-amount-input="${b.dataset.add}"]`);if(input){const amount=Number(input.value);if(!Number.isFinite(amount)||amount<Number(input.min)){input.focus();return}state.quantitySelections[b.dataset.add]=amount;addToCart(b.dataset.add,b.dataset.variantSize||'',amount);return}addToCart(b.dataset.add,b.dataset.variantSize||'',Number(b.dataset.amount)||undefined)});
-  $('[data-shop-menu-back]').forEach(b=>b.onclick=()=>returnFromShopMenu());
-  $('[data-shop-toggle]').forEach(b=>b.onclick=()=>{const shop=b.dataset.shopToggle;
+  $$('[data-shop-menu-back]').forEach(b=>b.onclick=()=>returnFromShopMenu());
+  $$('[data-shop-toggle]').forEach(b=>b.onclick=()=>{const shop=b.dataset.shopToggle;
     if(selectedShopMenu===shop||state.selectedRestaurant===shop){state.expandedShops.has(shop)?state.expandedShops.delete(shop):state.expandedShops.add(shop);renderProducts();return}
     openShopMenu(shop);
   });
