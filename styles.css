@@ -924,3 +924,21 @@ body.locked .mobile-market-nav{pointer-events:none}
   flex:0 1 auto;margin:0;min-width:0;text-align:left;
 }
 .restaurant-directory .directory-back{flex:0 0 38px}
+
+/* Align the mobile wordmark between the menu and search controls. */
+@media(max-width:700px){
+  .site-header,.mobile-search-open .site-header{
+    grid-template-columns:42px minmax(0,1fr) 92px;
+    grid-template-areas:"menu brand actions";align-items:center;
+    height:60px;grid-template-rows:48px;padding:6px 10px;
+  }
+  .site-header .brand-wordmark{
+    grid-area:brand;align-self:center;justify-self:center;
+    display:inline-flex;align-items:center;justify-content:center;
+    height:44px;margin:0;padding:0;gap:5px;line-height:1;
+  }
+  .site-header .brand-symbol{display:block;width:clamp(24px,7vw,34px);height:34px;object-fit:contain;margin:0}
+  .site-header .brand-bengali{display:inline-flex;flex-direction:row;align-items:center;gap:3px;line-height:1.15;font-size:clamp(17px,5.2vw,26px);margin:0}
+  .site-header .header-actions{grid-area:actions;align-self:center;align-items:center}
+  .site-header .mobile-menu-trigger{align-self:center;justify-self:start}
+}
