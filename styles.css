@@ -914,3 +914,13 @@ body.locked .mobile-market-nav{pointer-events:none}
   .site-header .mobile-search-toggle:focus-visible,
   .site-header #accountOpen:focus-visible{outline:2px solid #176331;outline-offset:2px}
 }
+
+/* Keep the restaurant heading beside its back button on the left. */
+.restaurant-directory .restaurant-directory-heading{
+  display:flex;justify-content:flex-start;align-items:center;
+  flex-direction:row;direction:ltr;text-align:left;width:100%;gap:10px;
+}
+.restaurant-directory .restaurant-directory-heading h3{
+  flex:0 1 auto;margin:0;min-width:0;text-align:left;
+}
+.restaurant-directory .directory-back{flex:0 0 38px}
