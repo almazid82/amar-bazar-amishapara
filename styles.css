@@ -970,3 +970,14 @@ body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
  .footer-payment-options{gap:4px}
  .footer-payment-options .payment-badge{min-height:30px;border-radius:6px}
 }
+
+/* Keep the menu action beside the shop identity on small screens. */
+.shop-group-heading .restaurant-heading-copy{flex:1;min-width:0}
+.shop-group-heading .menu-toggle-button{flex:0 0 auto;white-space:nowrap}
+@media(max-width:640px){
+  .restaurant-group .shop-group-heading{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+  .restaurant-group .shop-group-heading .menu-toggle-button{align-self:center;min-height:44px;padding:8px 10px;position:relative;z-index:2}
+  .restaurant-group .restaurant-heading-copy{gap:8px}
+  .restaurant-group .restaurant-heading-copy .restaurant-logo{width:48px;height:48px}
+  .restaurant-group .shop-group-heading h3{overflow-wrap:anywhere}
+}
