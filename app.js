@@ -62,7 +62,7 @@ function configureContactLinks(){document.querySelectorAll('[data-whatsapp-suppo
 function icon(name){const paths={rice:'<path d="M7 20c0-5 2-9 5-14 3 5 5 9 5 14M8 15h8M9 11h6M10 7h4"/><path d="M5 20h14"/>',lentil:'<ellipse cx="12" cy="12" rx="8" ry="6"/><path d="M5 11c4-2 10-2 14 1M7 15c3-2 8-2 11 0"/>',oil:'<path d="M9 3h6v3l2 2v13H7V8l2-2V3Z"/><path d="M7 11h10M10 3v3"/>',spice:'<path d="M12 3c1 5 7 7 7 12a7 7 0 0 1-14 0c0-5 5-8 7-12Z"/><path d="M9 16c.5 1.5 1.5 2 3 2"/>',snack:'<path d="M5 8h14l-2 12H7L5 8Z"/><path d="M8 8c0-3 2-5 4-5s4 2 4 5M9 12h.1M14 14h.1"/>',tea:'<path d="M5 8h12v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8ZM17 10h2a2 2 0 1 1 0 4h-2"/><path d="M8 4c-1 1 1 2 0 3M12 3c-1 1 1 2 0 3"/>',veg:'<path d="M12 20V9M12 12C7 12 5 9 5 6c4 0 7 2 7 6ZM12 10c0-4 3-7 7-7 0 4-2 7-7 7Z"/><path d="M5 20h14"/>',meal:'<path d="M4 13a8 8 0 0 0 16 0H4ZM6 10h12M8 7c0-2 1-3 2-4M13 7c0-2 1-3 2-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',cart:'<path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',default:'<path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]||paths.default}</svg>`}
 function categoryIconMarkup(id){const icons={restaurants:'<path d="M3 10h18M5 10V6h14v4M5 10v10h14V10M9 20v-6h6v6M3 6l2-3h14l2 3"/>',groceries:'<path d="M4 8h16l-1.5 12h-13L4 8ZM8 8l4-5 4 5M9 12v4M12 12v4M15 12v4"/>',medicines:'<rect x="4" y="7" width="16" height="10" rx="5" transform="rotate(-35 12 12)"/><path d="m7 15 10-6M12 10v4M10 12h4"/>',preorder:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/>',food:'<path d="M4 12h16M6 12a6 6 0 0 0 12 0M12 6v2M3 20h18"/>',snacks:'<path d="M5 8h14l-2 12H7L5 8ZM8 8c0-3 2-5 4-5s4 2 4 5"/>',drinks:'<path d="M8 3h8l-1 18H9L8 3ZM8 8h8M10 5h4"/>',rice:'<path d="M7 20c0-5 2-9 5-14 3 5 5 9 5 14M8 15h8M5 20h14"/>',oil:'<path d="M9 3h6v3l2 2v13H7V8l2-2V3Z"/><path d="M7 11h10"/>',spices:'<path d="M12 3c1 5 7 7 7 12a7 7 0 0 1-14 0c0-5 5-8 7-12Z"/><path d="M9 16c.5 1.5 1.5 2 3 2"/>',daily:'<path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/>',sweets:'<path d="M4 8h16v8l-8 5-8-5V8Z"/><path d="m4 8 8 5 8-5M4 16l-3 2m19-2 3 2M9 10h.01M15 10h.01"/>'};return `<svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true">${icons[id]||icons.food}</svg>`}
 function renderCategories(){ $$('[data-market-category]').forEach(link=>{const active=link.dataset.marketCategory===state.category;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}); $('#categories').innerHTML=categories.map(c=>`<button class="category-chip ${state.category===c.id?'active':''} ${c.id==='preorder'?'preorder-category-chip':''}" type="button" data-category="${c.id}"><span class="category-icon-wrap">${categoryIconMarkup(c.id)}</span>${t(c.name)}</button>`).join('');$$('[data-category]').forEach(b=>b.onclick=()=>{state.category=b.dataset.category;state.selectedRestaurant=null;if(['restaurants','drinks','rice','daily','preorder','sweets'].includes(state.category)){state.search='';$('#searchInput').value=''}marketCarouselOverride='';if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value=state.search;renderCategories();renderProducts();if(state.category==='medicines')requestAnimationFrame(()=>{const field=$('#medicineName');field?.scrollIntoView({behavior:'smooth',block:'center'});field?.focus({preventScroll:true})})});renderDrawerCategories() }
-function renderDrawerCategories(){const host=$('#drawerCategories');if(!host)return;host.innerHTML=categories.map(c=>`<button class="drawer-category-link ${state.category===c.id?'active':''}" type="button" data-drawer-category="${c.id}"><span class="category-icon-wrap">${categoryIconMarkup(c.id)}</span><span>${t(c.name)}</span><b aria-hidden="true">›</b></button>`).join('');host.querySelectorAll('[data-drawer-category]').forEach(button=>button.onclick=()=>{state.category=button.dataset.drawerCategory;state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value='';renderCategories();renderProducts();closeCategoryMenu();requestAnimationFrame(()=>{if(state.category!=='medicines'){scrollToMarketStart();return}const target=document.querySelector('#medicineName');target?.scrollIntoView({behavior:'smooth',block:state.category==='medicines'?'center':'start'});if(state.category==='medicines')target?.focus({preventScroll:true})})}) }
+function renderDrawerCategories(){const host=$('#drawerCategories');if(!host)return;host.innerHTML=categories.map(c=>`<button class="drawer-category-link ${state.category===c.id?'active':''}" type="button" data-drawer-category="${c.id}"><span class="category-icon-wrap">${categoryIconMarkup(c.id)}</span><span>${t(c.name)}</span><b aria-hidden="true">›</b></button>`).join('');host.querySelectorAll('[data-drawer-category]').forEach(button=>button.onclick=()=>{selectedShopMenu=null;shopMenuReturn=null;state.category=button.dataset.drawerCategory;state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value='';renderCategories();renderProducts();closeCategoryMenu();requestAnimationFrame(()=>{if(state.category!=='medicines'){scrollToMarketStart();return}const target=document.querySelector('#medicineName');target?.scrollIntoView({behavior:'smooth',block:state.category==='medicines'?'center':'start'});if(state.category==='medicines')target?.focus({preventScroll:true})})}) }
 function openCategoryMenu(){const drawer=$('#categoryDrawer'),backdrop=$('#menuBackdrop');if(!drawer||!backdrop)return;renderDrawerCategories();backdrop.hidden=false;requestAnimationFrame(()=>{drawer.classList.add('open');backdrop.classList.add('visible')});drawer.setAttribute('aria-hidden','false');$('#menuOpen')?.setAttribute('aria-expanded','true');document.body.classList.add('menu-open')}
 function closeCategoryMenu(){const drawer=$('#categoryDrawer'),backdrop=$('#menuBackdrop');if(!drawer||!backdrop)return;drawer.classList.remove('open');backdrop.classList.remove('visible');drawer.setAttribute('aria-hidden','true');$('#menuOpen')?.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');setTimeout(()=>{if(!backdrop.classList.contains('visible'))backdrop.hidden=true},220)}
 function refreshPreorderTeaser(){const bn=language()==='bn',kicker=$('#preorderTeaserKicker'),title=$('#preorderTeaserTitle'),body=$('#preorderTeaserText'),link=$('#preorderTeaserLink');if(!kicker||!title||!body||!link)return;kicker.textContent=bn?'আগে থেকে পরিকল্পনা করুন':'PLAN A LITTLE AHEAD';title.innerHTML=bn?'আগে থেকে অর্ডার দিন, <em>দিনটিকে করুন বিশেষ।</em>':'Make it special <em>with a pre-order.</em>';body.textContent=bn?'কেক, ফুল, বিশেষ খাবার ও উপহার—প্রিয়জনের জন্য আগেই অর্ডার করুন।':'Order cakes, flowers, special food and gifts for the people you love.';link.innerHTML=`${bn?'আগাম অর্ডার খুলুন':'Open Pre-Order'} <span>↗</span>`}
@@ -376,12 +376,36 @@ function overnightRestaurantNotice(){
   return `<aside class="restaurant-night-notice ${night?'is-night':''}" role="note"><span class="night-icon" aria-hidden="true">◷</span><div class="night-copy"><strong>${title}</strong><span>${note}</span></div>${night?`<span class="night-countdown" data-night-countdown>${formatRestaurantCountdown(secondsUntilRestaurantDaytime(),bn?'bn':'en')}</span>`:''}</aside>`;
 }
 let restaurantListScroll=0;
+let selectedShopMenu=null;
+let shopMenuReturn=null;
 function returnToRestaurantList(fromHistory=false){
   if(!fromHistory&&history.state?.amarRestaurant){history.back();return}
   state.selectedRestaurant=null;state.search='';$('#searchInput').value='';renderProducts();
   requestAnimationFrame(()=>window.scrollTo({top:restaurantListScroll,behavior:'instant'}));
 }
+function returnFromShopMenu(fromHistory=false){
+  if(!selectedShopMenu||!shopMenuReturn)return;
+  if(!fromHistory&&history.state?.amarShopMenu){history.back();return}
+  const previous=shopMenuReturn;selectedShopMenu=null;shopMenuReturn=null;
+  state.category=previous.category;state.selectedRestaurant=previous.restaurant;state.search=previous.search;
+  $('#searchInput').value=state.search;marketCarouselOverride=previous.override;
+  renderCategories();renderProducts();
+  requestAnimationFrame(()=>window.scrollTo({top:previous.scroll,behavior:'instant'}));
+}
+function openShopMenu(shop){
+  if(selectedShopMenu===shop)return;
+  shopMenuReturn={category:state.category,restaurant:state.selectedRestaurant,search:state.search,override:marketCarouselOverride,scroll:window.scrollY};
+  selectedShopMenu=shop;state.expandedShops.add(shop);
+  history.pushState({amarShopMenu:true},'',location.href);
+  state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';
+  if(shop==='Amar Bazar Grocery')state.category='groceries';
+  else if(shop==='Amar Bazar Medicine')state.category='medicines';
+  else state.category='restaurants';
+  renderCategories();renderProducts();
+  requestAnimationFrame(()=>$('#products')?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
 window.addEventListener('popstate',()=>{
+  if(selectedShopMenu){returnFromShopMenu(true);return}
   if(state.selectedRestaurant)returnToRestaurantList(true);
 });
 function refreshFloatingBack(){
@@ -402,6 +426,7 @@ function scrollToMarketStart(){
   target?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function goBackInMarket(){
+  if(selectedShopMenu){returnFromShopMenu();return}
   if(state.selectedRestaurant){returnToRestaurantList();return}
   state.category='all';state.search='';$('#searchInput').value='';renderCategories();renderProducts();
   requestAnimationFrame(()=>$('#market')?.scrollIntoView({behavior:'smooth',block:'start'}));
@@ -412,6 +437,8 @@ $('#floatingBack')?.addEventListener('click',goBackInMarket);
 let lastNightWindow=isRestaurantPreorderWindow();
 setInterval(()=>{const night=isRestaurantPreorderWindow();if(night!==lastNightWindow){lastNightWindow=night;renderProducts()}const countdown=$('[data-night-countdown]');if(countdown)countdown.textContent=formatRestaurantCountdown(secondsUntilRestaurantDaytime(),language())},1000);
 function renderProducts(){
+  if(selectedShopMenu&&shopMenuReturn&&state.category!==('Amar Bazar Grocery'===selectedShopMenu?'groceries':'Amar Bazar Medicine'===selectedShopMenu?'medicines':'restaurants')){selectedShopMenu=null;shopMenuReturn=null}
+  document.body.dataset.shopMenu=selectedShopMenu||'';
   document.body.dataset.marketView=state.category;
   document.body.dataset.marketPage=state.category==='all'&&!state.search.trim()?'home':'browse';
   const q=state.search.trim().toLowerCase();
@@ -419,7 +446,7 @@ function renderProducts(){
   const preorderHost=$('#preorder');if(preorderHost)preorderHost.hidden=!preorderMode;
   const productHost=$('#products');if(productHost)productHost.hidden=preorderMode;
   const medicineShop='Amar Bazar Medicine';
-  const list=products.filter(p=>(q?p.category!=='medicine-request':productMatchesCategory(p,state.category))&&(!state.selectedRestaurant||q||p.shop===state.selectedRestaurant)&&productSearchMatches(p,q));
+  const list=products.filter(p=>(q?p.category!=='medicine-request':productMatchesCategory(p,state.category))&&(!selectedShopMenu||p.shop===selectedShopMenu)&&(!state.selectedRestaurant||q||p.shop===state.selectedRestaurant)&&productSearchMatches(p,q));
   renderMarketCarousel();
   const groceryShop='Amar Bazar Grocery';
   const shopOrder=['Ayojon Restaurant','Ayojon Sweets','Bornali Mishti Bipani','Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery','Half Time Cafe','Foods Hub','Royal Restaurant & Kebab Ghor','Live Pizza','Hungry Hunt','Dhaka Kacchi Bhai','Kacchi Ghor','Haji Biryani','Foodi Goodi','Tripti Fuchka, Chotpoti House & Jhalmuri','Mayer Doya Chotpoti & Fuchka House','Dhanshiri Hotel & Restaurant','Live Bakery'];
@@ -440,7 +467,7 @@ function renderProducts(){
     return `<article id="product-card-${escapeHTML(p.id)}" class="product-card ${closed?'restaurant-product-closed':''}" style="animation-delay:${i*25}ms"><div class="product-art" data-kind="${escapeHTML(p.kind)}">${productPhotoMarkup(p,`${displayName} ${t('photo')}`)}</div><div class="product-info">${closed?`<span class="restaurant-closed-badge">${escapeHTML(t('Closed'))}</span><span class="restaurant-availability-note">${escapeHTML(restaurantAvailabilityMessage(p))}</span>`:''}<span class="product-shop">${t(p.shop)}</span>${p.preOrderOnly?`<span class="preorder-label">${escapeHTML(t('Pre-order'))}</span>`:''}<h3><button class="product-name-button" data-product-details="${escapeHTML(p.id)}">${escapeHTML(displayName)}</button></h3>${picker}${amountControl}<p>${escapeHTML(t(p.priceNote||'Sample price · confirm with shop'))}</p><div class="product-bottom"><span class="product-price">${shownPrice}<small>${escapeHTML(p.customPrice?t('Shop confirms final price'):t(unit||'per serving'))}</small></span><button class="add-button" data-add="${escapeHTML(p.id)}" data-amount="${p.customPrice?chosenAmount:''}" data-variant-size="${selected?escapeHTML(selected.label):''}" ${closed?'disabled aria-disabled="true"':''} aria-label="${t('Add')} ${escapeHTML(displayName)}${p.customPrice?' '+chosenAmount+' '+escapeHTML(t(quantityUnit)):''} ${t('to cart')}">${icon('plus')}</button></div></div></article>`;
   };
   const groceries=list.filter(p=>!p.restaurant&&p.shop!=='Amar Bazar Grocery').map(card).join('');
-  const restaurantDirectoryActive=state.category==='restaurants'&&!q&&!state.selectedRestaurant;
+  const restaurantDirectoryActive=state.category==='restaurants'&&!q&&!state.selectedRestaurant&&!selectedShopMenu;
   const restaurantDirectory=restaurantDirectoryActive?(()=>{
     const restaurantShops=[...new Set(products.filter(p=>p.restaurant&&p.category!=='medicine-request').map(p=>p.shop))].sort((a,b)=>(shopOrder.indexOf(a)<0?999:shopOrder.indexOf(a))-(shopOrder.indexOf(b)<0?999:shopOrder.indexOf(b)));
     const cards=restaurantShops.map(shop=>{
@@ -453,6 +480,7 @@ function renderProducts(){
     const heading=language()==='bn'?'রেস্টুরেন্টসমূহ':'Restaurants';
     return '<div class="restaurant-directory"><div class="restaurant-directory-heading"><button type="button" class="directory-back" data-market-home aria-label="'+escapeHTML(t('Back'))+'">←</button><h3>'+heading+'</h3></div>'+overnightRestaurantNotice()+'<div class="restaurant-directory-grid">'+cards+'</div></div>'
   })():'';
+  const shopMenuHeader=selectedShopMenu?'<div class="restaurant-menu-return"><button type="button" data-shop-menu-back>← '+escapeHTML(language()==='bn'?'ফিরে যান':'Back')+'</button><strong>'+escapeHTML(t(selectedShopMenu))+'</strong></div>':'';
   const selectedRestaurantHeader=state.category==='restaurants'&&state.selectedRestaurant?'<div class="restaurant-menu-return"><button type="button" data-restaurant-list><span aria-hidden="true">←</span> '+escapeHTML(language()==='bn'?'সব রেস্টুরেন্ট': 'All restaurants')+'</button><strong>'+escapeHTML(t(state.selectedRestaurant))+'</strong></div>'+overnightRestaurantNotice():'';
   const searchSummary=q&&state.category==='restaurants'?'<p class="restaurant-search-summary">'+escapeHTML(t('Results across'))+' '+new Set(list.map(p=>p.shop)).size+' '+escapeHTML(t('restaurants'))+'</p>':'';
   const menus=shops.map(shop=>{
@@ -469,10 +497,10 @@ function renderProducts(){
     const timeStatus='';
     const partnerContact=partner?.phone?`<p class="restaurant-contact-meta">📍 ${escapeHTML(t(partner.location||''))}<br/><a href="tel:${escapeHTML(partner.phoneLink||partner.phone)}">📞 ${escapeHTML(t('Call'))}: ${escapeHTML(partner.phone)}</a></p>`:'';
     const menuContent=`${sections}${!expanded&&remaining?`<button class="more-menu-button" data-shop-toggle="${escapeHTML(shop)}">${t('View')} ${remaining} ${t('more menu items')} <span>↓</span></button>`:''}`;
-    return `<section class="shop-product-group restaurant-group"><div class="shop-group-heading"><div class="restaurant-heading-copy">${logo}<div><span class="section-kicker">${t(isMedicine?'MEDICINE SHOP':isGrocery?'GROCERY SHOP':'RESTAURANT PARTNER')}</span><h3><button class="shop-menu-toggle" data-shop-toggle="${escapeHTML(shop)}" aria-expanded="${expanded}">${escapeHTML(t(shop))}<span aria-hidden="true">${expanded?'−':'+'}</span></button>${nameBn}</h3><p>${escapeHTML(t(note))}</p>${partnerContact}</div></div><button class="partner-pill menu-toggle-button" data-shop-toggle="${escapeHTML(shop)}" aria-expanded="${expanded}">${expanded?t('Close menu'):t('View menu')}</button></div>${menuContent}</section>`;
+    return `<section class="shop-product-group restaurant-group"><div class="shop-group-heading"><div class="restaurant-heading-copy">${logo}<div><h3><button class="shop-menu-toggle" data-shop-toggle="${escapeHTML(shop)}" aria-expanded="${expanded}">${escapeHTML(t(shop))}<span aria-hidden="true">${expanded?'−':'+'}</span></button>${nameBn}</h3><p>${escapeHTML(t(note))}</p>${partnerContact}</div></div><button class="partner-pill menu-toggle-button" data-shop-toggle="${escapeHTML(shop)}" aria-expanded="${expanded}">${expanded?t('Close menu'):t('View menu')}</button></div>${menuContent}</section>`;
   }).join('');
   const noResults=state.category==='medicines'?t('Enter any brand or generic medicine name above to request availability.'):t('No matching items. Try another search or category.');
-  const hasRestaurants=list.some(product=>product.restaurant);$('#products').innerHTML=restaurantDirectoryActive?restaurantDirectory:(list.length?selectedRestaurantHeader+searchSummary+groceries+menus:`<div class="no-results">${escapeHTML(noResults)}</div>`);
+  const hasRestaurants=list.some(product=>product.restaurant);$('#products').innerHTML=restaurantDirectoryActive?restaurantDirectory:(list.length?shopMenuHeader+selectedRestaurantHeader+searchSummary+groceries+menus:`<div class="no-results">${escapeHTML(noResults)}</div>`);
   requestAnimationFrame(refreshFloatingBack);
   $$('[data-restaurant-select]').forEach(button=>button.onclick=()=>{restaurantListScroll=window.scrollY;history.pushState({...history.state,amarRestaurant:true},'',location.href);state.selectedRestaurant=button.dataset.restaurantSelect;state.expandedShops.add(state.selectedRestaurant);renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}))});
   $$('[data-market-home]').forEach(button=>button.onclick=goBackInMarket);
@@ -482,7 +510,11 @@ function renderProducts(){
   $$('[data-amount-input]').forEach(input=>input.oninput=()=>{const amount=Number(input.value);if(Number.isFinite(amount)&&amount>0)state.quantitySelections[input.dataset.amountInput]=amount;const addButton=$(`[data-add="${input.dataset.amountInput}"]`);if(addButton)addButton.dataset.amount=input.value});
   $$('[data-amount-step]').forEach(b=>b.onclick=()=>{const p=products.find(item=>item.id===b.dataset.amountStep);const input=$(`[data-amount-input="${p.id}"]`);const current=Number(input?.value||state.quantitySelections[p.id]||1);const step=p.quantityStep||1;state.quantitySelections[p.id]=Math.max(step,current+Number(b.dataset.delta)*step);renderProducts()});
   $$('[data-add]').forEach(b=>b.onclick=()=>{const input=$(`[data-amount-input="${b.dataset.add}"]`);if(input){const amount=Number(input.value);if(!Number.isFinite(amount)||amount<Number(input.min)){input.focus();return}state.quantitySelections[b.dataset.add]=amount;addToCart(b.dataset.add,b.dataset.variantSize||'',amount);return}addToCart(b.dataset.add,b.dataset.variantSize||'',Number(b.dataset.amount)||undefined)});
-  $$('[data-shop-toggle]').forEach(b=>b.onclick=()=>{const shop=b.dataset.shopToggle;state.expandedShops.has(shop)?state.expandedShops.delete(shop):state.expandedShops.add(shop);renderProducts()});
+  $('[data-shop-menu-back]').forEach(b=>b.onclick=()=>returnFromShopMenu());
+  $('[data-shop-toggle]').forEach(b=>b.onclick=()=>{const shop=b.dataset.shopToggle;
+    if(selectedShopMenu===shop||state.selectedRestaurant===shop){state.expandedShops.has(shop)?state.expandedShops.delete(shop):state.expandedShops.add(shop);renderProducts();return}
+    openShopMenu(shop);
+  });
 }function addToCart(id,variantSize='',amount){const p=products.find(item=>item.id===id);if(p&&!isProductAvailableNow(p)){toast(t('This menu time has ended. Please choose from the current menu.'));renderProducts();return}const row=state.cart.find(x=>x.id===id&&(x.variantSize||'')===variantSize);const addAmount=p?.customPrice?Number(amount||state.quantitySelections[id]||1):1;row?row.qty=Number((row.qty+addAmount).toFixed(3)):state.cart.push({id,qty:addAmount,...(variantSize?{variantSize}:{})});save();renderCartBadge();toast(t('Added to your cart'));const b=$(`[data-add="${id}"]`);if(b){b.animate([{transform:'scale(1)'},{transform:'scale(1.18) rotate(5deg)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})}}
 function renderCartBadge(){const n=state.cart.reduce((a,b)=>a+b.qty,0);$('#cartCount').textContent=n;$('#bottomCartCount').textContent=n;$('#cartOpen').classList.toggle('bump',n>0)}
 function handleWhatsAppReturn(){
@@ -687,10 +719,10 @@ renderCategories();renderProducts();renderCartBadge();refreshPreorderTeaser();
 document.addEventListener('click',event=>{if(event.target.closest('#whatsappOrder')&&!orderableCartRows().length&&cartHasUnavailableMeal()){event.preventDefault();event.stopImmediatePropagation();showCartForUnavailableMeal()}},true);
 
 initPreorder();
-$$('[data-market-category]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();state.category=link.dataset.marketCategory;state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value='';renderCategories();renderProducts();closeMobileSearch();requestAnimationFrame(()=>{if(state.category==='medicines')$('#medicineTools')?.scrollIntoView({behavior:'smooth',block:'start'});else scrollToMarketStart()})}));
+$$('[data-market-category]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();selectedShopMenu=null;shopMenuReturn=null;state.category=link.dataset.marketCategory;state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value='';renderCategories();renderProducts();closeMobileSearch();requestAnimationFrame(()=>{if(state.category==='medicines')$('#medicineTools')?.scrollIntoView({behavior:'smooth',block:'start'});else scrollToMarketStart()})}));
 $$('.brand-wordmark').forEach(link=>link.addEventListener('click',event=>{
   if(!link.matches('.site-header .brand-wordmark, .footer-brand'))return;
-  event.preventDefault();state.category='all';state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();
+  event.preventDefault();selectedShopMenu=null;shopMenuReturn=null;state.category='all';state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();
   if(location.hash!=='#market')history.pushState(null,'','#market');else history.replaceState(null,'','#market');
   requestAnimationFrame(()=>$('#market')?.scrollIntoView({behavior:'smooth',block:'start'}));
 }));

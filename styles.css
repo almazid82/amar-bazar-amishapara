@@ -942,3 +942,18 @@ body.locked .mobile-market-nav{pointer-events:none}
   .site-header .header-actions{grid-area:actions;align-self:center;align-items:center}
   .site-header .mobile-menu-trigger{align-self:center;justify-self:start}
 }
+
+/* Shop identity stays aligned in its menu header. */
+.restaurant-heading-copy{display:flex;align-items:center;gap:12px}
+.restaurant-heading-copy .restaurant-logo{align-self:center}
+.restaurant-heading-copy h3{margin:0;line-height:1.35}
+.restaurant-heading-copy .shop-menu-toggle{justify-content:flex-start;text-align:left}
+@media(max-width:700px){
+  .shop-group-heading:has(.restaurant-heading-copy){align-items:center}
+  .restaurant-heading-copy{align-items:center;gap:10px}
+  .restaurant-heading-copy .restaurant-logo{width:56px;height:52px}
+}
+
+body[data-shop-menu]:not([data-shop-menu=""]) #marketFeatureSlider,
+body[data-shop-menu]:not([data-shop-menu=""]) .preorder-teaser{display:none!important}
+body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
