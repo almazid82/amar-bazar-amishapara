@@ -855,3 +855,19 @@ body[data-market-page="browse"] #marketFeatureSlider{margin-top:0;scroll-margin-
   body[data-market-page="browse"] .market-section{padding-top:12px}
   body[data-market-page="browse"] #marketFeatureSlider{scroll-margin-top:145px}
 }
+
+
+/* Category pages begin with their own carousel. */
+body[data-market-page="browse"] .category-row{display:none!important}
+.restaurant-menu-return button,.floating-back{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid #b8d4bf;border-radius:12px;background:#fff;color:#174d32;font-size:14px;font-weight:700;box-shadow:0 2px 8px #174d3212;cursor:pointer}
+.restaurant-menu-return{margin:12px 0;gap:12px}
+.restaurant-menu-return strong{font-size:16px}
+.floating-back{top:calc(var(--header-height,72px) + 8px);z-index:45}
+.floating-back[hidden]{display:none}
+.restaurant-night-notice .night-copy span{font-size:14px;line-height:1.45}
+.restaurant-night-notice{padding:12px 14px}
+@media(max-width:700px){
+  .restaurant-night-notice{padding:10px;gap:8px}
+  .restaurant-night-notice .night-copy span{font-size:12px;line-height:1.45}
+  .floating-back{left:10px;min-height:38px;padding:7px 12px}
+}
