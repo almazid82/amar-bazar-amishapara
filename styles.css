@@ -843,3 +843,15 @@ body.locked .shopping-bottom-bar{display:none!important}
   body[data-market-view="restaurants"] .market-carousel-controls{margin-top:8px}
   body[data-market-view="restaurants"] .market-carousel-caption{right:8px;bottom:8px}
 }
+
+
+/* The home introduction belongs to the home view only. */
+body[data-market-page="browse"] .hero,
+body[data-market-page="browse"] .trust-strip,
+body[data-market-page="browse"] .market-section > .shell > .section-heading{display:none!important}
+body[data-market-page="browse"] .market-section{padding-top:16px}
+body[data-market-page="browse"] #marketFeatureSlider{margin-top:0;scroll-margin-top:85px}
+@media(max-width:700px){
+  body[data-market-page="browse"] .market-section{padding-top:12px}
+  body[data-market-page="browse"] #marketFeatureSlider{scroll-margin-top:145px}
+}
