@@ -888,3 +888,29 @@ body[data-market-page="browse"] .category-row{display:none!important}
 #overlay{z-index:1100}
 .drawer,.modal{z-index:1101}
 body.locked .mobile-market-nav{pointer-events:none}
+
+
+/* Consistent touch targets in the storefront header. */
+@media(max-width:700px){
+  .site-header,.mobile-search-open .site-header{
+    grid-template-columns:92px minmax(0,1fr) 92px;
+    grid-template-areas:"menu brand actions";gap:0;
+  }
+  .site-header .mobile-menu-trigger,
+  .site-header .mobile-search-toggle,
+  .site-header #accountOpen{
+    box-sizing:border-box;display:grid;place-items:center;
+    width:42px;height:42px;min-width:42px;padding:0;
+    border:1px solid #c8d9cc;border-radius:12px;
+    background:#fff;color:#174d32;box-shadow:0 1px 3px #174d3212;
+    touch-action:manipulation;
+  }
+  .site-header .header-actions{gap:5px;justify-content:flex-end}
+  .site-header .mobile-menu-trigger svg,
+  .site-header .mobile-search-toggle svg,
+  .site-header #accountOpen svg{width:21px;height:21px}
+  .site-header .brand-wordmark{justify-self:center}
+  .site-header .mobile-menu-trigger:focus-visible,
+  .site-header .mobile-search-toggle:focus-visible,
+  .site-header #accountOpen:focus-visible{outline:2px solid #176331;outline-offset:2px}
+}
