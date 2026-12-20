@@ -10,7 +10,7 @@ import { foodiGoodiMenu, foodiGoodiPartner } from './foodigoodi-catalog.js?v=mar
 import { amarBazarGroceryMenu } from './amar-bazar-grocery-catalog.js?v=market-slider-20261218-v6';
 import { localDeliveryAreas, deliveryUnions, deliveryUnionForName } from './delivery-areas.js?v=delivery-unions-20261218-v2';
 import { liveBakeryMenu, liveBakeryPartner } from './live-bakery-catalog.js?v=market-slider-20261218-v4';
-import { t, translatedProductName, language, setLanguage } from './localization.js?v=restaurant-images-back-v5';
+import { t, translatedProductName, language, setLanguage } from './localization.js?v=restaurant-images-back-v6';
 import { initMedicineUpload } from './medicine-upload.js?v=medicine-share-v2';
 import { initPreorder } from './preorder.js?v=preorder-inline-bilingual-v2';
 Object.assign(restaurantPartners, ayojonPartner);
@@ -459,7 +459,7 @@ function renderProducts(){
   const noResults=state.category==='medicines'?t('Enter any brand or generic medicine name above to request availability.'):t('No matching items. Try another search or category.');
   const hasRestaurants=list.some(product=>product.restaurant);$('#products').innerHTML=restaurantDirectoryActive?restaurantDirectory:(list.length?selectedRestaurantHeader+searchSummary+groceries+menus:`<div class="no-results">${escapeHTML(noResults)}</div>`);
   requestAnimationFrame(refreshFloatingBack);
-  $('[data-restaurant-select]').forEach(button=>button.onclick=()=>{restaurantListScroll=window.scrollY;state.selectedRestaurant=button.dataset.restaurantSelect;state.expandedShops.add(state.selectedRestaurant);renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}))});
+  $$('[data-restaurant-select]').forEach(button=>button.onclick=()=>{restaurantListScroll=window.scrollY;state.selectedRestaurant=button.dataset.restaurantSelect;state.expandedShops.add(state.selectedRestaurant);renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}))});
   $$('[data-restaurant-list]').forEach(button=>button.onclick=returnToRestaurantList);
   $$('[data-variant-group-select]').forEach(b=>b.onclick=()=>{const id=b.dataset.variantGroupSelect;state.variantGroupSelections[id]||={};state.variantGroupSelections[id][b.dataset.group]=b.dataset.value;state.quantitySelections[id]=1;renderProducts()});
   $$('[data-size-select]').forEach(b=>b.onclick=()=>{state.variantSelections[b.dataset.sizeSelect]=b.dataset.size;state.quantitySelections[b.dataset.sizeSelect]=1;renderProducts()});
