@@ -380,13 +380,13 @@ let selectedShopMenu=null;
 let shopMenuReturn=null;
 function returnToRestaurantList(fromHistory=false){
   if(!fromHistory&&history.state?.amarRestaurant){history.back();return}
-  state.selectedRestaurant=null;state.search='';$('#searchInput').value='';renderProducts();
+  state.expandedShops.delete(state.selectedRestaurant);state.selectedRestaurant=null;state.search='';$('#searchInput').value='';renderProducts();
   requestAnimationFrame(()=>window.scrollTo({top:restaurantListScroll,behavior:'instant'}));
 }
 function returnFromShopMenu(fromHistory=false){
   if(!selectedShopMenu||!shopMenuReturn)return;
   if(!fromHistory&&history.state?.amarShopMenu){history.back();return}
-  const previous=shopMenuReturn;selectedShopMenu=null;shopMenuReturn=null;
+  const previous=shopMenuReturn;state.expandedShops.delete(selectedShopMenu);selectedShopMenu=null;shopMenuReturn=null;
   state.category=previous.category;state.selectedRestaurant=previous.restaurant;state.search=previous.search;
   $('#searchInput').value=state.search;marketCarouselOverride=previous.override;
   renderCategories();renderProducts();
