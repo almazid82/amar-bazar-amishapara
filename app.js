@@ -1,8 +1,8 @@
 import * as backend from './web-backend.js';
 import { webConfig } from './web-config.js';
-import { isRestaurantOrderingOpen, isRestaurantPreorderWindow, secondsUntilRestaurantDaytime, formatRestaurantCountdown } from './restaurant-availability.js?v=overnight-preorder-v1';
+import { isRestaurantOrderingOpen, isRestaurantPreorderWindow, secondsUntilRestaurantDaytime, formatRestaurantCountdown } from './restaurant-availability.js?v=overnight-preorder-v2';
 import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl, createTemporaryOrderReference } from './whatsapp-order.js?v=sweets-preorder-v1';
-import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=hungry-hunt-v7';
+import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=hungry-hunt-photos-v8';
 import { ayojonMenuProducts, ayojonPartner } from './ayojon-catalog.js?v=food-images-20261218-v13';
 import { halfTimeMenu, halfTimePartner } from './halftime-catalog.js?v=food-images-20261218-v14';
 import { foodsHubMenu, foodsHubPartner } from './foods-hub-catalog.js?v=food-images-20261218-v13';
@@ -10,7 +10,7 @@ import { foodiGoodiMenu, foodiGoodiPartner } from './foodigoodi-catalog.js?v=mar
 import { amarBazarGroceryMenu } from './amar-bazar-grocery-catalog.js?v=market-slider-20261218-v6';
 import { localDeliveryAreas, deliveryUnions, deliveryUnionForName } from './delivery-areas.js?v=delivery-unions-20261218-v2';
 import { liveBakeryMenu, liveBakeryPartner } from './live-bakery-catalog.js?v=market-slider-20261218-v4';
-import { t, translatedProductName, language, setLanguage } from './localization.js?v=hungry-hunt-night-v1';
+import { t, translatedProductName, language, setLanguage } from './localization.js?v=restaurant-images-back-v3';
 import { initMedicineUpload } from './medicine-upload.js?v=medicine-share-v2';
 import { initPreorder } from './preorder.js?v=preorder-inline-bilingual-v2';
 Object.assign(restaurantPartners, ayojonPartner);
@@ -327,7 +327,7 @@ function productMatchesCategory(product,category){
 function marketCarouselSlides(){
   if(marketCarouselOverride==='preorder'||state.category==='preorder')return preorderSlides;
   if(state.category==='medicines')return medicineSlides;
-  if(state.category==='restaurants')return restaurantStorySlides();
+  if(state.category==='restaurants'){const slides=restaurantStorySlides();return [slides[1],slides[2],slides[0]];}
   if(state.category==='groceries')return featuredGrocerySlides();
   if(state.category==='all')return marketStorySlides();
   if(state.category==='food')return featuredRestaurantSlides();
@@ -371,12 +371,34 @@ function orderableCartRows(){return state.cart.filter(row=>{const p=itemFor(row)
 function showCartForUnavailableMeal(){closePanels();openCart();toast(t('A restaurant menu item in your cart is no longer available. Remove it to continue.'));}
 function overnightRestaurantNotice(){
   const bn=language()==='bn',night=isRestaurantPreorderWindow();
-  const title=bn?'রাতের রেস্টুরেন্ট অর্ডার':'Overnight restaurant orders';
-  const note=night?(bn?'রাত ১০টা থেকে সকাল ৮টা পর্যন্ত কিছু রেস্টুরেন্টে সরাসরি অর্ডার নাও নেওয়া হতে পারে। কার্টে যোগ করে WhatsApp-এ আগাম অর্ডার পাঠান। দোকান সময় ও প্রাপ্যতা নিশ্চিত করবে।':'Some restaurants may pause immediate orders from 10 PM to 8 AM. Add items to your cart and send a WhatsApp pre-order. The shop will confirm timing and availability.'):(bn?'রাত ১০টা থেকে সকাল ৮টা পর্যন্ত কিছু রেস্টুরেন্টে আগাম অর্ডার পাঠাতে পারবেন। দোকান প্রাপ্যতা নিশ্চিত করবে।':'From 10 PM to 8 AM, you can send advance requests to restaurants that pause immediate orders. Shops confirm availability.');
-  return `<aside class="restaurant-night-notice ${night?'is-night':''}" role="note"><span class="night-icon" aria-hidden="true">◷</span><div><strong>${title}</strong><p>${note}</p>${night?`<span class="night-countdown" data-night-countdown>${bn?'সকাল ৮টা পর্যন্ত বাকি':'Until 8 AM'} · ${formatRestaurantCountdown(secondsUntilRestaurantDaytime(),bn?'bn':'en')}</span>`:''}</div></aside>`;
+  const title=bn?'রাতের অর্ডার':'Night orders';
+  const note=night?(bn?'কিছু রেস্টুরেন্টে আগাম অর্ডার পাঠান। সময় ও প্রাপ্যতা WhatsApp-এ নিশ্চিত হবে।':'Some restaurants accept advance requests. Confirm timing and availability on WhatsApp.'):(bn?'রাত ১০টা–সকাল ১০টা কিছু রেস্টুরেন্টে আগাম অর্ডার করা যাবে।':'Advance requests may apply from 10 PM to 10 AM.');
+  return `<aside class="restaurant-night-notice ${night?'is-night':''}" role="note"><span class="night-icon" aria-hidden="true">◷</span><div class="night-copy"><strong>${title}</strong><span>${note}</span></div>${night?`<span class="night-countdown" data-night-countdown>${formatRestaurantCountdown(secondsUntilRestaurantDaytime(),bn?'bn':'en')}</span>`:''}</aside>`;
 }
+let restaurantListScroll=0;
+function returnToRestaurantList(){
+  state.selectedRestaurant=null;state.search='';$('#searchInput').value='';renderProducts();
+  requestAnimationFrame(()=>window.scrollTo({top:restaurantListScroll,behavior:'instant'}));
+}
+function refreshFloatingBack(){
+  const button=$('#floatingBack');if(!button)return;
+  const active=Boolean(state.selectedRestaurant||state.category!=='all'||state.search);
+  const header=$('.site-header');const height=header?.getBoundingClientRect().height||0;
+  const anchor=$('[data-restaurant-list]')||$('#market');
+  button.hidden=!active||!anchor||anchor.getBoundingClientRect().top>height;
+  button.style.setProperty('--header-height',height+'px');
+  button.textContent=language()==='bn'?'← ফিরে যান':'← Back';
+}
+function goBackInMarket(){
+  if(state.selectedRestaurant){returnToRestaurantList();return}
+  state.category='all';state.search='';$('#searchInput').value='';renderCategories();renderProducts();
+  requestAnimationFrame(()=>$('#market')?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+window.addEventListener('scroll',refreshFloatingBack,{passive:true});
+window.addEventListener('resize',refreshFloatingBack);
+$('#floatingBack')?.addEventListener('click',goBackInMarket);
 let lastNightWindow=isRestaurantPreorderWindow();
-setInterval(()=>{const night=isRestaurantPreorderWindow();if(night!==lastNightWindow){lastNightWindow=night;renderProducts()}const countdown=$('[data-night-countdown]');if(countdown)countdown.textContent=(language()==='bn'?'সকাল ৮টা পর্যন্ত বাকি':'Until 8 AM')+' · '+formatRestaurantCountdown(secondsUntilRestaurantDaytime(),language())},1000);
+setInterval(()=>{const night=isRestaurantPreorderWindow();if(night!==lastNightWindow){lastNightWindow=night;renderProducts()}const countdown=$('[data-night-countdown]');if(countdown)countdown.textContent=formatRestaurantCountdown(secondsUntilRestaurantDaytime(),language())},1000);
 function renderProducts(){
   const q=state.search.trim().toLowerCase();
   const preorderMode=state.category==='preorder'&&!q;
@@ -407,7 +429,13 @@ function renderProducts(){
   const restaurantDirectoryActive=state.category==='restaurants'&&!q&&!state.selectedRestaurant;
   const restaurantDirectory=restaurantDirectoryActive?(()=>{
     const restaurantShops=[...new Set(products.filter(p=>p.restaurant&&p.category!=='medicine-request').map(p=>p.shop))].sort((a,b)=>(shopOrder.indexOf(a)<0?999:shopOrder.indexOf(a))-(shopOrder.indexOf(b)<0?999:shopOrder.indexOf(b)));
-    const cards=restaurantShops.map(shop=>{const items=products.filter(p=>p.restaurant&&p.shop===shop&&p.category!=='medicine-request');const availableItems=items.filter(isProductAvailableNow);const featuredPool=availableItems.length?availableItems:items;const featured=featuredPool.filter(p=>p.featured).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999))[0]||featuredPool[0];const partner=restaurantPartners[shop];const logo=partner?.logo?'<img class="restaurant-directory-logo" src="'+escapeHTML(partner.logo)+'" alt="" loading="lazy">':'';return '<button type="button" class="restaurant-directory-card" data-restaurant-select="'+escapeHTML(shop)+'"><span class="restaurant-directory-image">'+productPhotoMarkup(featured,translatedProductName(featured))+'</span><span class="restaurant-directory-info">'+logo+'<b>'+escapeHTML(t(shop))+'</b><small>'+escapeHTML(t('Popular item'))+': '+escapeHTML(translatedProductName(featured))+'</small><span class="restaurant-directory-link">'+escapeHTML(t('View menu'))+' <span aria-hidden="true">→</span></span></span></button>'}).join('');
+    const cards=restaurantShops.map(shop=>{
+      const items=products.filter(p=>p.restaurant&&p.shop===shop&&p.category!=='medicine-request');
+      const featured=items.filter(isProductAvailableNow).filter(p=>p.featured).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999))[0]||items[0];
+      const partner=restaurantPartners[shop],name=language()==='bn'?(partner?.nameBn||t(shop)):shop;
+      const artwork=partner?.logo?'<img class="restaurant-directory-brand-image" src="'+escapeHTML(partner.logo)+'" alt="" loading="lazy">':'<span class="restaurant-directory-monogram" aria-hidden="true">'+escapeHTML(shop.split(/\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join('').toUpperCase())+'</span>';
+      return '<button type="button" class="restaurant-directory-card restaurant-brand-card" data-restaurant-select="'+escapeHTML(shop)+'"><span class="restaurant-directory-brand">'+artwork+'</span><span class="restaurant-directory-info"><b>'+escapeHTML(name)+'</b><small>'+escapeHTML(t('Popular item'))+': '+escapeHTML(translatedProductName(featured))+'</small><span class="restaurant-directory-link">'+escapeHTML(t('View menu'))+' <span aria-hidden="true">→</span></span></span></button>'
+    }).join('');
     return overnightRestaurantNotice()+'<div class="restaurant-directory"><div class="restaurant-directory-heading"><div><span class="section-kicker">'+escapeHTML(t('RESTAURANTS'))+'</span><h3>'+escapeHTML(t('Choose a restaurant'))+'</h3><p>'+escapeHTML(t('Search any dish across restaurants'))+'</p></div><span class="restaurant-directory-count">'+restaurantShops.length+'</span></div><div class="restaurant-directory-grid">'+cards+'</div></div>'
   })():'';
   const selectedRestaurantHeader=state.category==='restaurants'&&state.selectedRestaurant?overnightRestaurantNotice()+'<div class="restaurant-menu-return"><button type="button" data-restaurant-list>← '+escapeHTML(t('All restaurants'))+'</button><strong>'+escapeHTML(t(state.selectedRestaurant))+'</strong></div>':'';
@@ -430,8 +458,9 @@ function renderProducts(){
   }).join('');
   const noResults=state.category==='medicines'?t('Enter any brand or generic medicine name above to request availability.'):t('No matching items. Try another search or category.');
   const hasRestaurants=list.some(product=>product.restaurant);$('#products').innerHTML=restaurantDirectoryActive?restaurantDirectory:(list.length?selectedRestaurantHeader+searchSummary+groceries+menus:`<div class="no-results">${escapeHTML(noResults)}</div>`);
-  $$('[data-restaurant-select]').forEach(button=>button.onclick=()=>{state.selectedRestaurant=button.dataset.restaurantSelect;state.expandedShops.add(state.selectedRestaurant);renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}))});
-  $$('[data-restaurant-list]').forEach(button=>button.onclick=()=>{state.selectedRestaurant=null;state.search='';$('#searchInput').value='';renderProducts()});
+  requestAnimationFrame(refreshFloatingBack);
+  $('[data-restaurant-select]').forEach(button=>button.onclick=()=>{restaurantListScroll=window.scrollY;state.selectedRestaurant=button.dataset.restaurantSelect;state.expandedShops.add(state.selectedRestaurant);renderProducts();requestAnimationFrame(()=>document.querySelector('#products')?.scrollIntoView({behavior:'smooth',block:'start'}))});
+  $$('[data-restaurant-list]').forEach(button=>button.onclick=returnToRestaurantList);
   $$('[data-variant-group-select]').forEach(b=>b.onclick=()=>{const id=b.dataset.variantGroupSelect;state.variantGroupSelections[id]||={};state.variantGroupSelections[id][b.dataset.group]=b.dataset.value;state.quantitySelections[id]=1;renderProducts()});
   $$('[data-size-select]').forEach(b=>b.onclick=()=>{state.variantSelections[b.dataset.sizeSelect]=b.dataset.size;state.quantitySelections[b.dataset.sizeSelect]=1;renderProducts()});
   $$('[data-amount-input]').forEach(input=>input.oninput=()=>{const amount=Number(input.value);if(Number.isFinite(amount)&&amount>0)state.quantitySelections[input.dataset.amountInput]=amount;const addButton=$(`[data-add="${input.dataset.amountInput}"]`);if(addButton)addButton.dataset.amount=input.value});

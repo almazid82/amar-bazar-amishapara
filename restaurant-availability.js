@@ -17,10 +17,10 @@ export function formatRestaurantCountdown(seconds,locale='en'){
 // Advance requests are available during the overnight window in Bangladesh.
 export function isRestaurantPreorderWindow(date=new Date()) {
  const {hour}=getDhakaClock(date);
- return hour>=22 || hour<8;
+ return hour>=22 || hour<10;
 }
 export function secondsUntilRestaurantDaytime(date=new Date()) {
  const {hour,minute,second}=getDhakaClock(date);
  if(!isRestaurantPreorderWindow(date)) return 0;
- return ((8-hour+24)%24)*3600-minute*60-second;
+ return ((10-hour+24)%24)*3600-minute*60-second;
 }
