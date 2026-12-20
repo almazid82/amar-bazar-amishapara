@@ -44,9 +44,9 @@ const menus = [
     shop: 'Mayer Doya Chotpoti & Fuchka House',
     items: [
       ['Doi Fuchka', 120, 'Street Snacks', 'per plate', 'assets/products/photos/restaurants/mayer-doya-doi-fuchka-v2.png', true],
-      ['Fuchka (Full Plate)', 60, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/tripti-fuchka-plate-v1.jpg', true],
-      ['Chotpoti (Full Plate)', 50, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/tripti-chotpoti-plate-v1.jpg', true],
-      ['Bhelpuri (Full Plate)', 50, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/tripti-bhelpuri-dhaka-v2.jpg', false],
+      ['Fuchka (Full Plate)', 60, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/mayer-doya-fuchka-v2.png', true],
+      ['Chotpoti (Full Plate)', 50, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/mayer-doya-chotpoti-v2.png', true],
+      ['Bhelpuri (Full Plate)', 50, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/mayer-doya-bhelpuri-v2.png', false],
       ['Halim (Full Bowl)', 60, 'Street Snacks', 'per bowl', 'assets/products/photos/restaurants/mayer-doya-halim-bowl-v2.png', false],
       ['Chola Muri (Plate)', 50, 'Street Snacks', 'per plate', 'assets/products/photos/restaurants/mayer-doya-chola-muri-v2.png', false],
       ['Egg Muri (Plate)', 50, 'Street Snacks', 'per plate', 'assets/products/photos/restaurants/mayer-doya-egg-muri-v2.png', false],
