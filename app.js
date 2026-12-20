@@ -689,7 +689,7 @@ document.addEventListener('click',event=>{if(event.target.closest('#whatsappOrde
 initPreorder();
 $$('[data-market-category]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();state.category=link.dataset.marketCategory;state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';if(state.category==='medicines'&&$('#medicineName'))$('#medicineName').value='';renderCategories();renderProducts();closeMobileSearch();requestAnimationFrame(()=>{if(state.category==='medicines')$('#medicineTools')?.scrollIntoView({behavior:'smooth',block:'start'});else scrollToMarketStart()})}));
 $$('.brand-wordmark').forEach(link=>link.addEventListener('click',event=>{
-  if(!link.getAttribute('href')?.endsWith('#home'))return;
+  if(!link.matches('.site-header .brand-wordmark, .footer-brand'))return;
   event.preventDefault();state.category='all';state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();
   if(location.hash!=='#market')history.pushState(null,'','#market');else history.replaceState(null,'','#market');
   requestAnimationFrame(()=>$('#market')?.scrollIntoView({behavior:'smooth',block:'start'}));
