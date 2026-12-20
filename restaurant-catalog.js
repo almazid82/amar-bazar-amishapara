@@ -33,12 +33,30 @@ export const restaurantPartners = {
     phoneLink: '+8801805054665',
     location: 'Amishapara, Sonaimuri, Noakhali'
   },
+  'Mayer Doya Chotpoti & Fuchka House': { nameBn: 'মায়ের দোয়া চটপটি এন্ড ফুসকা হাউজ', logo: photo('mayer-doya-logo.svg') },
   'Ayojon Sweets': { nameBn: 'আয়োজন সুইটস', logo: photo('ayojon-sweets-logo.svg') },
   'Bornali Mishti Bipani': { nameBn: 'বনালী মিষ্টি বিপণি', logo: photo('bornali-mishti-logo.svg') },
   'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery': { nameBn: 'ভাই বন্ধু দেওটি মিষ্টান্ন ভান্ডার এন্ড কনফেকশনারি', logo: photo('bhai-bondhu-logo.svg') }
 };
 
 const menus = [
+  {
+    shop: 'Mayer Doya Chotpoti & Fuchka House',
+    items: [
+      ['Doi Fuchka', 120, 'Street Snacks', 'per plate', 'assets/products/photos/restaurants/mayer-doya-doya-fuchka.svg', true],
+      ['Fuchka (Full Plate)', 60, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/tripti-fuchka-plate-v1.jpg', true],
+      ['Chotpoti (Full Plate)', 50, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/tripti-chotpoti-plate-v1.jpg', true],
+      ['Bhelpuri (Full Plate)', 50, 'Street Snacks', 'per full plate', 'assets/products/photos/restaurants/tripti-bhelpuri-dhaka-v2.jpg', false],
+      ['Halim (Full Bowl)', 60, 'Street Snacks', 'per bowl', 'assets/products/photos/restaurants/mayer-doya-halim-full.svg', false],
+      ['Bot Muri (Plate)', 50, 'Street Snacks', 'per plate', 'assets/products/photos/restaurants/mayer-doya-bot-muri.svg', false],
+      ['Egg Muri (Plate)', 50, 'Street Snacks', 'per plate', 'assets/products/photos/restaurants/mayer-doya-egg-muri.svg', false],
+      ['Normal Muri (Plate)', 30, 'Street Snacks', 'per plate', 'assets/products/photos/restaurants/mayer-doya-normal-muri.svg', false],
+      ['Halim (Big Box)', 250, 'Takeaway Boxes', 'per big box', 'assets/products/photos/restaurants/mayer-doya-halim-big.svg', false],
+      ['Halim (Small Box)', 120, 'Takeaway Boxes', 'per small box', 'assets/products/photos/restaurants/mayer-doya-halim-small.svg', false],
+      ['Chotpoti (Big Box)', 150, 'Takeaway Boxes', 'per big box', 'assets/products/photos/restaurants/mayer-doya-chotpoti-big.svg', false],
+      ['Chotpoti (Small Box)', 80, 'Takeaway Boxes', 'per small box', 'assets/products/photos/restaurants/mayer-doya-chotpoti-small.svg', false]
+    ]
+  },
   {
     shop: 'Dhaka Kacchi Bhai',
     items: [
@@ -178,6 +196,18 @@ const menus = [
 ];
 
 const sweetNameBn = {
+  'Doi Fuchka': 'দই ফুসকা',
+  'Fuchka (Full Plate)': 'ফুসকা ফুল প্লেট',
+  'Chotpoti (Full Plate)': 'চটপটি ফুল প্লেট',
+  'Bhelpuri (Full Plate)': 'বেলপুরি ফুল প্লেট',
+  'Halim (Full Bowl)': 'হালিম ফুল বাটি',
+  'Bot Muri (Plate)': 'বট মুড়ি প্লেট',
+  'Egg Muri (Plate)': 'ডিম মুড়ি প্লেট',
+  'Normal Muri (Plate)': 'নরমাল মুড়ি প্লেট',
+  'Halim (Big Box)': 'হালিম বড় বক্স',
+  'Halim (Small Box)': 'হালিম ছোট বক্স',
+  'Chotpoti (Big Box)': 'চটপটি বড় বক্স',
+  'Chotpoti (Small Box)': 'চটপটি ছোট বক্স',
   'Normal Mishti (White / Black)': 'নরমাল মিষ্টি (সাদা/কালো)',
   'Ayojon Chomchom': 'আয়োজন চমচম',
   'Mochak': 'মোচাক',
@@ -199,11 +229,12 @@ const sweetNameBn = {
   'Small White Mishti': 'ছোট সাদা মিষ্টি'
 };
 const sweetShopNameBn = {
+  'Mayer Doya Chotpoti & Fuchka House': 'মায়ের দোয়া চটপটি এন্ড ফুসকা হাউজ',
   'Ayojon Sweets': 'আয়োজন সুইটস',
   'Bornali Mishti Bipani': 'বনালী মিষ্টি বিপণি',
   'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery': 'ভাই বন্ধু দেওটি মিষ্টান্ন ভান্ডার এন্ড কনফেকশনারি'
 };
-const sweetUnitBn = { 'per kg': 'প্রতি কেজি', 'kg': 'কেজি', 'per bowl': 'প্রতি বাটি', 'per 18 pieces': 'প্রতি ১৮ পিস', 'per half kg': 'প্রতি আধা কেজি', 'per cup': 'প্রতি কাপ', 'per piece': 'প্রতি পিস' };
+const sweetUnitBn = { 'per kg': 'প্রতি কেজি', 'kg': 'কেজি', 'per bowl': 'প্রতি বাটি', 'per 18 pieces': 'প্রতি ১৮ পিস', 'per half kg': 'প্রতি আধা কেজি', 'per cup': 'প্রতি কাপ', 'per piece': 'প্রতি পিস', 'per full plate': 'প্রতি ফুল প্লেট', 'per plate': 'প্রতি প্লেট', 'per big box': 'প্রতি বড় বক্স', 'per small box': 'প্রতি ছোট বক্স' };
 
 export const restaurantProducts = menus.flatMap(({ shop, items }) => items.map(([name, price, menuCategory, unit, image, featured, serviceWindow, variants, customPriceNote, preOrderOnly, customPrice], index) => ({
   id: `${shop.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${shop === 'Bornali Mishti Bipani' ? ([2,3,1,4,5][index] || index + 1) : shop === 'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery' ? ([1,4,2,5,3][index] || index + 1) : index + 1}`,
