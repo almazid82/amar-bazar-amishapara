@@ -691,7 +691,8 @@ $$('[data-market-category]').forEach(link=>link.addEventListener('click',event=>
 $$('.brand-wordmark').forEach(link=>link.addEventListener('click',event=>{
   if(!link.getAttribute('href')?.endsWith('#home'))return;
   event.preventDefault();state.category='all';state.selectedRestaurant=null;state.search='';$('#searchInput').value='';marketCarouselOverride='';renderCategories();renderProducts();
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(location.hash!=='#market')history.pushState(null,'','#market');else history.replaceState(null,'','#market');
+  requestAnimationFrame(()=>$('#market')?.scrollIntoView({behavior:'smooth',block:'start'}));
 }));
 $('#menuOpen')?.addEventListener('click',openCategoryMenu);$('#menuClose')?.addEventListener('click',closeCategoryMenu);$('#menuBackdrop')?.addEventListener('click',closeCategoryMenu);document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCategoryMenu()});
 
