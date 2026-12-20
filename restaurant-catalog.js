@@ -34,7 +34,7 @@ export const restaurantPartners = {
     location: 'Amishapara, Sonaimuri, Noakhali'
   },
   'Ayojon Sweets': { nameBn: 'আয়োজন সুইটস', logo: photo('ayojon-sweets-logo.svg') },
-  'Bornali Mishti Bipani': { nameBn: 'বর্ণালী মিষ্টি বিপণী', logo: photo('bornali-mishti-logo.svg') },
+  'Bornali Mishti Bipani': { nameBn: 'বনালী মিষ্টি বিপণি', logo: photo('bornali-mishti-logo.svg') },
   'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery': { nameBn: 'ভাই বন্ধু দেওটি মিষ্টান্ন ভান্ডার এন্ড কনফেকশনারি', logo: photo('bhai-bondhu-logo.svg') }
 };
 
@@ -158,17 +158,21 @@ const menus = [
   {
     shop: 'Bornali Mishti Bipani',
     items: [
-      ['White Mishti', 0, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bornali-white-mishti-v1.jpg', true, null, null, 'Pre-order · choose kg; price to be confirmed on WhatsApp.', true, true],
-      ['White Doi', 0, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bornali-doi-v1.jpg', false, null, null, 'Pre-order · choose kg; price to be confirmed on WhatsApp.', true, true],
-      ['Rasmalai', 0, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bornali-rasmalai-v1.jpg', false, null, null, 'Pre-order · choose kg; price to be confirmed on WhatsApp.', true, true]
+      ['Bornali Doi', 200, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bornali-doi-v1.jpg', true, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true],
+      ['Rasmalai', 280, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bornali-rasmalai-v1.jpg', false, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true],
+      ['White Mishti', 250, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bornali-white-mishti-v1.jpg', false, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true],
+      ['Tok Doi', 160, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bornali-doi-v1.jpg', false, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true],
+      ['Tok Doi (Half kg)', 80, 'Selected Sweets', 'per half kg', 'assets/products/photos/restaurants/bornali-doi-v1.jpg', false, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true]
     ]
   },
   {
     shop: 'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery',
     items: [
-      ['Small White Mishti', 0, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bhaibondhu-white-mishti-v1.jpg', true, null, null, 'Pre-order · choose kg; price to be confirmed on WhatsApp.', true, true],
-      ['White Doi', 0, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bhaibondhu-doi-v1.jpg', false, null, null, 'Pre-order · choose kg; price to be confirmed on WhatsApp.', true, true],
-      ['Rasmalai', 0, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bhaibondhu-rasmalai-v1.jpg', false, null, null, 'Pre-order · choose kg; price to be confirmed on WhatsApp.', true, true]
+      ['Mishti (with syrup)', 240, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bhaibondhu-white-mishti-v1.jpg', true, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true],
+      ['Mishti (without syrup)', 450, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bhaibondhu-white-mishti-v1.jpg', false, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true],
+      ['White Doi', 180, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bhaibondhu-doi-v1.jpg', false, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true],
+      ['Mini Doi', 25, 'Selected Sweets', 'per piece', 'assets/products/photos/restaurants/bhaibondhu-doi-v1.jpg', false, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true],
+      ['Rasmalai', 280, 'Selected Sweets', 'kg', 'assets/products/photos/restaurants/bhaibondhu-rasmalai-v1.jpg', false, null, null, 'Pre-order · listed price; availability confirmed by the shop.', true]
     ]
   },
 ];
@@ -184,19 +188,25 @@ const sweetNameBn = {
   'Rasmalai': 'রস মালাই',
   'Khir Mohan (18 Pieces)': 'ক্ষীর মোহন (১৮ পিস)',
   'Chhanar Sandesh': 'ছানার সন্দেশ',
-  'White Mishti': 'সাদা মিষ্টি',
+  'Bornali Doi': 'বনালী দই',
+  'Tok Doi': 'টক দই',
+  'Tok Doi (Half kg)': 'টক দই আধা কেজি',
+  'Mishti (with syrup)': 'মিষ্টি (রসসহ)',
+  'Mishti (without syrup)': 'মিষ্টি (রস ছাড়া)',
+  'Mini Doi': 'মিনি দই',
+  'White Mishti': 'মিষ্টি',
   'White Doi': 'সাদা দই',
   'Small White Mishti': 'ছোট সাদা মিষ্টি'
 };
 const sweetShopNameBn = {
   'Ayojon Sweets': 'আয়োজন সুইটস',
-  'Bornali Mishti Bipani': 'বর্ণালী মিষ্টি বিপণী',
+  'Bornali Mishti Bipani': 'বনালী মিষ্টি বিপণি',
   'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery': 'ভাই বন্ধু দেওটি মিষ্টান্ন ভান্ডার এন্ড কনফেকশনারি'
 };
-const sweetUnitBn = { 'per kg': 'প্রতি কেজি', 'kg': 'কেজি', 'per bowl': 'প্রতি বাটি', 'per 18 pieces': 'প্রতি ১৮ পিস' };
+const sweetUnitBn = { 'per kg': 'প্রতি কেজি', 'kg': 'কেজি', 'per bowl': 'প্রতি বাটি', 'per 18 pieces': 'প্রতি ১৮ পিস', 'per half kg': 'প্রতি আধা কেজি', 'per cup': 'প্রতি কাপ', 'per piece': 'প্রতি পিস' };
 
 export const restaurantProducts = menus.flatMap(({ shop, items }) => items.map(([name, price, menuCategory, unit, image, featured, serviceWindow, variants, customPriceNote, preOrderOnly, customPrice], index) => ({
-  id: `${shop.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index + 1}`,
+  id: `${shop.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${shop === 'Bornali Mishti Bipani' ? ([2,3,1,4,5][index] || index + 1) : shop === 'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery' ? ([1,4,2,5,3][index] || index + 1) : index + 1}`,
   name,
   shop,
   ...(sweetShopNameBn[shop] ? { shopBn: sweetShopNameBn[shop] } : {}),
