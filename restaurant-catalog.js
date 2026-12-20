@@ -24,8 +24,9 @@ export const restaurantPartners = {
     logo: photo('dhanshiri-logo.svg')
   },
   'Royal Restaurant & Kebab Ghor': {
-    nameBn: 'রয়েল রেস্টুরেন্ট ও কাবাব ঘর'
+    nameBn: 'রয়েল রেস্টুরেন্ট ও কাবাব ঘর', logo: photo('royal-kabab-supplied-v1.jpg')
   },
+  'Hungry Hunt': { nameBn: 'হাংরি হান্ট', logo: photo('hungry-hunt-supplied-v1.jpg') },
   'Live Pizza': {
     nameBn: 'লাইভ পিজ্জা',
     logo: photo('live-pizza-logo.svg'),
@@ -40,6 +41,42 @@ export const restaurantPartners = {
 };
 
 const menus = [
+  {
+    shop: 'Hungry Hunt',
+    items: [
+      ["Leg Piece", 70, "Chicken Fry", "per piece", "sprite:foodi-goodi-menu-sprite:6", true],
+      ["Fried Chicken (Thigh/Rib/Breast)", 100, "Chicken Fry", "per piece", "sprite:foodi-goodi-menu-sprite:6", false],
+      ["Chicken Strips (4 pcs)", 100, "Chicken Fry", "4 pieces", "sprite:foodi-goodi-menu-sprite:13", false],
+      ["Mini Burger", 60, "Burger", "each", "sprite:pizza-burger-sprite:9", true],
+      ["Regular Burger", 100, "Burger", "each", "sprite:pizza-burger-sprite:9", false],
+      ["Naga Burger", 120, "Burger", "each", "sprite:pizza-burger-sprite:8", false],
+      ["BBQ Burger", 140, "Burger", "each", "sprite:pizza-burger-sprite:14", false],
+      ["Crispy Burger", 150, "Burger", "each", "sprite:pizza-burger-sprite:12", false],
+      ["Pookie Burger (5 pcs)", 120, "Burger", "5 pieces", "sprite:pizza-burger-sprite:9", false],
+      ["Chef Special Burger", 180, "Burger", "each", "sprite:pizza-burger-sprite:15", false],
+      ["Regular Shawarma", 120, "Shawarma", "each", "assets/products/photos/live-bakery/shawarma-roll-v2.jpg", true],
+      ["Signature Shawarma", 150, "Shawarma", "each", "halftime-shawarma.jpg", false],
+      ["Mini Meat Box", 100, "Meat Box", "per box", "sprite:foodi-goodi-menu-sprite:14", true],
+      ["Regular Meat Box", 140, "Meat Box", "per box", "sprite:partner-food-sprite:13", false],
+      ["Supreme Naga Meat Box", 150, "Meat Box", "per box", "sprite:foodi-goodi-menu-sprite:14", false],
+      ["BBQ Meat Box", 170, "Meat Box", "per box", "sprite:foodi-goodi-menu-sprite:15", false],
+      ["Chef Special Meat Box", 200, "Meat Box", "per box", "sprite:partner-food-sprite:13", false],
+      ["French Fries (Small)", 80, "Sides", "per serving", "sprite:ayojon-menu-sprite:6", false],
+      ["French Fries (Regular)", 120, "Sides", "per serving", "sprite:ayojon-menu-sprite:6", false],
+      ["Nuggets (6 pcs)", 120, "Sides", "6 pieces", "sprite:foodi-goodi-menu-sprite:13", false],
+      ["Nachos Regular", 100, "Sides", "per serving", "assets/products/photos/restaurants/foodigoodi-nachos-v2.jpg", false],
+      ["Nachos Signature", 150, "Sides", "per serving", "sprite:ayojon-food-sprite:8", false],
+      ["Wings (5 pcs)", 120, "Pankha Wings", "5 pieces", "sprite:ayojon-menu-sprite:15", false],
+      ["Supreme Naga Wings", 140, "Pankha Wings", "per serving", "sprite:foodi-goodi-menu-sprite:9", false],
+      ["BBQ Wings", 150, "Pankha Wings", "per serving", "sprite:foodi-goodi-menu-sprite:10", false],
+      ["Cheese", 30, "Extra Toppings", "per serving", "assets/products/photos/restaurants/hungry-hunt-cheese.svg", false],
+      ["Garlic Mayo", 30, "Extra Toppings", "per serving", "assets/products/photos/restaurants/hungry-hunt-garlic-mayo.svg", false],
+      ["Hunt Special Mayo", 30, "Extra Toppings", "per serving", "assets/products/photos/restaurants/hungry-hunt-hunt-mayo.svg", false],
+      ["Sliced Chicken", 40, "Extra Toppings", "per serving", "assets/products/photos/restaurants/hungry-hunt-sliced-chicken.svg", false],
+      ["BBQ Sauce", 20, "Extra Toppings", "per serving", "assets/products/photos/restaurants/hungry-hunt-bbq-sauce.svg", false],
+      ["Naga Sauce", 20, "Extra Toppings", "per serving", "assets/products/photos/restaurants/hungry-hunt-naga-sauce.svg", false]
+    ]
+  },
   {
     shop: 'Mayer Doya Chotpoti & Fuchka House',
     items: [
@@ -196,6 +233,38 @@ const menus = [
 ];
 
 const sweetNameBn = {
+  "Leg Piece": "লেগ পিস",
+  "Fried Chicken (Thigh/Rib/Breast)": "ফ্রাইড চিকেন (থাই/রিব/ব্রেস্ট)",
+  "Chicken Strips (4 pcs)": "চিকেন স্ট্রিপস (৪ পিস)",
+  "Mini Burger": "মিনি বার্গার",
+  "Regular Burger": "রেগুলার বার্গার",
+  "Naga Burger": "নাগা বার্গার",
+  "BBQ Burger": "বিবিকিউ বার্গার",
+  "Crispy Burger": "ক্রিসপি বার্গার",
+  "Pookie Burger (5 pcs)": "পুকি বার্গার (৫ পিস)",
+  "Chef Special Burger": "শেফ স্পেশাল বার্গার",
+  "Regular Shawarma": "রেগুলার শর্মা",
+  "Signature Shawarma": "সিগনেচার শর্মা",
+  "Mini Meat Box": "মিনি মিট বক্স",
+  "Regular Meat Box": "রেগুলার মিট বক্স",
+  "Supreme Naga Meat Box": "সুপ্রিম নাগা মিট বক্স",
+  "BBQ Meat Box": "বিবিকিউ মিট বক্স",
+  "Chef Special Meat Box": "শেফ স্পেশাল মিট বক্স",
+  "French Fries (Small)": "ফ্রেঞ্চ ফ্রাই (ছোট)",
+  "French Fries (Regular)": "ফ্রেঞ্চ ফ্রাই (রেগুলার)",
+  "Nuggets (6 pcs)": "নাগেটস (৬ পিস)",
+  "Nachos Regular": "রেগুলার নাচোস",
+  "Nachos Signature": "সিগনেচার নাচোস",
+  "Wings (5 pcs)": "উইংস (৫ পিস)",
+  "Supreme Naga Wings": "সুপ্রিম নাগা উইংস",
+  "BBQ Wings": "বিবিকিউ উইংস",
+  "Cheese": "চিজ",
+  "Garlic Mayo": "গার্লিক মেয়ো",
+  "Hunt Special Mayo": "হান্ট স্পেশাল মেয়ো",
+  "Sliced Chicken": "স্লাইসড চিকেন",
+  "BBQ Sauce": "বিবিকিউ সস",
+  "Naga Sauce": "নাগা সস",
+
   'Doi Fuchka': 'দই ফুসকা',
   'Fuchka (Full Plate)': 'ফুসকা ফুল প্লেট',
   'Chotpoti (Full Plate)': 'চটপটি ফুল প্লেট',
@@ -229,12 +298,13 @@ const sweetNameBn = {
   'Small White Mishti': 'ছোট সাদা মিষ্টি'
 };
 const sweetShopNameBn = {
+  'Hungry Hunt': 'হাংরি হান্ট',
   'Mayer Doya Chotpoti & Fuchka House': 'মায়ের দোয়া চটপটি এন্ড ফুসকা হাউজ',
   'Ayojon Sweets': 'আয়োজন সুইটস',
   'Bornali Mishti Bipani': 'বনালী মিষ্টি বিপণি',
   'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery': 'ভাই বন্ধু দেওটি মিষ্টান্ন ভান্ডার এন্ড কনফেকশনারি'
 };
-const sweetUnitBn = { 'per kg': 'প্রতি কেজি', 'kg': 'কেজি', 'per bowl': 'প্রতি বাটি', 'per 18 pieces': 'প্রতি ১৮ পিস', 'per half kg': 'প্রতি আধা কেজি', 'per cup': 'প্রতি কাপ', 'per piece': 'প্রতি পিস', 'per full plate': 'প্রতি ফুল প্লেট', 'per plate': 'প্রতি প্লেট', 'per big box': 'প্রতি বড় বক্স', 'per small box': 'প্রতি ছোট বক্স' };
+const sweetUnitBn = { 'each': 'প্রতি পিস', '4 pieces': '৪ পিস', '5 pieces': '৫ পিস', '6 pieces': '৬ পিস', 'per serving': 'প্রতি পরিবেশন', 'per box': 'প্রতি বক্স', 'per kg': 'প্রতি কেজি', 'kg': 'কেজি', 'per bowl': 'প্রতি বাটি', 'per 18 pieces': 'প্রতি ১৮ পিস', 'per half kg': 'প্রতি আধা কেজি', 'per cup': 'প্রতি কাপ', 'per piece': 'প্রতি পিস', 'per full plate': 'প্রতি ফুল প্লেট', 'per plate': 'প্রতি প্লেট', 'per big box': 'প্রতি বড় বক্স', 'per small box': 'প্রতি ছোট বক্স' };
 
 export const restaurantProducts = menus.flatMap(({ shop, items }) => items.map(([name, price, menuCategory, unit, image, featured, serviceWindow, variants, customPriceNote, preOrderOnly, customPrice], index) => ({
   id: `${shop.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${shop === 'Bornali Mishti Bipani' ? ([2,3,1,4,5][index] || index + 1) : shop === 'Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery' ? ([1,4,2,5,3][index] || index + 1) : index + 1}`,
