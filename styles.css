@@ -816,3 +816,30 @@ body.locked .shopping-bottom-bar{display:none!important}
   .mobile-market-nav{position:sticky;top:60px;z-index:50;background:#fffefa;box-shadow:0 3px 8px #174d3210}
   #market,#products,#preorder,#medicineTools,#marketFeatureSlider,#medicineName{scroll-margin-top:145px}
 }
+
+
+/* Keep the restaurant story photograph fully visible on narrow screens. */
+@media (max-width:700px){
+  body[data-market-view="restaurants"] #marketFeatureSlider{width:100%;min-width:0;margin:0 0 12px}
+  body[data-market-view="restaurants"] .market-carousel-shell{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+    width:100%;height:auto;min-height:0;gap:0;border-radius:15px;overflow:hidden;
+  }
+  body[data-market-view="restaurants"] .market-carousel-media{
+    grid-column:1;grid-row:1;position:relative;display:block;
+    width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;
+    overflow:hidden;background:#e6efe1;
+  }
+  body[data-market-view="restaurants"] .market-carousel-media img,
+  body[data-market-view="restaurants"] .market-carousel-media .product-sprite{
+    display:block;width:100%;height:100%;min-height:0;max-height:none;
+    object-fit:contain;object-position:center;transform:none;
+  }
+  body[data-market-view="restaurants"] .market-carousel-copy{
+    grid-column:1;grid-row:2;min-width:0;padding:12px 14px;
+  }
+  body[data-market-view="restaurants"] .market-carousel-copy h3{font-size:18px;line-height:1.3;margin:3px 0}
+  body[data-market-view="restaurants"] .market-carousel-copy p{font-size:13px;line-height:1.45;margin:3px 0}
+  body[data-market-view="restaurants"] .market-carousel-controls{margin-top:8px}
+  body[data-market-view="restaurants"] .market-carousel-caption{right:8px;bottom:8px}
+}
