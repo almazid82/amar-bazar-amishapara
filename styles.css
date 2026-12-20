@@ -782,3 +782,37 @@ body.locked .shopping-bottom-bar{display:none!important}
   body[data-market-view="restaurants"] .market-carousel-kicker{font-size:8px}
   body[data-market-view="restaurants"] .market-carousel-caption{font-size:9px}
 }
+
+
+/* White header with a centered wordmark; keep shopping shortcuts in view. */
+.announcement{display:none!important}
+.site-header{background:#fffefa;color:#174d32;border-bottom:1px solid #e3e8df}
+@media(max-width:700px){
+  .site-header,.site-header .header-actions,.site-header .mobile-menu-trigger,.site-header .brand-wordmark{box-sizing:border-box}
+  .site-header,.mobile-search-open .site-header{
+    position:sticky;top:0;z-index:60;display:grid;
+    grid-template-columns:80px minmax(0,1fr) 80px;
+    grid-template-areas:"menu brand actions";grid-template-rows:48px;
+    height:60px;min-height:60px;padding:6px 10px;gap:0;
+    background:#fffefa;color:#174d32;border-bottom:1px solid #dce5da;
+    box-shadow:0 2px 8px #174d3210;overflow:visible;
+  }
+  .site-header .mobile-menu-trigger{grid-area:menu;color:#174d32;background:transparent}
+  .site-header .brand-wordmark{grid-area:brand;justify-self:center;justify-content:center;gap:6px;color:#174d32}
+  .site-header .brand-symbol{width:34px;height:36px;padding:0;background:transparent;border-radius:0}
+  .site-header .brand-bengali{font-size:clamp(19px,5.3vw,27px);font-weight:800;line-height:1.1;gap:3px}
+  .site-header .brand-bengali span:first-child{color:#176331}
+  .site-header .brand-bengali span:last-child{color:#c9242f}
+  .site-header .header-actions{grid-area:actions;justify-content:flex-end;gap:2px}
+  .site-header .mobile-search-toggle{display:grid;place-items:center;grid-area:auto}
+  .site-header #accountOpen,.site-header .mobile-search-toggle{color:#174d32}
+  .site-header .header-search-slot,.mobile-search-open .site-header .header-search-slot{
+    display:none;position:absolute;top:100%;left:0;right:0;width:100%;
+    padding:8px 12px;background:#fffefa;height:auto;z-index:2;
+    box-shadow:0 5px 10px #174d321a;
+  }
+  .mobile-search-open .site-header .header-search-slot{display:flex}
+  .site-header .header-search-slot .search-box{height:42px;min-height:42px}
+  .mobile-market-nav{position:sticky;top:60px;z-index:50;background:#fffefa;box-shadow:0 3px 8px #174d3210}
+  #market,#products,#preorder,#medicineTools,#marketFeatureSlider,#medicineName{scroll-margin-top:145px}
+}
