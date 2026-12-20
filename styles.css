@@ -871,3 +871,20 @@ body[data-market-page="browse"] .category-row{display:none!important}
   .restaurant-night-notice .night-copy span{font-size:12px;line-height:1.45}
   .floating-back{left:10px;min-height:38px;padding:7px 12px}
 }
+
+/* Keep the notice and return control full width inside a restaurant menu. */
+#products:has(.restaurant-menu-return){display:block}
+.restaurant-menu-return,.restaurant-menu-return + .restaurant-night-notice{width:100%;min-width:0;box-sizing:border-box}
+.restaurant-menu-return{display:flex;flex-wrap:wrap;align-items:center}
+.restaurant-menu-return + .restaurant-night-notice .night-copy{min-width:0}
+@media(max-width:700px){
+  #products:has(.restaurant-menu-return){display:block}
+  .restaurant-menu-return + .restaurant-night-notice{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+  .restaurant-menu-return + .restaurant-night-notice .night-copy{flex:1 1 160px}
+  .restaurant-menu-return + .restaurant-night-notice .night-countdown{flex:none}
+}
+
+/* Dialogs must sit above sticky navigation on touch screens. */
+#overlay{z-index:1100}
+.drawer,.modal{z-index:1101}
+body.locked .mobile-market-nav{pointer-events:none}
