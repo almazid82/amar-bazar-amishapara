@@ -193,8 +193,8 @@ const menus = [
       ['Special Roti', 40, 'Afternoon Snacks', 'per piece', 'dhan-special-naan-roti-v1.jpg', false, 'afternoon'],
       ['Roti (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-roti-v2.jpg', false, 'afternoon'],
       ['Paratha (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-paratha-afternoon-v1.jpg', false, 'afternoon'],
-      ['Puri', 10, 'Breakfast', 'per piece', 'dhan-puri-v1.jpg', false, 'morning'],
-      ['One Egg Moghlai Paratha', 50, 'Breakfast', 'per piece', 'dhan-one-egg-moghlai-v1.jpg', false, 'morning']
+      ['Puri', 10, 'Afternoon Snacks', 'per piece', 'dhan-puri-v1.jpg', false, 'afternoon'],
+      ['One Egg Moghlai Paratha', 50, 'Afternoon Snacks', 'per piece', 'dhan-one-egg-moghlai-v1.jpg', false, 'afternoon']
     ]
   },
   {
