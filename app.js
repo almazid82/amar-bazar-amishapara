@@ -89,7 +89,7 @@ const groceryStorySlides=[
 ];
 function marketStorySlides(){
   return[
-    {storyCategory:'new-year',titleBn:'শুভ নববর্ষ ২০২৭',titleEn:'Happy New Year 2027',descriptionBn:'আমার বাজারের পক্ষ থেকে সবাইকে নতুন বছরের আন্তরিক শুভেচ্ছা। নতুন বছর হোক আনন্দ, সুস্বাস্থ্য আর সমৃদ্ধির।',descriptionEn:'Warm New Year wishes from Amar Bazar. May the year bring joy, health and prosperity to every home.',captionBn:'আমার বাজারের শুভেচ্ছা',captionEn:'Greetings from Amar Bazar',image:'assets/market/new-year-2027.jpg',action:'home'},
+    {storyCategory:'new-year',titleBn:'শুভ নববর্ষ ২০২৭',titleEn:'Happy New Year 2027',descriptionBn:'আমার বাজারের পক্ষ থেকে সবাইকে নতুন বছরের আন্তরিক শুভেচ্ছা।',descriptionEn:'Warm New Year wishes to everyone from Amar Bazar.',captionBn:'আমার বাজারের শুভেচ্ছা',captionEn:'Greetings from Amar Bazar',image:'assets/market/new-year-team-family-2027.jpg',action:'home'},
     {storyCategory:'restaurants',titleBn:'রেস্টুরেন্টের খাবার পৌঁছে যায় আপনার ঘরে',titleEn:'Restaurant meals delivered to your home',descriptionBn:'পছন্দের খাবার, রেস্টুরেন্ট থেকে সরাসরি আপনার দরজায়।',descriptionEn:'Your favourite restaurant meal, delivered right to your door.',captionBn:'আমার বাজার রেস্টুরেন্ট ডেলিভারি',captionEn:'Amar Bazar restaurant delivery',image:'assets/market/restaurant-delivery-story.png',action:'restaurants'},
     ...groceryStorySlides,
     medicineSlides[3],
