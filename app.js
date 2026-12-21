@@ -89,16 +89,19 @@ const groceryStorySlides=[
 ];
 function marketStorySlides(){
   return[
-    restaurantStorySlides()[2],
+    {storyCategory:'restaurants',titleBn:'রেস্টুরেন্টের খাবার পৌঁছে যায় আপনার ঘরে',titleEn:'Restaurant meals delivered to your home',descriptionBn:'পছন্দের খাবার, রেস্টুরেন্ট থেকে সরাসরি আপনার দরজায়।',descriptionEn:'Your favourite restaurant meal, delivered right to your door.',captionBn:'আমার বাজার রেস্টুরেন্ট ডেলিভারি',captionEn:'Amar Bazar restaurant delivery',image:'assets/market/restaurant-delivery-story.png',action:'restaurants'},
     ...groceryStorySlides,
     medicineSlides[3],
     ...preorderSlides
   ];
 }
-function restaurantStorySlides(){return[
-  {storyCategory:'restaurants',titleBn:'রেস্টুরেন্টে যত্নে তৈরি আপনার পছন্দের খাবার',titleEn:'Your favourite meal, freshly prepared at a restaurant',descriptionBn:'রান্নাঘর থেকে যত্ন করে সাজানো খাবার—পছন্দের রেস্টুরেন্টের স্বাদ ঘরে বসেই।',descriptionEn:'Carefully prepared and plated in the restaurant kitchen, ready to enjoy at home.',captionBn:'রেস্টুরেন্টে খাবার তৈরি',captionEn:'Restaurant meal preparation',image:'assets/market/restaurant-story-prep-v1.jpg',action:'restaurants'},
-  {storyCategory:'restaurants',titleBn:'রেস্টুরেন্ট থেকে খাবার সংগ্রহ করে সবুজ রাইডার',titleEn:'Our green rider picks up your restaurant order',descriptionBn:'আপনার অর্ডার প্রস্তুত হলে সবুজ পোশাকের রাইডার রেস্টুরেন্ট থেকে তা সংগ্রহ করেন।',descriptionEn:'When your order is ready, our green-uniform rider collects it from the restaurant.',captionBn:'রেস্টুরেন্ট থেকে সংগ্রহ',captionEn:'Restaurant pickup',image:'assets/market/restaurant-story-pickup-v1.jpg',action:'restaurants'},
-  {storyCategory:'restaurants',titleBn:'রেস্টুরেন্টের খাবার পৌঁছে যায় আপনার ঘরে',titleEn:'Restaurant meals delivered to your home',descriptionBn:'পছন্দের খাবার, রেস্টুরেন্ট থেকে সরাসরি আপনার দরজায়।',descriptionEn:'Your favourite restaurant meal, delivered right to your door.',captionBn:'আমার বাজার রেস্টুরেন্ট ডেলিভারি',captionEn:'Amar Bazar restaurant delivery',image:'assets/market/restaurant-delivery-story.png',action:'restaurants'}
+function restaurantStorySlides(){return [
+  {"storyCategory":"restaurants","titleBn":"বাচ্চাদের পছন্দের পিৎজা","titleEn":"Pizza for the family","descriptionBn":"বাচ্চারা অভিভাবকের সঙ্গে পিৎজা বেছে অর্ডার করে। রেস্টুরেন্টে তৈরি হলে সবুজ রাইডার ঘরে পৌঁছে দেন।","descriptionEn":"Children choose pizza with a parent. The restaurant prepares it and our green-uniform rider delivers it home.","captionBn":"পিৎজা","captionEn":"Pizza","image":"assets/market/restaurant-story-pizza-v2.jpg","action":"restaurants"},
+  {"storyCategory":"restaurants","titleBn":"মচমচে ফ্রাইড চিকেন","titleEn":"Crispy fried chicken","descriptionBn":"ফ্রাইড চিকেন অর্ডার দিন। রেস্টুরেন্ট যত্নে প্যাক করে, রাইডার তা পরিবারের কাছে পৌঁছে দেন।","descriptionEn":"Order crispy fried chicken. The restaurant packs it and our rider brings it to the family.","captionBn":"ফ্রাইড চিকেন","captionEn":"Fried chicken","image":"assets/market/restaurant-story-fried-chicken-v2.jpg","action":"restaurants"},
+  {"storyCategory":"restaurants","titleBn":"বিশেষ দিনের কাচ্চি","titleEn":"Kacchi for special days","descriptionBn":"কাচ্চির অর্ডার রেস্টুরেন্ট প্রস্তুত করে। রাইডার সংগ্রহ করে আপনার বাড়িতে পৌঁছে দেন।","descriptionEn":"The restaurant prepares your kacchi order. Our rider collects it and delivers it to your home.","captionBn":"কাচ্চি","captionEn":"Kacchi","image":"assets/market/restaurant-story-kacchi-v2.jpg","action":"restaurants"},
+  {"storyCategory":"restaurants","titleBn":"পরিবারের জন্য ফুচকা","titleEn":"Fuchka to share","descriptionBn":"ফুচকা ও তেঁতুলের পানি আলাদা প্যাক করে রেস্টুরেন্ট। রাইডার তা আপনার ঠিকানায় পৌঁছে দেন।","descriptionEn":"The shop packs fuchka and tamarind water separately. Our rider brings them to your door.","captionBn":"ফুচকা","captionEn":"Fuchka","image":"assets/market/restaurant-story-fuchka-v2.jpg","action":"restaurants"},
+  {"storyCategory":"restaurants","titleBn":"কেক ও বেকারির আনন্দ","titleEn":"Cakes and bakery treats","descriptionBn":"বিশেষ দিনের কেক বা বেকারি খাবার বেছে নিন। বেকারি থেকে রাইডার সংগ্রহ করে সাবধানে পৌঁছে দেন।","descriptionEn":"Choose a cake or bakery treat for a special day. Our rider collects the carefully packed order.","captionBn":"বেকারি","captionEn":"Bakery","image":"assets/market/restaurant-story-bakery-v2.jpg","action":"restaurants"},
+  {"storyCategory":"restaurants","titleBn":"ধোঁয়া ওঠা কাবাবের স্বাদ","titleEn":"Freshly grilled kebab","descriptionBn":"কাবাব অর্ডার দিলে রেস্টুরেন্ট গ্রিল করে প্যাক করে। সবুজ রাইডার তা আপনার ঘরে পৌঁছে দেন।","descriptionEn":"The restaurant grills and packs your kebab. Our green-uniform rider delivers it to your door.","captionBn":"কাবাব","captionEn":"Kebab","image":"assets/market/restaurant-story-kebab-v2.jpg","action":"restaurants"}
 ]}
 function productCampaignCopy(product){
   const details=`${product.name} ${product.menuCategory||''} ${product.shop}`.toLowerCase();
@@ -335,7 +338,7 @@ function productMatchesCategory(product,category){
 function marketCarouselSlides(){
   if(marketCarouselOverride==='preorder'||state.category==='preorder')return preorderSlides;
   if(state.category==='medicines')return medicineSlides;
-  if(state.category==='restaurants'){const slides=restaurantStorySlides();return [slides[1],slides[2],slides[0]];}
+  if(state.category==='restaurants')return restaurantStorySlides();
   if(state.category==='groceries')return groceryStorySlides;
   if(state.category==='all')return marketStorySlides();
   if(state.category==='food')return featuredRestaurantSlides();
