@@ -523,7 +523,7 @@ function renderProducts(){
   const menus=shops.map(shop=>{
     const allShopItems=list.filter(p=>p.shop===shop);const isDhanshiri=shop===DHANSHIRI_SHOP;const isRoyal=shop===ROYAL_SHOP;const isMedicine=shop===medicineShop;const items=orderedRestaurantMenu(allShopItems,shop);const expanded=state.expandedShops.has(shop)||q.length>0||state.category==='drinks'||state.category==='rice'||state.category==='daily'||(state.category==='groceries'&&shop==='Amar Bazar Grocery')||(state.category==='medicines'&&isMedicine);
     const featured=items.filter(p=>p.featured).sort((a,b)=>(a.featuredRank??0)-(b.featuredRank??0));
-    const shown=expanded?items:(featured.length?featured:items).slice(0,3);
+    const shown=expanded?items:(items.some(p=>p.restaurant)?restaurantPreviewItems(items,shop):(featured.length?featured:items).slice(0,3));
     const isGrocery=shop==='Amar Bazar Grocery';
     const cats=[...new Set(shown.map(p=>p.menuCategory||'Menu'))];
     const sections=expanded?`${isGrocery&&featured.length?`<section class="menu-category"><h4>${t('Top Selling')}</h4><div class="product-grid featured-products">${featured.map(card).join('')}</div></section>`:''}${cats.map(cat=>`<section class="menu-category"><h4>${escapeHTML(t(cat))}</h4><div class="product-grid">${shown.filter(p=>(p.menuCategory||'Menu')===cat&&(!isGrocery||!p.featured)).map(card).join('')}</div></section>`).join('')}`:`<div class="product-grid featured-products">${shown.map(card).join('')}</div>`;
