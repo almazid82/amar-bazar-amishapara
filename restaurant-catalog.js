@@ -152,9 +152,9 @@ const menus = [
       ['Chicken Grill', 130, 'Evening Menu', 'per serving', 'assets/products/photos/restaurants/dhan-chicken-grill-quarter-v1.jpg', true, 'evening'],
       ['Chicken Chap', 130, 'Evening Menu', 'per serving', 'assets/products/photos/restaurants/dhan-chicken-chap-quarter-v2.jpg', false, 'evening'],
       ['Paratha', 10, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-paratha-afternoon-v1.jpg', false, 'evening'],
-      ['Roti', 15, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-naan-roti-afternoon-v1.jpg', false, 'evening'],
-      ['Naan', 30, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-special-naan-roti-v1.jpg', false, 'evening'],
-      ['Butter Naan', 40, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-naan-roti-afternoon-v1.jpg', false, 'evening']
+      ['Roti', 15, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-roti-v2.jpg', false, 'evening'],
+      ['Naan', 30, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-plain-naan-v2.jpg', false, 'evening'],
+      ['Butter Naan', 40, 'Evening Menu', 'per piece', 'assets/products/photos/restaurants/dhan-butter-naan-v2.jpg', false, 'evening']
     ]
   },
   {
@@ -176,7 +176,7 @@ const menus = [
       ['Singara', 10, 'Breakfast', 'per piece', 'dhan-singara-v1.jpg', false, 'morning'],
       ['Samosa', 10, 'Breakfast', 'per piece', 'dhan-samosa-v1.jpg', false, 'morning'],
       ['Paratha (Breakfast)', 10, 'Breakfast', 'per piece', 'dhan-paratha-breakfast-v1.jpg', false, 'morning'],
-      ['Roti (Breakfast)', 10, 'Breakfast', 'per piece', 'dhan-naan-roti-breakfast-v1.jpg', false, 'morning'],
+      ['Roti (Breakfast)', 10, 'Breakfast', 'per piece', 'dhan-roti-v2.jpg', false, 'morning'],
       ['Tea', 15, 'Breakfast', 'per cup', 'dhan-tea-v1.jpg', false, 'morning'],
       ['Bhaji', 15, 'Breakfast', 'per serving', 'dhan-bhaji-v1.jpg', false, 'morning'],
       ['Egg', 25, 'Breakfast', 'per piece', 'dhan-egg-v1.jpg', false, 'morning'],
@@ -191,8 +191,10 @@ const menus = [
       ['Beef Halim (Half Kg)', 180, 'Afternoon Snacks', 'per half kg', 'dhan-beef-halim-half-v1.jpg', false, 'afternoon'],
       ['Beef Halim (1 Kg)', 360, 'Afternoon Snacks', 'per kg', 'dhan-beef-halim-full-v1.jpg', false, 'afternoon'],
       ['Special Roti', 40, 'Afternoon Snacks', 'per piece', 'dhan-special-naan-roti-v1.jpg', false, 'afternoon'],
-      ['Roti (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-naan-roti-afternoon-v1.jpg', false, 'afternoon'],
-      ['Paratha (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-paratha-afternoon-v1.jpg', false, 'afternoon']
+      ['Roti (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-roti-v2.jpg', false, 'afternoon'],
+      ['Paratha (Afternoon)', 10, 'Afternoon Snacks', 'per piece', 'dhan-paratha-afternoon-v1.jpg', false, 'afternoon'],
+      ['Puri', 10, 'Breakfast', 'per piece', 'dhan-puri-v1.jpg', false, 'morning'],
+      ['One Egg Moghlai Paratha', 50, 'Breakfast', 'per piece', 'dhan-one-egg-moghlai-v1.jpg', false, 'morning']
     ]
   },
   {
@@ -233,6 +235,11 @@ const menus = [
 ];
 
 const sweetNameBn = {
+  "Puri": "পুরি",
+  "One Egg Moghlai Paratha": "এক ডিমের মোগলাই পরোটা",
+  "Naan": "নান",
+  "Butter Naan": "বাটার নান",
+  "Roti": "রুটি",
   "Leg Piece": "লেগ পিস",
   "Fried Chicken (Thigh/Rib/Breast)": "ফ্রাইড চিকেন (থাই/রিব/ব্রেস্ট)",
   "Chicken Strips (4 pcs)": "চিকেন স্ট্রিপস (৪ পিস)",

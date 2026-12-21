@@ -2,7 +2,7 @@ import * as backend from './web-backend.js';
 import { webConfig } from './web-config.js';
 import { getDhakaClock, isRestaurantOrderingOpen, isRestaurantPreorderWindow, secondsUntilRestaurantDaytime, formatRestaurantCountdown } from './restaurant-availability.js?v=overnight-preorder-v3';
 import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl, createTemporaryOrderReference } from './whatsapp-order.js?v=delivery-single-v2';
-import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=hungry-hunt-photos-v8';
+import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=dhanshiri-breads-v9';
 import { ayojonMenuProducts, ayojonPartner } from './ayojon-catalog.js?v=food-images-20261218-v13';
 import { halfTimeMenu, halfTimePartner } from './halftime-catalog.js?v=food-images-20261218-v14';
 import { foodsHubMenu, foodsHubPartner } from './foods-hub-catalog.js?v=food-images-20261218-v13';
