@@ -1007,3 +1007,9 @@ body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
 .restaurant-name-badge{position:relative;display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:1px solid #d9e5d5;border-radius:50%;overflow:hidden;background:#e3efdf;color:#235439;font-size:10px;font-weight:800;line-height:1}
 .restaurant-name-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 @media(max-width:640px){.restaurant-food-card .restaurant-name-line{gap:5px}.restaurant-name-badge{flex-basis:24px;width:24px;height:24px;font-size:9px}}
+
+.restaurant-mini-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 9px 10px}
+.restaurant-mini-preview{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:4px;min-width:0}
+.restaurant-mini-preview img,.restaurant-mini-preview .product-sprite{width:30px;height:30px;object-fit:cover;border-radius:6px}
+.restaurant-mini-preview small{font-size:10px;line-height:1.2;color:#54695b;overflow-wrap:anywhere}
+@media(max-width:420px){.restaurant-mini-preview{grid-template-columns:1fr;gap:2px}.restaurant-mini-preview img,.restaurant-mini-preview .product-sprite{width:100%;height:42px}.restaurant-mini-preview small{font-size:9px}}
