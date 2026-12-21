@@ -507,12 +507,9 @@ function renderProducts(){
       const featured=preferred||items.filter(isProductAvailableNow).filter(p=>p.featured).sort((a,b)=>(a.featuredRank??999)-(b.featuredRank??999))[0]||items[0];
       const partner=restaurantPartners[shop],name=language()==='bn'?(partner?.nameBn||t(shop)):shop;
       const artwork=productPhotoMarkup(featured,translatedProductName(featured));
-      const showThree=['Live Pizza','Ayojon Sweets','Bornali Mishti Bipani','Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery'].includes(shop);
-      const previews=showThree?items.filter(p=>p.id!==featured.id).slice(0,2):[];
-      const previewMarkup=previews.length?'<span class="restaurant-mini-previews">'+previews.map(p=>'<span class="restaurant-mini-preview">'+productPhotoMarkup(p,translatedProductName(p))+'<small>'+escapeHTML(translatedProductName(p))+'</small></span>').join('')+'</span>':'';
       const initials=shop.split(/\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join('').toUpperCase();
       const badge='<span class="restaurant-name-badge" aria-hidden="true"><span>'+escapeHTML(initials)+'</span>'+(partner?.logo?'<img src="'+escapeHTML(partner.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>';
-      return '<button type="button" class="restaurant-directory-card restaurant-food-card" data-restaurant-select="'+escapeHTML(shop)+'"><span class="restaurant-food-cover">'+artwork+'</span><span class="restaurant-directory-info"><b class="restaurant-name-line">'+badge+'<span>'+escapeHTML(name)+'</span></b><small>'+escapeHTML(translatedProductName(featured))+'</small></span>'+previewMarkup+'</button>'
+      return '<button type="button" class="restaurant-directory-card restaurant-food-card" data-restaurant-select="'+escapeHTML(shop)+'"><span class="restaurant-food-cover">'+artwork+'</span><span class="restaurant-directory-info"><b class="restaurant-name-line">'+badge+'<span>'+escapeHTML(name)+'</span></b><small>'+escapeHTML(translatedProductName(featured))+'</small></span></button>'
     }).join('');
     const heading=language()==='bn'?'রেস্টুরেন্টসমূহ':'Restaurants';
     return '<div class="restaurant-directory"><div class="restaurant-directory-heading"><button type="button" class="directory-back" data-market-home aria-label="'+escapeHTML(t('Back'))+'">←</button><h3>'+heading+'</h3></div>'+overnightRestaurantNotice()+'<div class="restaurant-directory-grid">'+cards+'</div></div>'
