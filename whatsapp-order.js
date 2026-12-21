@@ -45,12 +45,7 @@ export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryAr
   return compact?`${title} — ${price.trim()}`:`${title}\n${price}`;
  });
  const fee=Number(deliveryCharge),hasDeliveryCharge=deliveryCharge!==null&&deliveryCharge!==undefined&&Number.isFinite(fee)&&fee>=0,areaFeeAmount=Number(areaDeliveryCharge),sourceFeeAmount=Number(sourceDeliveryCharge),groceryFeeAmount=Number(groceryDeliveryCharge);
- const feeLines=hasDeliveryCharge?[
-  `${text.delivery}: ${money(fee,lang)}`,
-  areaDeliveryCharge!==null&&areaDeliveryCharge!==undefined&&Number.isFinite(areaFeeAmount)&&areaFeeAmount>=0?`  ${text.areaCharge}: ${money(areaFeeAmount,lang)}`:'',
-  Number.isFinite(sourceFeeAmount)&&sourceFeeAmount>0?`  ${text.sourceCharge}: ${money(sourceFeeAmount,lang)}`:'',
-  Number.isFinite(groceryFeeAmount)&&groceryFeeAmount>0?`  ${text.groceryWeightCharge}: ${money(groceryFeeAmount,lang)}`:''
- ].filter(Boolean):[`${text.delivery}: ${text.toConfirm}`];
+ const feeLines=[`${text.delivery}: ${hasDeliveryCharge?money(fee,lang):text.toConfirm}`];
  const summary=hasUnpriced?(priced.length?`${text.knownSubtotal}: ${money(knownSubtotal,lang)}`:`${text.knownSubtotal}: ${text.totalUnknown}`):`${text.subtotal}: ${money(knownSubtotal,lang)}`;
  const totalLine=hasDeliveryCharge?(hasUnpriced?`${text.knownTotal}: ${money(knownSubtotal+fee,lang)}\n${text.finalTotalPending}`:`${text.grandTotal}: ${money(knownSubtotal+fee,lang)}`):`${text.grandTotal}: ${text.totalUnknown}`;
  return [text.title,`🆔 ${orderReference}`,`${text.customer}\n${customerLines.join('\n')}`,`━━━━━━━━━━━━━━\n\n${text.details}\n\n${items.join(compact?'\n':'\n\n')}`,`━━━━━━━━━━━━━━\n\n${summary}\n${feeLines.join('\n')}\n${totalLine}`,text.thankYou].join('\n\n');
