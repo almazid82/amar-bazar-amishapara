@@ -81,7 +81,11 @@ const preorderSlides=[
   {"titleBn":"বিশেষ কিছু চাই? আগেই জানান","titleEn":"Something special in mind?","descriptionBn":"দূর থেকে পরিবারের জন্য বিশেষ উপহারের অনুরোধ দিন। আমার বাজার সংগ্রহ করে পৌঁছে দেওয়ার ব্যবস্থা করবে।","descriptionEn":"Request a special gift for family from afar. Amar Bazar will help arrange collection and delivery.","captionBn":"বিশেষ উপহার","captionEn":"Special gifts","image":"assets/market/preorder-story-special-v1.jpg","action":"preorder"}
 ];
 const groceryStorySlides=[
-  {storyCategory:'groceries',titleBn:'দোকান থেকে বাজার পৌঁছে যায় আপনার ঘরে',titleEn:'Your grocery order, from local shop to home',descriptionBn:'স্থানীয় দোকান থেকে পণ্য সংগ্রহ করে সবুজ পোশাকের রাইডার আপনার ঠিকানায় পৌঁছে দেন।',descriptionEn:'A green-uniform rider collects your order from a local shop and brings it to your address.',captionBn:'আমার বাজার গ্রোসারি ডেলিভারি',captionEn:'Amar Bazar grocery delivery',image:'assets/market/grocery-delivery-story.png',action:'groceries'}
+  {"storyCategory":"groceries","titleBn":"রান্নার মাঝেই গ্যাস শেষ?","titleEn":"Gas finished while cooking?","descriptionBn":"গ্যাস শেষ হলে সিলিন্ডার অর্ডার দিন। আমাদের রাইডার দোকান থেকে সংগ্রহ করে আপনার ঠিকানায় পৌঁছে দেবেন।","descriptionEn":"Order a replacement cylinder. Our rider collects it from the shop and brings it to your address.","captionBn":"গ্যাস সিলিন্ডার","captionEn":"Gas cylinder","image":"assets/market/grocery-story-cylinder-v2.jpg","action":"groceries"},
+  {"storyCategory":"groceries","titleBn":"চালের বস্তা দরকার?","titleEn":"Need a sack of rice?","descriptionBn":"চাল ফুরিয়ে গেলে পছন্দের বস্তা বেছে নিন। দোকানে প্যাক করা চাল রাইডার সংগ্রহ করে পৌঁছে দেন।","descriptionEn":"Choose a sack when your rice runs low. Our rider collects it from the shop and delivers it.","captionBn":"চালের বস্তা","captionEn":"Rice sack","image":"assets/market/grocery-story-rice-v2.jpg","action":"groceries"},
+  {"storyCategory":"groceries","titleBn":"রান্নার জন্য মুরগি চাই?","titleEn":"Need chicken for cooking?","descriptionBn":"মুরগি অর্ডার করুন। দোকান থেকে সিল করা প্যাকেট সংগ্রহ করে রাইডার আপনার ঘরে পৌঁছে দেন।","descriptionEn":"Order chicken for your meal. The rider collects the sealed package and brings it to your door.","captionBn":"মুরগি","captionEn":"Chicken","image":"assets/market/grocery-story-chicken-v2.jpg","action":"groceries"},
+  {"storyCategory":"groceries","titleBn":"তাজা মাছের বাজার ঘরে","titleEn":"Fresh fish to your door","descriptionBn":"মাছ বেছে অর্ডার দিন। মাছের দোকান থেকে প্যাকেট সংগ্রহ করে রাইডার আপনার ঠিকানায় পৌঁছে দেন।","descriptionEn":"Choose your fish. Our rider collects the packed fish from the market and delivers it to your address.","captionBn":"মাছ","captionEn":"Fish","image":"assets/market/grocery-story-fish-v2.jpg","action":"groceries"},
+  {"storyCategory":"groceries","titleBn":"হঠাৎ সবজি ফুরিয়ে গেছে?","titleEn":"Run out of vegetables?","descriptionBn":"রান্নার সবজি শেষ হলে অর্ডার দিন। স্থানীয় দোকান থেকে তাজা সবজি সংগ্রহ করে রাইডার পৌঁছে দেন।","descriptionEn":"If you run out of vegetables, order from the local shop. Our rider collects the fresh produce and delivers it.","captionBn":"তাজা সবজি","captionEn":"Fresh vegetables","image":"assets/market/grocery-story-vegetables-v2.jpg","action":"groceries"}
 ];
 function marketStorySlides(){
   return[
@@ -332,7 +336,7 @@ function marketCarouselSlides(){
   if(marketCarouselOverride==='preorder'||state.category==='preorder')return preorderSlides;
   if(state.category==='medicines')return medicineSlides;
   if(state.category==='restaurants'){const slides=restaurantStorySlides();return [slides[1],slides[2],slides[0]];}
-  if(state.category==='groceries')return featuredGrocerySlides();
+  if(state.category==='groceries')return groceryStorySlides;
   if(state.category==='all')return marketStorySlides();
   if(state.category==='food')return featuredRestaurantSlides();
   if(state.category==='snacks')return featuredSnackSlides();

@@ -981,3 +981,16 @@ body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
   .restaurant-group .restaurant-heading-copy .restaurant-logo{width:48px;height:48px}
   .restaurant-group .shop-group-heading h3{overflow-wrap:anywhere}
 }
+
+/* Show the complete grocery story on narrow screens. */
+@media(max-width:700px){
+ body[data-market-view="groceries"] #marketFeatureSlider{width:100%;min-width:0;margin:0 0 12px}
+ body[data-market-view="groceries"] .market-carousel-shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;width:100%;height:auto;min-height:0;gap:0;border-radius:15px;overflow:hidden}
+ body[data-market-view="groceries"] .market-carousel-media{grid-column:1;grid-row:1;position:relative;display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:3/2;overflow:hidden;background:#e6efe1}
+ body[data-market-view="groceries"] .market-carousel-media img{display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:contain;object-position:center;transform:none}
+ body[data-market-view="groceries"] .market-carousel-copy{grid-column:1;grid-row:2;min-width:0;padding:12px 14px}
+ body[data-market-view="groceries"] .market-carousel-copy h3{font-size:18px;line-height:1.3;margin:3px 0}
+ body[data-market-view="groceries"] .market-carousel-copy p{font-size:13px;line-height:1.45;margin:3px 0}
+ body[data-market-view="groceries"] .market-carousel-controls{margin-top:8px}
+ body[data-market-view="groceries"] .market-carousel-caption{right:8px;bottom:8px}
+}
