@@ -8,6 +8,23 @@ function clean(value) { const result=String(value ?? '').trim().replace(/\s+/g,'
 function money(value, locale) { const amount=Number(value); return Number.isFinite(amount) ? `৳${(locale==='bn'?BN_NUMBERS:BDT).format(amount)}` : ''; }
 function quantity(value, locale) { const amount=Number(value); return Number.isFinite(amount) ? (locale==='bn'?BN_NUMBERS:BDT).format(amount) : ''; }
 function localized(value, valueBn, lang) { return clean(lang==='bn' ? valueBn || value : value || valueBn); }
+// A menu's unit describes one serving. The cart quantity counts ordered servings.
+function comparisonKey(value) {
+ return clean(value).toLowerCase().replace(/[″"”]/g,' inch').replace(/\b(pieces?|pcs?)\b/g,'pc').replace(/[^\p{L}\p{N}]+/gu,'');
+}
+function productTitle(name, variant) {
+ if(!variant) return name;
+ const key=comparisonKey(variant), existing=[...name.matchAll(/\(([^)]+)\)/g)].map(match=>comparisonKey(match[1]));
+ if(existing.includes(key)||comparisonKey(name).endsWith(key)) return name;
+ return `${name} (${variant})`;
+}
+function quantityUnit(unit, lang) {
+ // Only measured quantities need a unit after the cart quantity.
+ const value=clean(unit);
+ if(/^(?:per\s+|প্রতি\s+)?(?:kg|kilograms?|কেজি|g|grams?|গ্রাম|lit(?:er|re)s?|l|লিটার|ml|মিলি(?:লিটার)?)$/i.test(value))
+  return value.replace(/^(?:per\s+|প্রতি\s+)/i,'');
+ return '';
+}
 function normalizeBangladeshMobile(raw) {
  const compact=clean(raw).replace(/[\s()-]/g,'');
  if (/^\+?8801[3-9]\d{8}$/.test(compact)) return compact.replace(/^\+/,'');
@@ -27,28 +44,43 @@ export function buildWhatsAppOrderMessage({ customer, cart, products, deliveryAr
  const lines=cart.map(row=>{
   const qty=Number(row?.qty); if(!Number.isFinite(qty)||qty<=0) throw new Error('INVALID_QUANTITY');
   const product=products.find(item=>String(item.id)===String(row.id)); if(!product) throw new Error('PRODUCT_UNAVAILABLE');
-  const variant=product.variants?.find(option=>option.label===row.variantSize||option.labelBn===row.variantSize);
-  const rawPrice=variant?.price??product.price, unitPrice=product.customPrice?null:Number(rawPrice);
+  const selectedVariant=clean(row.variantSize);
+  const variant=selectedVariant?product.variants?.find(option=>clean(option.label)===selectedVariant||clean(option.labelBn)===selectedVariant):null;
+  if(selectedVariant&&product.variants?.length&&!variant) throw new Error('PRODUCT_UNAVAILABLE');
+  const rawPrice=variant?.price??product.price, unitPrice=product.customPrice?null:clean(rawPrice)?Number(rawPrice):NaN;
   if(unitPrice!==null&&(!Number.isFinite(unitPrice)||unitPrice<0)) throw new Error('PRODUCT_UNAVAILABLE');
   const productName=localized(product.name,product.nameBn,lang); if(!productName) throw new Error('PRODUCT_UNAVAILABLE');
   const variantName=localized(variant?.label,variant?.labelBn,lang); const unitLabel=product.customPrice?localized(variant?.quantityUnit||(variant?.brand?product.unit:variant?.label||product.unit),variant?.quantityUnitBn||(variant?.brand?product.unitBn:variant?.labelBn||product.unitBn),lang):localized(variant?.unit||product.unit,variant?.unitBn||product.unitBn,lang);
   const lineTotal=unitPrice===null?null:unitPrice*qty; if(lineTotal!==null&&!Number.isFinite(lineTotal)) throw new Error('PRODUCT_UNAVAILABLE');
-  return {qty,unitPrice,productName,variantName,unitLabel,shop:localized(product.shop,product.shopBn,lang),medicineType:localized(product.medicineType,product.medicineTypeBn,lang),customerNote:clean(product.customerNote),preOrderOnly:Boolean(product.preOrderOnly),lineTotal};
+  return {qty,unitPrice,productName,variantName,unitLabel,restaurant:Boolean(product.restaurant),shop:localized(product.shop,product.shopBn,lang),medicineType:localized(product.medicineType,product.medicineTypeBn,lang),customerNote:clean(product.customerNote),preOrderOnly:Boolean(product.preOrderOnly),lineTotal};
  });
  const priced=lines.filter(line=>line.lineTotal!==null), knownSubtotal=priced.reduce((sum,line)=>sum+line.lineTotal,0), hasUnpriced=priced.length!==lines.length;
  if(!Number.isFinite(knownSubtotal)) throw new Error('PRODUCT_UNAVAILABLE');
  const customerLines=[`${text.name}: ${name}`,`${text.phone}: +${normalizedPhone}`,address?`${text.address}: ${address}`:'',clean(deliveryArea?.name)?`${text.area}: ${localized(deliveryArea.name,deliveryArea.nameBn,lang)}${localized(deliveryArea.unionName,deliveryArea.unionNameBn,lang)?` · ${localized(deliveryArea.unionName,deliveryArea.unionNameBn,lang)}`:''}`:'',instructions?`${text.instructions}: ${instructions}`:''].filter(Boolean);
- const items=lines.map(line=>{
-  const parts=[`${line.productName}${line.variantName?` (${line.variantName})`:''} × ${quantity(line.qty,lang)}${line.unitLabel?` ${line.unitLabel}`:''}`,line.shop,line.medicineType,line.customerNote].filter(Boolean);
-  const title=`• ${line.preOrderOnly?`${text.preOrder} · `:''}${parts[0]}${parts.slice(1).map(part=>` · ${part}`).join('')}`;
-  const price=line.unitPrice===null?`  ${text.itemPriceUnknown}`:`  ${money(line.unitPrice,lang)} × ${quantity(line.qty,lang)} = ${money(line.lineTotal,lang)}`;
-  return compact?`${title} — ${price.trim()}`:`${title}\n${price}`;
+ const groups=new Map();
+ for(const line of lines) {
+  const key=line.shop||'';
+  if(!groups.has(key)) groups.set(key,[]);
+  groups.get(key).push(line);
+ }
+ const sections=[...groups].map(([shop,group])=>{
+  const items=group.map(line=>{
+   const measured=line.restaurant?'':quantityUnit(line.unitLabel,lang);
+   const title=`• ${line.preOrderOnly?`${text.preOrder} · `:''}${productTitle(line.productName,line.variantName)} × ${quantity(line.qty,lang)}${measured?` ${measured}`:''}`;
+   const price=line.unitPrice===null?text.itemPriceUnknown:line.qty===1?money(line.unitPrice,lang):`${money(line.unitPrice,lang)} × ${quantity(line.qty,lang)} = ${money(line.lineTotal,lang)}`;
+   const extra=[line.medicineType,line.customerNote].filter(Boolean);
+   return `${title} — ${price}${extra.length?` · ${extra.join(' · ')}`:''}`;
+  });
+  const heading=shop?`${lang==='bn'?'রেস্টুরেন্ট':'Restaurant'}: ${shop}`:'';
+  const isRestaurant=group.some(line=>line.restaurant);
+  const label=shop?(isRestaurant?heading:shop):'';
+  return [label,items.join('\n')].filter(Boolean).join('\n\n');
  });
- const fee=Number(deliveryCharge),hasDeliveryCharge=deliveryCharge!==null&&deliveryCharge!==undefined&&Number.isFinite(fee)&&fee>=0,areaFeeAmount=Number(areaDeliveryCharge),sourceFeeAmount=Number(sourceDeliveryCharge),groceryFeeAmount=Number(groceryDeliveryCharge);
+ const fee=Number(deliveryCharge),hasDeliveryCharge=deliveryCharge!==null&&deliveryCharge!==undefined&&Number.isFinite(fee)&&fee>=0;
  const feeLines=[`${text.delivery}: ${hasDeliveryCharge?money(fee,lang):text.toConfirm}`];
  const summary=hasUnpriced?(priced.length?`${text.knownSubtotal}: ${money(knownSubtotal,lang)}`:`${text.knownSubtotal}: ${text.totalUnknown}`):`${text.subtotal}: ${money(knownSubtotal,lang)}`;
  const totalLine=hasDeliveryCharge?(hasUnpriced?`${text.knownTotal}: ${money(knownSubtotal+fee,lang)}\n${text.finalTotalPending}`:`${text.grandTotal}: ${money(knownSubtotal+fee,lang)}`):`${text.grandTotal}: ${text.totalUnknown}`;
- return [text.title,`🆔 ${orderReference}`,`${text.customer}\n${customerLines.join('\n')}`,`━━━━━━━━━━━━━━\n\n${text.details}\n\n${items.join(compact?'\n':'\n\n')}`,`━━━━━━━━━━━━━━\n\n${summary}\n${feeLines.join('\n')}\n${totalLine}`,text.thankYou].join('\n\n');
+ return [text.title,`🆔 ${orderReference}`,`${text.customer}\n${customerLines.join('\n')}`,`━━━━━━━━━━━━━━\n\n${text.details}\n\n${sections.join('\n\n')}`,`━━━━━━━━━━━━━━\n\n${summary}\n${feeLines.join('\n')}\n${totalLine}`,text.thankYou].join('\n\n');
 }
 export function buildWhatsAppOrderUrl(rawBusinessNumber,message) {
  const number=clean(rawBusinessNumber).replace(/[\s+()-]/g,''); if(!/^8801[3-9]\d{8}$/.test(number)) throw new Error('WHATSAPP_NUMBER_NOT_CONFIGURED');
