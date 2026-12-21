@@ -6,7 +6,7 @@ import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?
 import { ayojonMenuProducts, ayojonPartner } from './ayojon-catalog.js?v=food-images-20261218-v13';
 import { halfTimeMenu, halfTimePartner } from './halftime-catalog.js?v=food-images-20261218-v14';
 import { foodsHubMenu, foodsHubPartner } from './foods-hub-catalog.js?v=food-images-20261218-v13';
-import { foodiGoodiMenu, foodiGoodiPartner } from './foodigoodi-catalog.js?v=market-slider-20261218-v3';
+import { foodiGoodiMenu, foodiGoodiPartner } from './foodigoodi-catalog.js?v=alfaham-kabsa-v4';
 import { amarBazarGroceryMenu } from './amar-bazar-grocery-catalog.js?v=market-slider-20261218-v6';
 import { localDeliveryAreas, deliveryUnions, deliveryUnionForName } from './delivery-areas.js?v=delivery-unions-20261218-v2';
 import { liveBakeryMenu, liveBakeryPartner } from './live-bakery-catalog.js?v=market-slider-20261218-v4';
@@ -139,7 +139,7 @@ function productCampaignCopy(product){
 function productCarouselSlide(product){return{product,title:translatedProductName(product),...productCampaignCopy(product),caption:t(product.shop)}}
 const carouselShopOrder=['Ayojon Restaurant','Ayojon Sweets','Bornali Mishti Bipani','Bhai Bondhu Dewti Mishtanna Bhandar & Confectionery','Half Time Cafe','Foods Hub','Royal Restaurant & Kebab Ghor','Live Pizza','Hungry Hunt','Dhaka Kacchi Bhai','Kacchi Ghor','Haji Biryani','Foodi Goodi','Tripti Fuchka, Chotpoti House & Jhalmuri','Mayer Doya Chotpoti & Fuchka House','Dhanshiri Hotel & Restaurant','Live Bakery'];
 const featuredRestaurantIds=['ayojon-52','halftime-updated-fried-chicken','foods-hub-classic-steam-momos','dhaka-kacchi-bhai-1','kacchi-ghor-1','haji-biryani-1','foodi-goodi-al-faham'];
-const restaurantFeaturedPhotoOverrides={'foods-hub-classic-steam-momos':'assets/products/photos/restaurants/foods-hub-classic-steam-momos-v1.jpg','dhaka-kacchi-bhai-1':'assets/products/photos/restaurants/dhaka-kacchi-bhai-kacchi-v1.jpg','kacchi-ghor-1':'assets/products/photos/restaurants/kacchi-ghor-kacchi-v1.jpg','haji-biryani-1':'assets/products/photos/restaurants/haji-biryani-kacchi-egg-v1.jpg','foodi-goodi-al-faham':'assets/products/photos/restaurants/foodi-goodi-al-faham-v1.jpg'};
+const restaurantFeaturedPhotoOverrides={'foods-hub-classic-steam-momos':'assets/products/photos/restaurants/foods-hub-classic-steam-momos-v1.jpg','dhaka-kacchi-bhai-1':'assets/products/photos/restaurants/dhaka-kacchi-bhai-kacchi-v1.jpg','kacchi-ghor-1':'assets/products/photos/restaurants/kacchi-ghor-kacchi-v1.jpg','haji-biryani-1':'assets/products/photos/restaurants/haji-biryani-kacchi-egg-v1.jpg','foodi-goodi-al-faham':'assets/products/photos/restaurants/foodi-goodi-al-faham-kabsa-v2.jpg'};
 function featuredRestaurantSlides(){
   const shops=[...new Set(products.filter(p=>p.restaurant&&p.category!=='medicine-request').map(p=>p.shop))].sort((a,b)=>(carouselShopOrder.indexOf(a)<0?999:carouselShopOrder.indexOf(a))-(carouselShopOrder.indexOf(b)<0?999:carouselShopOrder.indexOf(b)));
   return shops.map(shop=>{
