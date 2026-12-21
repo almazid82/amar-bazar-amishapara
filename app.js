@@ -383,6 +383,7 @@ function orderableCartRows(){return state.cart.filter(row=>{const p=itemFor(row)
 function showCartForUnavailableMeal(){closePanels();openCart();toast(t('A restaurant menu item in your cart is no longer available. Remove it to continue.'));}
 function overnightRestaurantNotice(){
   const bn=language()==='bn',night=isRestaurantPreorderWindow();
+  if(!night) return '';
   const title=bn?'রাতের আগাম অর্ডার':'Overnight pre-orders';
   const note=bn?'কিছু রেস্টুরেন্ট রাত ১০টা থেকে সকাল ৮টা পর্যন্ত বন্ধ থাকে। তাই আগাম অর্ডার করুন।':'Some restaurants close from 10 PM to 8 AM. Please order in advance.';
   return `<aside class="restaurant-night-notice ${night?'is-night':''}" role="note"><span class="night-icon" aria-hidden="true">◷</span><div class="night-copy"><strong>${title}</strong><span>${note}</span></div>${night?`<span class="night-countdown" data-night-countdown>${formatRestaurantCountdown(secondsUntilRestaurantDaytime(),bn?'bn':'en')}</span>`:''}</aside>`;
