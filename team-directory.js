@@ -1,5 +1,5 @@
 const groups = [
-  {id:'riders', icon:'➜', en:'Rider Portal', bn:'রাইডার পোর্টাল', descEn:'Order collection and delivery', descBn:'অর্ডার সংগ্রহ ও পৌঁছে দেওয়া'}
+  {id:'riders', icon:'➜', en:'Rider Portal', bn:'রাইডার পোর্টাল', descEn:'Order collection and delivery', descBn:'অর্ডার সংগ্রহ ও পৌঁছে দেওয়া'},
   {id:'business', icon:'▥', en:'Business Administration Portal', bn:'ব্যবসা প্রশাসন পোর্টাল', descEn:'Planning and daily operations', descBn:'পরিকল্পনা ও দৈনন্দিন কার্যক্রম'},
   {id:'technology', icon:'⌘', en:'Technology Portal', bn:'প্রযুক্তি পোর্টাল', descEn:'Website and technology support', descBn:'ওয়েবসাইট ও প্রযুক্তি সহায়তা'},
 ];
