@@ -12,7 +12,7 @@ import { localDeliveryAreas, deliveryUnions, deliveryUnionForName } from './deli
 import { liveBakeryMenu, liveBakeryPartner } from './live-bakery-catalog.js?v=market-slider-20261218-v4';
 import { t, translatedProductName, language, setLanguage } from './localization.js?v=restaurant-images-back-v6';
 import { initMedicineUpload } from './medicine-upload.js?v=medicine-share-v2';
-import { initPreorder } from './preorder.js?v=preorder-inline-bilingual-v2';
+import { initPreorder } from './preorder.js?v=cake-pounds-v3';
 Object.assign(restaurantPartners, ayojonPartner);
 Object.assign(restaurantPartners, halfTimePartner);
 Object.assign(restaurantPartners, foodsHubPartner, foodiGoodiPartner);

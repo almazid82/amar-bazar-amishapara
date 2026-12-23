@@ -18,7 +18,7 @@ const copy = {
     labels: {
       customerName: 'Your name *', phone: 'Mobile number *', deliveryDate: 'Required delivery date *', deliveryTime: 'Preferred delivery time',
       location: 'Delivery area / village *', address: 'Delivery address *', instructions: 'Additional instructions',
-      cakeType: 'Cake type *', flavor: 'Cake flavor', size: 'Cake weight / size', design: 'Design preference', cakeMessage: 'Message on the cake', quantity: 'Quantity *', budget: 'Estimated budget range', reference: 'Reference image (optional)',
+      cakeType: 'Cake type *', flavor: 'Cake flavor', size: 'Cake size (pounds)', design: 'Design preference', cakeMessage: 'Message on the cake', quantity: 'Quantity *', budget: 'Estimated budget range', reference: 'Reference image (optional)',
       flowerType: 'Bouquet type *', flowerPreference: 'Flower type preference', colors: 'Preferred colors', bouquetSize: 'Bouquet size', flowerQuantity: 'Quantity *', flowerBudget: 'Estimated budget range', cardMessage: 'Message for the card',
       foodType: 'Food or ingredient *', foodDetails: 'What would you like us to arrange? *', foodQuantity: 'Quantity *', cooking: 'Cooking / preparation preference', guests: 'Number of guests (optional)', foodBudget: 'Estimated budget range',
       giftType: 'Gift package type *', giftBudget: 'Estimated budget range', preferredItems: 'Preferred items in the package', recipient: 'Recipient name (optional)', giftMessage: 'Personalized message',
@@ -35,7 +35,7 @@ const copy = {
     options: {
       cakeType: ['Birthday cake', 'Customized photo cake', 'Anniversary cake', 'Theme cake', 'Chocolate cake', 'Bento cake', 'Cupcake box', 'Special occasion cake'],
       flavor: ['Chocolate', 'Vanilla', 'Red velvet', 'Black forest', 'Fruit', 'Other / discuss'],
-      size: ['500 g', '1 kg', '1.5 kg', '2 kg', 'Other / discuss'],
+      size: ['1 pound', '2 pounds', '3 pounds', '4 pounds', '5 pounds'],
       budget: ['Under ৳1,000', '৳1,000–৳2,000', '৳2,000–৳3,000', 'Above ৳3,000', 'Discuss with me'],
       flowerType: ['Birthday flower bouquet', 'Anniversary bouquet', 'Rose bouquet', 'Mixed flower bouquet', 'Premium flower arrangement', 'Special person bouquet', 'Customized floral gift'],
       bouquetSize: ['Small', 'Medium', 'Large', 'Premium / discuss'],
@@ -71,7 +71,7 @@ const copy = {
     labels: {
       customerName: 'আপনার নাম *', phone: 'মোবাইল নম্বর *', deliveryDate: 'যে তারিখে লাগবে *', deliveryTime: 'পছন্দের সময়',
       location: 'ডেলিভারি এলাকা / গ্রাম *', address: 'ডেলিভারির ঠিকানা *', instructions: 'অতিরিক্ত নির্দেশনা',
-      cakeType: 'কেকের ধরন *', flavor: 'কেকের ফ্লেভার', size: 'কেকের ওজন / সাইজ', design: 'ডিজাইন কেমন চান', cakeMessage: 'কেকের ওপরের লেখা', quantity: 'পরিমাণ *', budget: 'আনুমানিক বাজেট', reference: 'নমুনা ছবি (ঐচ্ছিক)',
+      cakeType: 'কেকের ধরন *', flavor: 'কেকের ফ্লেভার', size: 'কেকের সাইজ (পাউন্ড)', design: 'ডিজাইন কেমন চান', cakeMessage: 'কেকের ওপরের লেখা', quantity: 'পরিমাণ *', budget: 'আনুমানিক বাজেট', reference: 'নমুনা ছবি (ঐচ্ছিক)',
       flowerType: 'তোড়ার ধরন *', flowerPreference: 'কোন ফুল পছন্দ', colors: 'পছন্দের রং', bouquetSize: 'তোড়ার আকার', flowerQuantity: 'পরিমাণ *', flowerBudget: 'আনুমানিক বাজেট', cardMessage: 'কার্ডে যে বার্তা লিখবেন',
       foodType: 'খাবার বা উপকরণ *', foodDetails: 'কী ব্যবস্থা করতে হবে? *', foodQuantity: 'পরিমাণ *', cooking: 'রান্না / প্রস্তুতির পছন্দ', guests: 'অতিথির সংখ্যা (ঐচ্ছিক)', foodBudget: 'আনুমানিক বাজেট',
       giftType: 'উপহারের প্যাকেজ *', giftBudget: 'আনুমানিক বাজেট', preferredItems: 'প্যাকেজে কী কী চান', recipient: 'যাকে উপহার দেবেন (ঐচ্ছিক)', giftMessage: 'ব্যক্তিগত বার্তা',
@@ -88,7 +88,7 @@ const copy = {
     options: {
       cakeType: ['জন্মদিনের কেক', 'ছবিসহ কাস্টম কেক', 'বার্ষিকীর কেক', 'থিম কেক', 'চকলেট কেক', 'বেন্টো কেক', 'কাপকেক বক্স', 'বিশেষ দিনের কেক'],
       flavor: ['চকলেট', 'ভ্যানিলা', 'রেড ভেলভেট', 'ব্ল্যাক ফরেস্ট', 'ফ্রুট', 'অন্য / আলোচনা করুন'],
-      size: ['৫০০ গ্রাম', '১ কেজি', '১.৫ কেজি', '২ কেজি', 'অন্য / আলোচনা করুন'],
+      size: ['১ পাউন্ড', '২ পাউন্ড', '৩ পাউন্ড', '৪ পাউন্ড', '৫ পাউন্ড'],
       budget: ['৳১,০০০-এর কম', '৳১,০০০–৳২,০০০', '৳২,০০০–৳৩,০০০', '৳৩,০০০-এর বেশি', 'আলোচনা করতে চাই'],
       flowerType: ['জন্মদিনের ফুলের তোড়া', 'বার্ষিকীর তোড়া', 'গোলাপের তোড়া', 'মিশ্র ফুলের তোড়া', 'প্রিমিয়াম ফুলের সাজ', 'প্রিয়জনের জন্য তোড়া', 'কাস্টম ফুলের উপহার'],
       bouquetSize: ['ছোট', 'মাঝারি', 'বড়', 'প্রিমিয়াম / আলোচনা করুন'],
@@ -156,7 +156,7 @@ function fieldMarkup([id,type,required=false,min]) {
     const customName = `${id}Custom`;
     const customValue = formValues[customName] ?? '';
     const customActive = selectedValue === '__custom__';
-    input = `<select id="${fieldId}" name="${id}" data-custom-choice${requiredAttr}><option value="">${escapeHtml(locale().selectPrompt)}</option>${optionNames.map(option => { const optionValue = typeof option === 'string' ? option : option.en; const optionLabel = typeof option === 'string' ? option : option.label; return `<option value="${escapeHtml(optionValue)}"${selectedValue===optionValue?' selected':''}>${escapeHtml(optionLabel)}</option>`; }).join('')}<option value="__custom__"${customActive?' selected':''}>${escapeHtml(locale().customChoice)}</option></select><input class="preorder-custom-choice" type="text" name="${customName}" value="${escapeHtml(customValue)}" placeholder="${escapeHtml(locale().customPlaceholder)}" aria-label="${escapeHtml(locale().customChoiceLabel)}: ${escapeHtml(label.replace(/\s*\*$/, ''))}"${customActive?'':' hidden'}${customActive?' required':''} maxlength="300">`;
+    input = `<select id="${fieldId}" name="${id}" data-custom-choice${requiredAttr}><option value="">${escapeHtml(locale().selectPrompt)}</option>${optionNames.map(option => { const optionValue = typeof option === 'string' ? option : option.en; const optionLabel = typeof option === 'string' ? option : option.label; return `<option value="${escapeHtml(optionValue)}"${selectedValue===optionValue?' selected':''}>${escapeHtml(optionLabel)}</option>`; }).join('')}<option value="__custom__"${customActive?' selected':''}>${escapeHtml(id==='size'?(language()==='bn'?'নিজের পছন্দের পাউন্ড':'Enter custom pounds'):locale().customChoice)}</option></select><input class="preorder-custom-choice" ${id==='size'?'type="number" min="0.1" step="any" inputmode="decimal"':'type="text"'} name="${customName}" value="${escapeHtml(customValue)}" placeholder="${escapeHtml(locale().customPlaceholder)}" aria-label="${escapeHtml(locale().customChoiceLabel)}: ${escapeHtml(label.replace(/\s*\*$/, ''))}"${customActive?'':' hidden'}${customActive?' required':''} maxlength="300">`;
   } else if (type === 'textarea') {
     input = `<textarea id="${fieldId}" name="${id}" maxlength="1200" placeholder="${escapeHtml(locale().placeholders[id] || '')}"${requiredAttr}>${escapeHtml(value)}</textarea>`;
   } else if (type === 'file') {
@@ -221,7 +221,10 @@ function createMessage(data, id) {
   const details = fieldDefs.map(([key]) => {
     if (key === 'reference' || key === 'photoReference') return selectedFile?.name ? `${text.labels[key] || text.labels.photoReference}: ${selectedFile.name}` : '';
     let value = String(data.get(key) || '').trim();
-    if (value === '__custom__') value = String(data.get(`${key}Custom`) || '').trim();
+    if (value === '__custom__') {
+      value = String(data.get(`${key}Custom`) || '').trim();
+      if (key === 'size' && value) value += language() === 'bn' ? ' পাউন্ড' : (Number(value) === 1 ? ' pound' : ' pounds');
+    }
     if (!value) return '';
     const label = text.labels[key] || key;
     return `${label.replace(/\s*\*$/, '')}: ${translatedSelectedValue(key, value)}`;
