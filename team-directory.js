@@ -5,7 +5,7 @@ const groups = [
 ];
 const members = [
   ['shamsul-al-mazid','Shamsul Al Mazid','শামসুল আল মাজিদ','technology','Chief Technology Officer (CTO)','প্রধান প্রযুক্তি কর্মকর্তা (CTO)','Leads technology planning, website development and technical reliability.','প্রযুক্তির পরিকল্পনা, ওয়েবসাইট উন্নয়ন ও কারিগরি নির্ভরযোগ্যতা দেখেন।','Amarbazar-2027-07'],
-  ['fojla-rabby','Fojla Rabby','ফজলা রাব্বী','business','Business & Digital Operations Manager','ব্যবসা ও ডিজিটাল কার্যক্রম ব্যবস্থাপক','Coordinates business activities and digital operations.','ব্যবসায়িক কার্যক্রম ও ডিজিটাল অপারেশনের সমন্বয় করেন।','Amarbazar-2027-08'],
+  ['fojla-rabby','Fojla Rabby','ফজলে রাব্বি','business','Business & Digital Operations Manager','ব্যবসা ও ডিজিটাল কার্যক্রম ব্যবস্থাপক','Coordinates business activities and digital operations.','ব্যবসায়িক কার্যক্রম ও ডিজিটাল অপারেশনের সমন্বয় করেন।','Amarbazar-2027-08'],
   ['yeasin-arafat','Yeasin Arafat (USA)','ইয়াসিন আরাফাত (যুক্তরাষ্ট্র)','business','Adviser & Strategic Support','উপদেষ্টা ও কৌশলগত সহায়তা','Provides advice and strategic support for business planning.','ব্যবসার পরিকল্পনায় পরামর্শ ও কৌশলগত সহায়তা দেন।','Amarbazar-2027-05'],
   ['fakhrul-islam','Fakhrul Islam','ফখরুল ইসলাম','business','Operating Manager','অপারেটিং ম্যানেজার','Coordinates day-to-day operations and follows up on service work.','দৈনন্দিন কার্যক্রমের সমন্বয় ও সেবার কাজের খোঁজ রাখেন।','Amarbazar-2027-06'],
   ['mehedi-hasan-bishal','Mehedi Hasan Bishal','মেহেদী হাসান বিশাল','riders','Delivery Rider','ডেলিভারি রাইডার','Collects prepared orders and delivers them to customers.','প্রস্তুত অর্ডার সংগ্রহ করে গ্রাহকের কাছে পৌঁছে দেন।','Amarbazar2027-01'],
