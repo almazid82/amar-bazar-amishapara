@@ -71,6 +71,9 @@ Object.assign(textBn, {
   "Amar Bazar restaurant service":"আমার বাজার রেস্টুরেন্ট সেবা",
   "Available from 10:00 AM":"সকাল ১০টা থেকে অর্ডার করা যাবে",
   "Closed":"বন্ধ",
+  "Currently unavailable":"আপাতত অনুপলব্ধ",
+  "This restaurant is temporarily unavailable. Orders are paused.":"রেস্টুরেন্টটি আপাতত অনুপলব্ধ। আপাতত অর্ডার নেওয়া হচ্ছে না।",
+  "This restaurant is temporarily unavailable.":"রেস্টুরেন্টটি আপাতত অনুপলব্ধ।",
   "There are no currently available items to send. Your cart is preserved.":"এখন পাঠানোর মতো কোনো পণ্য পাওয়া যাচ্ছে না। আপনার কার্ট অক্ষত আছে।",
   "Available from 3:00 PM":"বিকেল ৩টা থেকে অর্ডার করা যাবে",
   "Currently unavailable":"এখন অর্ডার করা যাচ্ছে না"
