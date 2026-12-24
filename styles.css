@@ -1025,3 +1025,8 @@ body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
 .super-shop-dialog{border:1px solid #b4d7bd;border-radius:20px;padding:0;width:min(90vw,420px);color:#16432b;background:#fff;box-shadow:0 20px 70px #0004}
 .super-shop-dialog::backdrop{background:#102b20a8}
 .super-shop-dialog-content{padding:24px}.super-shop-dialog-content h2{margin:8px 0}.super-shop-dialog-content p{line-height:1.6}
+
+
+.restaurant-unavailable-notice{display:flex;flex-direction:column;gap:4px;margin:12px 0 16px;padding:14px 16px;border:1px solid #efb4b0;border-left:5px solid #b42318;border-radius:14px;background:#fff4f2;color:#3d1512;box-shadow:0 4px 14px rgba(120,28,20,.08)}
+.restaurant-unavailable-notice strong{font-size:15px;line-height:1.35;color:#8f1d16}
+.restaurant-unavailable-notice span{font-size:13px;line-height:1.5;color:#3d1512}

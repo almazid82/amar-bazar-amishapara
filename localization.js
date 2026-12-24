@@ -74,6 +74,8 @@ Object.assign(textBn, {
   "Currently unavailable":"আপাতত অনুপলব্ধ",
   "This restaurant is temporarily unavailable. Orders are paused.":"রেস্টুরেন্টটি আপাতত অনুপলব্ধ। আপাতত অর্ডার নেওয়া হচ্ছে না।",
   "This restaurant is temporarily unavailable.":"রেস্টুরেন্টটি আপাতত অনুপলব্ধ।",
+  "Royal Restaurant is temporarily closed":"রয়েল রেস্টুরেন্ট আপাতত বন্ধ",
+  "Orders from this restaurant are paused for now.":"তাই আপাতত এই রেস্টুরেন্ট থেকে অর্ডার নেওয়া হচ্ছে না।",
   "There are no currently available items to send. Your cart is preserved.":"এখন পাঠানোর মতো কোনো পণ্য পাওয়া যাচ্ছে না। আপনার কার্ট অক্ষত আছে।",
   "Available from 3:00 PM":"বিকেল ৩টা থেকে অর্ডার করা যাবে",
   "Currently unavailable":"এখন অর্ডার করা যাচ্ছে না"
