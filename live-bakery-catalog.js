@@ -16,8 +16,8 @@ export const liveBakeryPartner = {
 export const liveBakeryMenu = [
   bakeryItem('Pauruti (Large)', 110, 'Bread & Buns', 'each', 'live-bakery/large-bread.png', 1),
   bakeryItem('Pauruti (Small)', 60, 'Bread & Buns', 'each', 'live-bakery/large-bread.png'),
-  bakeryItem('Plain Cake (Large)', 210, 'Cakes & Pastries', 'each', 'live-bakery/plain-cake-v2.jpg'),
-  bakeryItem('Plain Cake (Small)', 110, 'Cakes & Pastries', 'each', 'live-bakery/plain-cake-v2.jpg'),
+  bakeryItem('Plain Cake (Large)', 210, 'Cakes & Pastries', 'each', 'live-bakery/plain-cake-bakery-v3.jpg'),
+  bakeryItem('Plain Cake (Small)', 110, 'Cakes & Pastries', 'each', 'live-bakery/plain-cake-bakery-v3.jpg'),
   bakeryItem('Fruit Cake (Large)', 240, 'Cakes & Pastries', 'each', 'live-bakery/fruit-cake.png', 2),
   bakeryItem('Fruit Cake (Small)', 120, 'Cakes & Pastries', 'each', 'live-bakery/fruit-cake.png'),
   bakeryItem('Top Cake', 20, 'Cakes & Pastries', 'each', 'live-bakery/top-cake-v2.jpg'),
