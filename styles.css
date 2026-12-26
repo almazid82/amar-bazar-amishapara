@@ -1032,3 +1032,5 @@ body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
 .restaurant-unavailable-notice span{font-size:13px;line-height:1.5;color:#3d1512}
 
 .restaurant-image-disclaimer{color:#263629!important;font-weight:600;line-height:1.55}.restaurant-image-disclaimer::first-letter{color:#173f24}
+
+.product-image-disclaimer{color:#263629!important;font-weight:600;line-height:1.5}
