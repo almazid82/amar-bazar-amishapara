@@ -474,3 +474,8 @@ Object.assign(textBn, {
   'Pre-order · choose kg; price to be confirmed on WhatsApp.':'প্রি-অর্ডার · কেজি বেছে নিন; দাম WhatsApp-এ নিশ্চিত হবে।',
   'per 18 pieces':'প্রতি ১৮ পিস'
 });
+
+Object.assign(textBn, {
+  'Note: The image is a close reference; the actual product may not match exactly.':'বিদ্রঃ ছবিটি পণ্যের কাছাকাছি ধারণা দেয়; বাস্তব পণ্যের সঙ্গে পুরোপুরি মিল নাও থাকতে পারে।',
+  'Mayer Doya Chotpoti & Fuchka House':'মায়ের দোয়া চটপটি এন্ড ফুসকা হাউজ'
+});
