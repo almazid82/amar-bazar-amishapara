@@ -1030,3 +1030,5 @@ body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
 .restaurant-unavailable-notice{display:flex;flex-direction:column;gap:4px;margin:12px 0 16px;padding:14px 16px;border:1px solid #efb4b0;border-left:5px solid #b42318;border-radius:14px;background:#fff4f2;color:#3d1512;box-shadow:0 4px 14px rgba(120,28,20,.08)}
 .restaurant-unavailable-notice strong{font-size:15px;line-height:1.35;color:#8f1d16}
 .restaurant-unavailable-notice span{font-size:13px;line-height:1.5;color:#3d1512}
+
+.restaurant-image-disclaimer{color:#263629!important;font-weight:600;line-height:1.55}.restaurant-image-disclaimer::first-letter{color:#173f24}
