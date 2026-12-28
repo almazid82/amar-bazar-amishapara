@@ -88,16 +88,16 @@ const groceryStorySlides=[superShopSlide,
   {"storyCategory":"groceries","titleBn":"তাজা মাছের বাজার ঘরে","titleEn":"Fresh fish to your door","descriptionBn":"মাছ বেছে অর্ডার দিন। মাছের দোকান থেকে প্যাকেট সংগ্রহ করে রাইডার আপনার ঠিকানায় পৌঁছে দেন।","descriptionEn":"Choose your fish. Our rider collects the packed fish from the market and delivers it to your address.","captionBn":"মাছ","captionEn":"Fish","image":"assets/market/grocery-story-fish-v2.jpg","action":"groceries"},
   {"storyCategory":"groceries","titleBn":"হঠাৎ সবজি ফুরিয়ে গেছে?","titleEn":"Run out of vegetables?","descriptionBn":"রান্নার সবজি শেষ হলে অর্ডার দিন। স্থানীয় দোকান থেকে তাজা সবজি সংগ্রহ করে রাইডার পৌঁছে দেন।","descriptionEn":"If you run out of vegetables, order from the local shop. Our rider collects the fresh produce and delivers it.","captionBn":"তাজা সবজি","captionEn":"Fresh vegetables","image":"assets/market/grocery-story-vegetables-v2.jpg","action":"groceries"}
 ];
-function marketStorySlides(){
-  return[
-    {storyCategory:'new-year',titleBn:'শুভ নববর্ষ ২০২৭',titleEn:'Happy New Year 2027',descriptionBn:'আমার বাজারের পক্ষ থেকে সবাইকে নতুন বছরের আন্তরিক শুভেচ্ছা।',descriptionEn:'Warm New Year wishes to everyone from Amar Bazar.',captionBn:'আমার বাজারের শুভেচ্ছা',captionEn:'Greetings from Amar Bazar',image:'assets/market/new-year-team-family-2027.jpg',action:'home'},
-    superShopSlide,
 const amarBazarTeamSlide={storyCategory:'team',titleBn:'আমিশাপাড়ার গর্ব, আমার বাজারের টিম',titleEn:'Amar Bazar, built by local talent',descriptionBn:'প্রযুক্তি, ব্যবসা, কৌশল ও দৈনন্দিন পরিচালনায়—এই চার তরুণের নিরলস কাজেই এগিয়ে যাচ্ছে আমার বাজার।',descriptionEn:'Four young local leaders bring technology, business, strategy and daily operations together to move Amar Bazar forward.',captionBn:'আমাদের টিম',captionEn:'Meet the team',action:'team',teamMembers:[
  {image:'assets/team/shamsul-al-mazid.jpg',nameBn:'শামসুল আল মাজিদ',nameEn:'Shamsul Al Mazid',roleBn:'প্রযুক্তি ও ওয়েবসাইট',roleEn:'Technology & website'},
  {image:'assets/team/fojla-rabby.jpg',nameBn:'ফজলে রাব্বি',nameEn:'Fojla Rabby',roleBn:'ব্যবসা ও ডিজিটাল কার্যক্রম',roleEn:'Business & digital operations'},
  {image:'assets/team/yeasin-arafat.jpg',nameBn:'ইয়াসিন আরাফাত',nameEn:'Yeasin Arafat',roleBn:'কৌশলগত পরামর্শ',roleEn:'Strategy & advice'},
  {image:'assets/team/fakhrul-islam.jpg',nameBn:'ফখরুল ইসলাম',nameEn:'Fakhrul Islam',roleBn:'দৈনন্দিন পরিচালনা',roleEn:'Daily operations'}
 ]};
+function marketStorySlides(){
+  return[
+    {storyCategory:'new-year',titleBn:'শুভ নববর্ষ ২০২৭',titleEn:'Happy New Year 2027',descriptionBn:'আমার বাজারের পক্ষ থেকে সবাইকে নতুন বছরের আন্তরিক শুভেচ্ছা।',descriptionEn:'Warm New Year wishes to everyone from Amar Bazar.',captionBn:'আমার বাজারের শুভেচ্ছা',captionEn:'Greetings from Amar Bazar',image:'assets/market/new-year-team-family-2027.jpg',action:'home'},
+    superShopSlide,
     amarBazarTeamSlide,
     {storyCategory:'restaurants',titleBn:'রেস্টুরেন্টের খাবার পৌঁছে যায় আপনার ঘরে',titleEn:'Restaurant meals delivered to your home',descriptionBn:'পছন্দের খাবার, রেস্টুরেন্ট থেকে সরাসরি আপনার দরজায়।',descriptionEn:'Your favourite restaurant meal, delivered right to your door.',captionBn:'আমার বাজার রেস্টুরেন্ট ডেলিভারি',captionEn:'Amar Bazar restaurant delivery',image:'assets/market/restaurant-delivery-story.png',action:'restaurants'},
     ...groceryStorySlides,
