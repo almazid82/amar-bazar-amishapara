@@ -4,7 +4,7 @@ import { getDhakaClock, isRestaurantOrderingOpen, isRestaurantPreorderWindow, se
 import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl, createTemporaryOrderReference } from './whatsapp-order.js?v=delivery-single-v2';
 import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=dhanshiri-afternoon-v10';
 import { ayojonMenuProducts, ayojonPartner } from './ayojon-catalog.js?v=food-images-20261218-v13';
-import { halfTimeMenu, halfTimePartner } from './halftime-catalog.js?v=food-images-20261218-v14';
+import { halfTimeMenu, halfTimePartner } from './halftime-catalog.js?v=new-year-combo-20270101-v1';
 import { foodsHubMenu, foodsHubPartner } from './foods-hub-catalog.js?v=food-images-20261218-v13';
 import { foodiGoodiMenu, foodiGoodiPartner } from './foodigoodi-catalog.js?v=alfaham-kabsa-v4';
 import { amarBazarGroceryMenu } from './amar-bazar-grocery-catalog.js?v=market-slider-20261218-v6';
