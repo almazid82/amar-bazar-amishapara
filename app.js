@@ -98,7 +98,7 @@ function timedPromoSlides(){
   const slides=[];
   if(isDhakaCampaignActive('2026-12-31','2027-01-06')){
     const product=products.find(item=>item.id==='ayojon-10');
-    if(product)slides.push({...productCarouselSlide(product),storyCategory:'restaurants',titleBn:'আয়োজনের ৫ বছর পূর্তি',titleEn:'Ayojon’s 5th Anniversary',descriptionBn:'আয়োজনের সব পণ্যে ১০% ছাড় · ৩১ ডিসেম্বর ২০২৬ থেকে ৬ জানুয়ারি ২০২৭।',descriptionEn:'10% off all Ayojon items · Dec 31, 2026 to Jan 6, 2027.',captionBn:'আয়োজনের ৫ বছর পূর্তি · ১০% ছাড়',captionEn:'Ayojon 5th Anniversary · 10% off',action:'restaurants'});
+    if(product)slides.push({...productCarouselSlide(product),storyCategory:'restaurants',image:'assets/market/ayojon-anniversary-offer-2027.jpg',titleBn:'আয়োজনের ৫ বছর পূর্তি',titleEn:'Ayojon’s 5th Anniversary',descriptionBn:'আয়োজনের সব পণ্যে ১০% ছাড় · ৩১ ডিসেম্বর ২০২৬ থেকে ৬ জানুয়ারি ২০২৭।',descriptionEn:'10% off all Ayojon items · Dec 31, 2026 to Jan 6, 2027.',captionBn:'আয়োজনের ৫ বছর পূর্তি · ১০% ছাড়',captionEn:'Ayojon 5th Anniversary · 10% off',action:'restaurants'});
   }
   if(isDhakaCampaignActive('2026-12-31','2027-01-04')){
     slides.push({storyCategory:'restaurants',titleBn:'হাফ টাইমের নববর্ষ কম্বো',titleEn:'Half Time New Year Combo',descriptionBn:'২টি মিট বক্স + ২টি বার্গার + ২টি চিকেন ফ্রাই · কম্বো মূল্য ৳৪৯০ · ১–৪ জানুয়ারি ২০২৭।',descriptionEn:'2 Meat Boxes + 2 Burgers + 2 Chicken Fry · Combo price ৳490 · Jan 1–4, 2027.',captionBn:'নববর্ষ কম্বো · ৳৪৯০',captionEn:'New Year Combo · ৳490',image:'assets/market/half-time-new-year-combo-2027.jpeg',action:'restaurants'});
