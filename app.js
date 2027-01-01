@@ -420,7 +420,7 @@ function isDhakaCampaignActive(start,end){
 function isHalfTimeComboActive(){return isDhakaCampaignActive('2027-01-01','2027-01-03')}function offerCountdownMarkup(key){return '<div class="offer-countdown" data-offer-countdown="'+key+'" role="timer" aria-live="off"><span class="offer-countdown-sparkle" aria-hidden="true">✨</span><span class="offer-countdown-label"></span><strong class="offer-countdown-time"></strong></div>'}
 function updateOfferCountdowns(){
   const bn=language()==='bn',ends={ayojon:Date.parse('2027-01-07T00:00:00+06:00'),halftime:Date.parse('2027-01-04T00:00:00+06:00')};
-  $('[data-offer-countdown]').forEach(node=>{const remaining=Math.max(0,Math.ceil((ends[node.dataset.offerCountdown]-Date.now())/1000)),label=node.querySelector('.offer-countdown-label'),time=node.querySelector('.offer-countdown-time');
+  document.querySelectorAll('[data-offer-countdown]').forEach(node=>{const remaining=Math.max(0,Math.ceil((ends[node.dataset.offerCountdown]-Date.now())/1000)),label=node.querySelector('.offer-countdown-label'),time=node.querySelector('.offer-countdown-time');
     if(remaining<=0){if(label)label.textContent=bn?'অফার শেষ':'Offer ended';if(time)time.textContent='';node.classList.add('offer-countdown-ended');return}
     const d=Math.floor(remaining/86400),h=Math.floor(remaining%86400/3600),m=Math.floor(remaining%3600/60),s=remaining%60,fmt=n=>new Intl.NumberFormat(bn?'bn-BD':'en-US',{minimumIntegerDigits:2}).format(n);
     if(label)label.textContent=bn?'অফার শেষ হতে বাকি':'Offer ends in';
