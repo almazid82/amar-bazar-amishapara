@@ -607,7 +607,101 @@ function renderProducts(){
   });
 }function visibleCartAnchor(){const mobile=matchMedia('(max-width:760px)').matches;return (mobile?$('#bottomCart'):$('#cartOpen'))||$('#cartOpen')||$('#bottomCart')}
 let cartFunMessageIndex=0;
-function showCartFunNote(anchor,thanks=false,product=null){if(!anchor)return;const bn=language()==='bn',name=product?(bn?translatedProductName(product):product.name):'',tasty=!!product&&(!!product.restaurant||/bakery|cafe|sweet|mishti|hotel|restaurant/i.test(product.shop||''));const foodBn=[`বাসায় গিয়া মজা বুঝবেন—${name}ডা কার্টে! আর কী লাগবো?`,`আপনের পছন্দডা জম্পেশ—${name} কার্টে রাইখলাম! আরেকটা দেইখা লন!`,`আমিশাপাড়া বাজার অহন ডিজিটাল—${name}ডা বাসায় আনেন আমার বাজারের লগে!`,`এই ${name}ডা দিয়া শুরু—আর কী কী লাগবো, দেইখা লন!`],generalBn=[`ভালো পছন্দ! ${name} কার্টে—আরেকটু দেইখা লন!`,`${name} কার্টে রাইখলাম—আর কী লাগবো?`,`আমিশাপাড়া বাজার অহন ডিজিটাল—${name} আমার বাজারের লগে!`,`এই ${name}ডা দিয়া শুরু—আর কিছুও লাগবো নি?`],foodEn=[`Take ${name} home and enjoy! What else do you need?`,`Great pick — ${name} is in your cart. Have another look!`,`Amishapara Bazar is digital now — bring ${name} home with Amar Bazar!`,`Starting with ${name}? See what else you need!`],generalEn=[`Good pick! ${name} is in your cart — have another look!`,`${name} is in your cart. What else do you need?`,`Amishapara Bazar is digital now — ${name} with Amar Bazar!`,`Starting with ${name}? See what else you need!`],messages=product?(bn?(tasty?foodBn:generalBn):(tasty?foodEn:generalEn)):(bn?(thanks?['আমিশাপাড়া বাজার অহন ডিজিটাল—আমার বাজারের লগে! পাশে থাহনের লাই ধন্যবাদ।','আমার বাজারের লগে কেনাকাটা করার লাই ধন্যবাদ!','কার্ট ভরলে বাজারও জমে—আর কিছু লাগবো নি?']:['জিনিসডা কার্টে গ্যাছে—আর কী লাগবো?','আপনের পছন্দের জিনিসডা কার্টে রাইখলাম!','আমিশাপাড়া বাজার অহন ডিজিটাল—আমার বাজারের লগে!','কার্ট ভরলে বাজারও জমে—আর কিছু লাগবো নি?']):(thanks?['Amishapara Bazar is digital now — with Amar Bazar! Thanks for staying with us.','Thanks for shopping with Amar Bazar!','Your cart is making the market smile!']:['Added! What else is on your list?','Your pick is in the cart!','Amishapara Bazar is digital now — with Amar Bazar!','Your cart is making the market smile!']));const rect=anchor.getBoundingClientRect(),note=document.createElement('div');note.className='cart-fun-note';note.setAttribute('role','status');note.setAttribute('aria-live','polite');note.textContent=messages[cartFunMessageIndex++%messages.length];const left=Math.max(12,Math.min(window.innerWidth-276,rect.left+rect.width/2-132));note.style.left=left+'px';note.style.top=(matchMedia('(max-width:760px)').matches?Math.max(8,rect.top-82):Math.min(window.innerHeight-54,rect.bottom+8))+'px';document.body.append(note);setTimeout(()=>note.remove(),2600)}
+function showCartFunNote(anchor,thanks=false,product=null){
+  if(!anchor)return;
+  const bn=language()==='bn';
+  const name=product?(bn?translatedProductName(product):product.name):'';
+  const tasty=!!product&&(!!product.restaurant||/bakery|cafe|sweet|mishti|hotel|restaurant/i.test(product.shop||''));
+  const foodBn=[
+    `এই ${name}ডা বাসায় গেলে নাস্তা জমবো—আর কী লাগবো কন!`,
+    `পছন্দডা এক্কেরে জম্পেশ! ${name}ডা কার্টে, আরেকটু ঘুইরা দেইখেন!`,
+    `এইবার ${name}ডা নিলে—বাসার সবাই কইবো, বাহ্!`,
+    `গরম গরম খাইলে মজাডা ডাবল—${name}ডা কার্টে রইল!`,
+    `মুখে পানি আইছে নি? ${name}ডা কিন্তু দারুণ পছন্দ!`,
+    `চায়ের লগে ${name}ডা হলে আড্ডাডা জমে যাইবো!`,
+    `আজকের খাওনটা হইবো জমকালো—${name}ডা যোগ হইছে!`,
+    `এক কামড়েই মন খুশি—${name}ডা বাসায় নিয়া যান!`,
+    `আপনের রুচি আছে দেখি! ${name}ডা বেশ মজার জিনিস!`,
+    `খিদাডারে আর অপেক্ষা করাইয়েন না—${name}ডা কার্টে!`,
+    `পরিবারের লগে ভাগ কইরা খান—${name}ডা দারুণ জমবো!`,
+    `আরেকটা পছন্দের কিছু দেইখেন, ${name}ডার লগে মানাইবো!`
+  ];
+  const generalBn=[
+    `এই ${name}ডা কাজে লাগবো—আর কী দরকার, তালিকাডা মিলাই লন!`,
+    `বুদ্ধির কেনাকাটা! ${name}ডা কার্টে রইল, আরেকটু দেইখেন!`,
+    `আপনের বাজারের ঝুলিতে ${name}ডা যোগ হইছে—আর কিছু লাগবো?`,
+    `একটা ঠিকঠাক পছন্দ হইছে—${name}ডা নিলেন, আর কী নেবেন?`,
+    `বাসার দরকারি জিনিস একে একে গুছান—${name}ডা যোগ হইছে!`,
+    `এইবার বাজারে আসা সার্থক—${name}ডা কার্টে রইল!`,
+    `দেইখা-শুনা পছন্দ করছেন! ${name}ডার লগে আর কী লাগবো?`,
+    `তালিকাডা ছোট হইতেছে—${name}ডা কার্টে, বাকি কী আছে?`,
+    `আমার বাজারে ঘুইরা আরেকটা দরকারি জিনিসও খুঁজে লন!`,
+    `আপনের পছন্দ, আমাগো ডেলিভারি—${name}ডা যোগ হইছে!`,
+    `বাজারের কাজ সহজ হইলো—${name}ডা কার্টে রইল!`,
+    `আরেকটু ঘুইরা দেইখেন, দরকারি জিনিস বাদ পইড়া যায় নি তো?`
+  ];
+  const foodEn=[
+    `${name} will make snack time special — what else should we add?`,
+    `Lovely pick! ${name} is in your cart; have another look around.`,
+    `Bring ${name} home and make everyone say “nice choice!”`,
+    `Best enjoyed fresh — ${name} is ready for your cart.`,
+    `That sounds tasty! What would go well with ${name}?`,
+    `Tea-time plans: ${name} is a fine start.`,
+    `A little treat makes the day — ${name} is added.`,
+    `Share ${name} with the family and enjoy the moment.`,
+    `Your taste is on point — ${name} is a tempting choice.`,
+    `Hunger called; ${name} answered. Anything else?`,
+    `Make your meal extra nice with ${name}.`,
+    `What a pick! See if another favourite pairs with ${name}.`
+  ];
+  const generalEn=[
+    `Useful pick! ${name} is in your cart — what else is on your list?`,
+    `Smart shopping starts here. Have another look for ${name}'s perfect pair.`,
+    `One more thing sorted: ${name}. Anything else for home?`,
+    `Good choice — ${name} is added. Keep browsing at your own pace.`,
+    `Your shopping list is coming together with ${name}.`,
+    `A handy find! What else would make your day easier?`,
+    `Nice one — ${name} is in. Check if you missed a daily essential.`,
+    `Your picks, delivered with care. What else do you need?`,
+    `Cart is looking useful! Add anything else you need.`,
+    `Great choice. Take a quick look for one more household essential.`,
+    `One good find after another — what should we find next?`,
+    `Amar Bazar makes the market easier; keep exploring!`
+  ];
+  let messages;
+  if(product) messages=bn?(tasty?foodBn:generalBn):(tasty?foodEn:generalEn);
+  else if(bn&&thanks) messages=[
+    'আমিশাপাড়া বাজার অহন ডিজিটাল—আমার বাজারের লগে! পাশে থাহনের লাই ধন্যবাদ।',
+    'আমার বাজারের লগে কেনাকাটা করার লাই মন থেইকা ধন্যবাদ!',
+    'আপনের বাজার, আপনের পছন্দ—আমাগো লগে থাকার লাই ধন্যবাদ!',
+    'কার্ট ভরছে, বাজারও জমছে—বিশ্বাস রাখার লাই ধন্যবাদ!'
+  ];
+  else if(bn) messages=[
+    'কার্টে জিনিস উঠছে—আর কী কী লাগবো, একবার দেইখেন!',
+    'বাজারের তালিকাডা মিলাই লন, কিছু বাদ পড়ছে নি তো?',
+    'আপনের পছন্দের জিনিস কার্টে রইল—আর কিছু খুঁজবো?',
+    'আমিশাপাড়া বাজার অহন ডিজিটাল—আমার বাজারের লগে বাজার করেন!'
+  ];
+  else if(thanks) messages=[
+    'Thanks for shopping with Amar Bazar!',
+    'Your picks make our market smile — thank you!',
+    'Amishapara Bazar is digital now, with Amar Bazar. Thanks for being here!',
+    'Thanks for trusting us with your shopping!'
+  ];
+  else messages=[
+    'Added to your cart — what else is on your list?',
+    'Your picks are coming together. Keep exploring!',
+    'Amar Bazar makes shopping easier — see what else you need.',
+    'Cart is ready for another useful find!'
+  ];
+  const rect=anchor.getBoundingClientRect(),note=document.createElement('div');
+  note.className='cart-fun-note';note.setAttribute('role','status');note.setAttribute('aria-live','polite');
+  note.textContent=messages[cartFunMessageIndex++%messages.length];
+  const left=Math.max(12,Math.min(window.innerWidth-276,rect.left+rect.width/2-132));
+  note.style.left=left+'px';
+  note.style.top=(matchMedia('(max-width:760px)').matches?Math.max(8,rect.top-82):Math.min(window.innerHeight-54,rect.bottom+8))+'px';
+  document.body.append(note);setTimeout(()=>note.remove(),2600)
+}
 function flyAddedItemToCart(button){if(!button||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const badge=visibleCartAnchor();if(!badge)return;const from=button.getBoundingClientRect(),to=badge.getBoundingClientRect(),startX=from.left+from.width/2-10,startY=from.top+from.height/2-10,dx=to.left+to.width/2-startX,dy=to.top+to.height/2-startY,controlX=dx*.5+(dy<0?20:-20),controlY=dy*.5-72,token=document.createElement('span');token.className='cart-fly-token';token.setAttribute('aria-hidden','true');token.textContent='🛒';token.style.left=startX+'px';token.style.top=startY+'px';document.body.append(token);const points=[0,.22,.46,.72,1].map(t=>{const u=1-t,x=2*u*t*controlX+t*t*dx,y=2*u*t*controlY+t*t*dy;return{transform:'translate('+x+'px,'+y+'px) scale('+(t===0?.55:t===1?.3:1.08)+') rotate('+(t*24-12)+'deg)',opacity:t===0?0:t===1?.12:1,offset:t}});const animation=token.animate(points,{duration:620,easing:'cubic-bezier(.18,.72,.25,1)'});animation.onfinish=()=>token.remove();animation.oncancel=()=>token.remove()}
 function addToCart(id,variantSize='',amount){const p=products.find(item=>item.id===id);if(p&&!isProductAvailableNow(p)){toast(t('This menu time has ended. Please choose from the current menu.'));renderProducts();return}const row=state.cart.find(x=>x.id===id&&(x.variantSize||'')===variantSize);const addAmount=p?.customPrice?Number(amount||state.quantitySelections[id]||1):1;row?row.qty=Number((row.qty+addAmount).toFixed(3)):state.cart.push({id,qty:addAmount,...(variantSize?{variantSize}:{})});save();renderCartBadge();const b=$(`[data-add="${id}"]`);if(b){b.animate([{transform:'scale(1)'},{transform:'scale(1.18) rotate(5deg)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'});flyAddedItemToCart(b)}showCartFunNote(visibleCartAnchor(),false,p)}
 function renderCartBadge(){const n=state.cart.reduce((a,b)=>a+b.qty,0);$('#cartCount').textContent=n;$('#bottomCartCount').textContent=n;$('#cartOpen').classList.toggle('bump',n>0)}
