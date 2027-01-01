@@ -487,3 +487,7 @@ Object.assign(textBn, {
   'Price from the supplied Live Bakery menu · confirm availability by phone':'পাঠানো লাইভ বেকারি মেনুর দাম · ফোনে প্রাপ্যতা নিশ্চিত করুন',
   'Sample price · confirm with shop':'নমুনা দাম · দোকানের সঙ্গে নিশ্চিত করুন'
 });
+
+Object.assign(textBn, {
+  'listed price; availability confirmed by the shop.':'তালিকাভুক্ত দাম · প্রাপ্যতা দোকান নিশ্চিত করবে'
+});
