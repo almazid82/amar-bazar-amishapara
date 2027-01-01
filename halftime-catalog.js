@@ -7,7 +7,7 @@ const row = (name, price, category, unit, image, featuredRank = 0) => ({
 });
 
 const menu = [
-  row('New Year Combo Offer', 490, 'New Year Combo Offer', 'combo', 'assets/market/half-time-new-year-combo-2027.jpeg', 100),
+  row('New Year Combo Offer', 490, 'New Year Combo Offer', 'combo', 'assets/market/half-time-new-year-combo-2027-v2.jpg', 100),
   row('Potato Wedges', 60, 'Appetizer', 'per serving', 'assets/products/photos/halftime-potato-wedges-v2.jpg'),
   row('Chicken Strips (4 pcs)', 99, 'Appetizer', 'per serving', 'assets/products/photos/halftime-chicken-strips-v2.jpg'),
   row('Fried Chicken', 70, 'Appetizer', 'per piece', 'assets/products/photos/halftime-fried-chicken-v3.jpg', 1),
@@ -82,7 +82,7 @@ const menu = [
   restaurant: true,
   priceNote: 'Updated Half Time Cafe menu · confirm availability',
   ...product,
-  ...(product.name==='New Year Combo Offer'?{nameBn:'নববর্ষ কম্বো অফার',priceNote:'New Year combo offer · valid Jan 1–4, 2027'}:{})
+  ...(product.name==='New Year Combo Offer'?{nameBn:'নববর্ষ কম্বো অফার',priceNote:'New Year combo offer · valid Jan 1–3, 2027'}:{})
 }));
 
 export const halfTimeMenu = menu;
