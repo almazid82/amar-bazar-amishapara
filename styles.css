@@ -1073,3 +1073,19 @@ body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
   .category-chip.active{box-shadow:0 4px 13px rgba(23,77,50,.16)}
   .category-chip.active .category-icon-wrap{animation:categoryIconFloat 2s ease-in-out infinite}
 }
+
+
+/* Playful but brief cart feedback */
+@keyframes cartLinePop{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes emptyCartBob{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-4px) rotate(-3deg)}70%{transform:translateY(0) rotate(2deg)}}
+.cart-fly-token{position:fixed;z-index:100;display:grid;place-items:center;width:22px;height:22px;pointer-events:none;font-size:18px;line-height:1;filter:drop-shadow(0 3px 4px rgba(22,53,33,.28));will-change:transform,opacity}
+@media(prefers-reduced-motion:no-preference){
+  #cartDrawer.open .cart-line{animation:cartLinePop .32s cubic-bezier(.2,.7,.25,1) both}
+  #cartDrawer.open .cart-line:nth-child(2){animation-delay:.035s}
+  #cartDrawer.open .cart-line:nth-child(3){animation-delay:.07s}
+  #cartDrawer.open .cart-line:nth-child(4){animation-delay:.105s}
+  #cartDrawer.open .cart-line:nth-child(5){animation-delay:.14s}
+  #cartDrawer.open .cart-line:nth-child(6){animation-delay:.175s}
+  #cartDrawer.open .empty-cart .empty-icon{animation:emptyCartBob 2.2s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.cart-fly-token{display:none}}
