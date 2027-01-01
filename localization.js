@@ -479,3 +479,11 @@ Object.assign(textBn, {
   'Note: The image is a close reference; the actual product may not match exactly.':'বিদ্রঃ ছবিটি পণ্যের কাছাকাছি ধারণা দেয়; বাস্তব পণ্যের সঙ্গে পুরোপুরি মিল নাও থাকতে পারে।',
   'Mayer Doya Chotpoti & Fuchka House':'মায়ের দোয়া চটপটি এন্ড ফুসকা হাউজ'
 });
+Object.assign(textBn, {
+  'Ayojon menu price · availability and final total confirmed by the shop':'আয়োজনের মেনু অনুযায়ী দাম · পণ্যের প্রাপ্যতা ও চূড়ান্ত মোট দোকান নিশ্চিত করবে',
+  'Menu price from supplied poster · confirm availability by phone':'পাঠানো পোস্টারের মেনুর দাম · ফোনে প্রাপ্যতা নিশ্চিত করুন',
+  'Updated Half Time Cafe menu · confirm availability':'হাফ টাইম ক্যাফের হালনাগাদ মেনু · প্রাপ্যতা নিশ্চিত করুন',
+  'New Year combo offer · valid Jan 1–3, 2027':'নববর্ষ কম্বো অফার · ১–৩ জানুয়ারি ২০২৭',
+  'Price from the supplied Live Bakery menu · confirm availability by phone':'পাঠানো লাইভ বেকারি মেনুর দাম · ফোনে প্রাপ্যতা নিশ্চিত করুন',
+  'Sample price · confirm with shop':'নমুনা দাম · দোকানের সঙ্গে নিশ্চিত করুন'
+});
