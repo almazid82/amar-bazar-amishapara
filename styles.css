@@ -1089,3 +1089,8 @@ body[data-shop-menu]:not([data-shop-menu=""]) #products{display:block}
   #cartDrawer.open .empty-cart .empty-icon{animation:emptyCartBob 2.2s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){.cart-fly-token{display:none}}
+
+.cart-fun-note{position:fixed;z-index:120;max-width:min(264px,calc(100vw - 24px));padding:9px 12px;border:1px solid rgba(255,255,255,.72);border-radius:13px;background:linear-gradient(135deg,#145a35,#087b3d);color:#fff;box-shadow:0 8px 22px rgba(18,63,37,.24);font-size:12px;font-weight:750;line-height:1.4;pointer-events:none}
+@keyframes cartFunNoteSlide{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:no-preference){.cart-fun-note{animation:cartFunNoteSlide .28s cubic-bezier(.2,.7,.25,1) both}}
+@media(prefers-reduced-motion:reduce){.cart-fun-note{animation:none}}
