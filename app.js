@@ -1,7 +1,7 @@
 import * as backend from './web-backend.js';
 import { webConfig } from './web-config.js';
 import { getDhakaClock, isRestaurantOrderingOpen, isRestaurantPreorderWindow, secondsUntilRestaurantDaytime, formatRestaurantCountdown } from './restaurant-availability.js?v=overnight-preorder-v3';
-import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl, createTemporaryOrderReference } from './whatsapp-order.js?v=delivery-single-v3';
+import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl, createTemporaryOrderReference } from './whatsapp-order.js?v=delivery-single-v4';
 import { restaurantPartners, restaurantProducts } from './restaurant-catalog.js?v=dhanshiri-afternoon-v10';
 import { ayojonMenuProducts, ayojonPartner } from './ayojon-catalog.js?v=food-images-20261218-v13';
 import { halfTimeMenu, halfTimePartner } from './halftime-catalog.js?v=half-time-offer-3day-countdown-v2';
